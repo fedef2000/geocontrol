@@ -4,3 +4,6 @@ typings
 dist
 database.sqlite
 logs
+.DS_Store
+doc/.DS_Store
+doc/img/.DS_Store
