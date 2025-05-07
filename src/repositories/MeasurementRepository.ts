@@ -1,7 +1,9 @@
 import { AppDataSource } from "@database";
-import { Repository } from "typeorm";
+import { Between, FindOperator, MoreThan, Repository } from "typeorm";
 import { MeasurementDAO } from "@dao/MeasurementDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
+import { error } from "console";
+import { Measurement as MeasurementDTO } from "@dto/Measurement"
 
 export class MeasurementRepository {
   private repo: Repository<MeasurementDAO>;
@@ -10,30 +12,55 @@ export class MeasurementRepository {
     this.repo = AppDataSource.getRepository(MeasurementDAO);
   }
 
-//network-level
+  /* Network-level */
 
   async getNetworkMeasurements(): Promise<MeasurementDAO[]> {
-
+    return undefined;
   }
 
-  async getNetworkStats(username: string): Promise<UserDAO> {
+  /* Sensor-level */
+
+  // missing error checks on duplicate values
+  async storeSensorMeasurements(
+    sensorMacAddress: String,
+    measurements: MeasurementDTO[]
+  ): Promise<MeasurementDAO[]> {
+    for (const m of measurements) {
+      await this.createMeasurement(sensorMacAddress, m);
+    }
+    return undefined;
   }
 
-  async getNetworkOutliers(): Promise<UserDAO> {
+  // missing error checks on duplicate values
+  async createMeasurement(sensorMacAddress: String, m: MeasurementDTO): Promise<MeasurementDAO> {
+    return this.repo.save({
+      sensorMacAddress: sensorMacAddress,
+      createdAt: m.createdAt,
+      value: m.value,
+    }
+    )
   }
 
-//sensor-level
+  async getSensorMeasurements(
+    sensorMacAddress: string,
+    // TODO: change to correct type
+    startDate?: string,
+    endDate?: string
+  ): Promise<MeasurementDAO[]> {
+    let errorMessage: String;
+    let where: any = { sensorMacAddress };
 
-  async storeSensorMeasurements(): Promise<void> {
-   
-  }
-  async getSensorMeasurements(): Promise<void> {
-    
-  }
-  async getSensorStats(): Promise<void> {
-   
-  }
-  async getSensorOutliers(username: string): Promise<void> {
-   
+    if (startDate && endDate) {
+      where.createdAt = Between(startDate, endDate);
+      errorMessage = `No measurements by sensor ${sensorMacAddress} created after ${startDate} and before ${endDate}.`;
+    } else if (startDate) {
+      where.createdAt = MoreThan(startDate);
+      errorMessage = `No measurements by sensor ${sensorMacAddress} created after ${startDate}.`;
+    } else {
+      where.createdAt = undefined;
+      errorMessage = `No measurements by sensor ${sensorMacAddress}`;
+    }
+
+    return (await this.repo.find({ where }));
   }
 }

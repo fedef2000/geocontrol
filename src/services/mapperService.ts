@@ -1,6 +1,8 @@
 import { Token as TokenDTO } from "@dto/Token";
 import { User as UserDTO } from "@dto/User";
+import { Measurement as MeasurementDTO } from "@dto/Measurement";
 import { UserDAO } from "@models/dao/UserDAO";
+import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
 
@@ -36,6 +38,22 @@ export function createUserDTO(
 
 export function mapUserDAOToDTO(userDAO: UserDAO): UserDTO {
   return createUserDTO(userDAO.username, userDAO.type);
+}
+
+export function createMeasurementDTO(
+  createdAt: Date,
+  value: number,
+  isOutlier?: boolean
+): MeasurementDTO {
+  return removeNullAttributes({
+    createdAt,
+    value,
+    isOutlier
+  }) as MeasurementDTO;
+}
+
+export function mapMeasurementDAOToDTO(measurementDAO: MeasurementDAO): MeasurementDTO {
+  return createMeasurementDTO(measurementDAO.createdAt, measurementDAO.value);
 }
 
 function removeNullAttributes<T>(dto: T): Partial<T> {
