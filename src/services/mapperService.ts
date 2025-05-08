@@ -1,6 +1,7 @@
 import { Token as TokenDTO } from "@dto/Token";
 import { User as UserDTO } from "@dto/User";
 import { Measurement as MeasurementDTO } from "@dto/Measurement";
+import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { UserDAO } from "@models/dao/UserDAO";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
@@ -65,4 +66,19 @@ function removeNullAttributes<T>(dto: T): Partial<T> {
         (!Array.isArray(value) || value.length > 0)
     )
   ) as Partial<T>;
+}
+
+export function mapMeasurementsToStats(measurements: MeasurementsDTO): MeasurementsDTO {
+  return {
+    sensorMacAddress: measurements.sensorMacAddress,
+    stats: measurements.stats,
+  };
+}
+
+export function mapMeasurementsToOutliers(measurements: MeasurementsDTO): MeasurementsDTO {
+  return {
+    sensorMacAddress: measurements.sensorMacAddress,
+    stats: measurements.stats,
+    measurements: measurements.measurements.filter(x => x.isOutlier)
+  }
 }

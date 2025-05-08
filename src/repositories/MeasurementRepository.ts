@@ -25,10 +25,13 @@ export class MeasurementRepository {
     sensorMacAddress: String,
     measurements: MeasurementDTO[]
   ): Promise<MeasurementDAO[]> {
+    const storedMeasurements: MeasurementDAO[] = [];
+
     for (const m of measurements) {
-      await this.createMeasurement(sensorMacAddress, m);
+      const stored = await this.createMeasurement(sensorMacAddress, m);
+      storedMeasurements.push(stored);
     }
-    return undefined;
+    return storedMeasurements;
   }
 
   // missing error checks on duplicate values
