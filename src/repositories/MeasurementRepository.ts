@@ -1,5 +1,5 @@
 import { AppDataSource } from "@database";
-import { Between, FindOperator, MoreThan, Repository } from "typeorm";
+import { Between, FindOperator, In, LessThan, MoreThan, Repository } from "typeorm";
 import { MeasurementDAO } from "@dao/MeasurementDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 import { error } from "console";
@@ -14,9 +14,22 @@ export class MeasurementRepository {
 
   /* Network-level */
 
-  async getNetworkMeasurements(): Promise<MeasurementDAO[]> {
-    return undefined;
+  async getNetworkMeasurements(
+  ): Promise<MeasurementDAO[]> {
+      return
   }
+
+  async getNetworkStats(): Promise<MeasurementDAO[]> {
+      return
+  }
+
+
+ async getNetworkOutliers(): Promise<MeasurementDAO[]> {
+    return
+}
+
+
+
 
   /* Sensor-level */
 
