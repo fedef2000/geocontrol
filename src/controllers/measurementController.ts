@@ -1,6 +1,7 @@
 import { Measurement as MeasurementDTO } from "@dto/Measurement";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
+import { InvalidInputDataError } from "@models/errors/InvalidInputDataError";
 import { MeasurementRepository } from "@repositories/MeasurementRepository";
 import {
   mapMeasurementDAOToDTO,
@@ -8,6 +9,7 @@ import {
   mapMeasurementsToStats,
 } from "@services/mapperService";
 import { computeStats, flagOutliers } from "@services/statsService";
+import { parseISODateParamToUTC } from "@utils";
 
 export async function storeSensorMeasurements(
   Measurements: MeasurementsDTO
@@ -31,13 +33,21 @@ export async function getSensorMeasurements(
 
   // TODO: perform checks on topology correctness
 
+  const startDateUTC: Date = parseISODateParamToUTC(startDate);
+  const endDateUTC: Date = parseISODateParamToUTC(endDate);
+  if (startDate && !startDateUTC) 
+      throw new InvalidInputDataError("request/query/startDate must match format 'date-time'");
+
+  if (endDate && !endDateUTC)
+      throw new InvalidInputDataError("request/query/endDate must match format 'date-time'");
+
   const rawMeasurements = {
     sensorMacAddress: sensorMac,
     measurements: (
       await measurementRepo.getSensorMeasurements(
         sensorMac,
-        startDate ? startDate : undefined,
-        endDate ? endDate : undefined
+        startDate ? startDateUTC : undefined,
+        endDate ? endDateUTC : undefined
       )
     ).map(mapMeasurementDAOToDTO),
   };
@@ -66,13 +76,13 @@ export async function getSensorStats(
 }
 
 export async function getSensorOutliers(
-    networkCode: string,
-    gatewayMac: string,
-    sensorMac: string,
-    // TODO: change to correct type
-    startDate?: string,
-    endDate?: string
-  ): Promise<MeasurementsDTO> {
+  networkCode: string,
+  gatewayMac: string,
+  sensorMac: string,
+  // TODO: change to correct type
+  startDate?: string,
+  endDate?: string
+): Promise<MeasurementsDTO> {
   const measurements = await getSensorMeasurements(networkCode, gatewayMac, sensorMac, startDate ? startDate : undefined, endDate ? endDate : undefined);
   return mapMeasurementsToOutliers(measurements);
 }

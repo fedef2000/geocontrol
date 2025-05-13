@@ -60,8 +60,8 @@ export class MeasurementRepository {
   async getSensorMeasurements(
     sensorMacAddress: string,
     // TODO: change to correct type
-    startDate?: string,
-    endDate?: string
+    startDate?: Date,
+    endDate?: Date
   ): Promise<MeasurementDAO[]> {
     let errorMessage: String;
     let where: any = { sensorMacAddress };
@@ -72,6 +72,9 @@ export class MeasurementRepository {
     } else if (startDate) {
       where.createdAt = MoreThan(startDate);
       errorMessage = `No measurements by sensor ${sensorMacAddress} created after ${startDate}.`;
+    } else if (endDate) {
+      where.createdAt = LessThan(endDate);
+      errorMessage = `No measurements by sensor ${sensorMacAddress} created before ${endDate}.`;
     } else {
       where.createdAt = undefined;
       errorMessage = `No measurements by sensor ${sensorMacAddress}`;
