@@ -9,7 +9,9 @@ import { authenticateUser } from "@middlewares/authMiddleware";
 import { MeasurementsFromJSON } from "@dto/Measurements";
 import AppError from "@models/errors/AppError";
 import { UserType } from "@models/UserType";
+import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { Router } from "express";
+import { MeasurementFromJSON } from "@models/dto/Measurement";
 
 const router = Router();
 
@@ -19,10 +21,12 @@ router.post(
   authenticateUser([UserType.Admin, UserType.Operator]),
   async (req, res, next) => {
     try {
-      await storeSensorMeasurements({
+      const body = req.body;
+      const newJson: MeasurementsDTO = {
         sensorMacAddress: req.params.sensorMac,
-        measurements: req.body,
-      });
+        measurements: body,
+      }
+      await storeSensorMeasurements(MeasurementsFromJSON(newJson));
 
       res.status(201).send();
     } catch (error) {
