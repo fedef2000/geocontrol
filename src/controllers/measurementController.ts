@@ -25,7 +25,6 @@ export async function getSensorMeasurements(
   networkCode: string,
   gatewayMac: string,
   sensorMac: string,
-  // TODO: change to correct type
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO> {
@@ -67,7 +66,6 @@ export async function getSensorStats(
   networkCode: string,
   gatewayMac: string,
   sensorMac: string,
-  // TODO: change to correct type
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO> {
@@ -79,7 +77,6 @@ export async function getSensorOutliers(
   networkCode: string,
   gatewayMac: string,
   sensorMac: string,
-  // TODO: change to correct type
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO> {
