@@ -34,11 +34,15 @@ export async function getSensorMeasurements(
 
   const startDateUTC: Date = parseISODateParamToUTC(startDate);
   const endDateUTC: Date = parseISODateParamToUTC(endDate);
-  if (startDate && !startDateUTC) 
-      throw new InvalidInputDataError("request/query/startDate must match format 'date-time'");
+  if (startDate && !startDateUTC)
+    throw new InvalidInputDataError(
+      "request/query/startDate must match format 'date-time'"
+    );
 
   if (endDate && !endDateUTC)
-      throw new InvalidInputDataError("request/query/endDate must match format 'date-time'");
+    throw new InvalidInputDataError(
+      "request/query/endDate must match format 'date-time'"
+    );
 
   const rawMeasurements = {
     sensorMacAddress: sensorMac,
@@ -51,7 +55,7 @@ export async function getSensorMeasurements(
     ).map(mapMeasurementDAOToDTO),
   };
 
-  return flagOutliers({
+  const measurements = {
     sensorMacAddress: rawMeasurements.sensorMacAddress,
     stats: computeStats(
       rawMeasurements,
@@ -59,7 +63,9 @@ export async function getSensorMeasurements(
       endDate ? endDate : undefined
     ),
     measurements: rawMeasurements.measurements,
-  });
+  };
+
+  return flagOutliers(measurements);
 }
 
 export async function getSensorStats(
@@ -69,7 +75,13 @@ export async function getSensorStats(
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO> {
-  const measurements = await getSensorMeasurements(networkCode, gatewayMac, sensorMac, startDate ? startDate : undefined, endDate ? endDate : undefined);
+  const measurements = await getSensorMeasurements(
+    networkCode,
+    gatewayMac,
+    sensorMac,
+    startDate ? startDate : undefined,
+    endDate ? endDate : undefined
+  );
   return mapMeasurementsToStats(measurements);
 }
 
@@ -80,12 +92,32 @@ export async function getSensorOutliers(
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO> {
-  const measurements = await getSensorMeasurements(networkCode, gatewayMac, sensorMac, startDate ? startDate : undefined, endDate ? endDate : undefined);
+  const measurements = await getSensorMeasurements(
+    networkCode,
+    gatewayMac,
+    sensorMac,
+    startDate ? startDate : undefined,
+    endDate ? endDate : undefined
+  );
   return mapMeasurementsToOutliers(measurements);
 }
 
 export async function getNetworkMeasurements(): Promise<MeasurementsDTO[]> {
   const measurementRepo = new MeasurementRepository();
+
+  // Steps
+
+  // 1. Check network existence
+  // 2. If sensorMacs is defined, use it to build the where object
+  //    (what happens if an invalid string is passed?)
+  // 3. Query NetworkRepo and get all sensor belonging to it, filter it and return sensorMacArray
+  // 4. Query MeasurementRepo and get all sensor where sensorMac in sensorMacArray
+  // To achieve step 4., use "In" from TypeORM:
+  //  where: {
+  //   sensorMacAddress: In(sensorMacArray)
+  // }
+
+  // measurementRepo.getNetworkMeasurements();
 
   return undefined;
 }
@@ -93,11 +125,17 @@ export async function getNetworkMeasurements(): Promise<MeasurementsDTO[]> {
 export async function getNetworkStats(): Promise<MeasurementsDTO[]> {
   const measurementRepo = new MeasurementRepository();
 
+  // Steps
+
+  // 1. Map each measurements of measurementsArray to its stats
   return undefined;
 }
 
 export async function getNetworkOutliers(): Promise<MeasurementsDTO[]> {
   const measurementRepo = new MeasurementRepository();
 
+  // Steps
+
+  // 1. Map each measurements of measurementsArray to its outliers
   return undefined;
 }
