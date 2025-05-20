@@ -28,96 +28,95 @@ export class MeasurementRepository {
 
   /* Network-level */
 
-  async getNetworkMeasurements(
-    network: NetworkDAO,
-    sensorMacAddresses?: string[],
-    startDate?: Date,
-    endDate?: Date
-  ): Promise<MeasurementDAO[]> {
-    const networkRepo = new NetworkRepository();
-    const gatewayRepo = new GatewayRepository();
-    const sensorRepo = new SensorRepository();
+  // async getNetworkMeasurements(
+  //   sensors: SensorDAO[],
+  //   startDate?: Date,
+  //   endDate?: Date
+  // ): Promise<MeasurementDAO[]> {
+  //   const networkRepo = new NetworkRepository();
+  //   const gatewayRepo = new GatewayRepository();
+  //   const sensorRepo = new SensorRepository();
 
 
-    let sensorMacArray: string[] = [];
+  //   let sensorMacArray: string[] = [];
 
-    if (sensorMacAddresses && sensorMacAddresses.length > 0) {
-      sensorMacArray = sensorMacAddresses;
-    } else {
-      const gateways = await gatewayRepo.getAllGateways(network);
-      for (const gateway of gateways) {
-        const sensors = await sensorRepo.getAllSensors(gateway);
-        for (const sensor of sensors) {
-          sensorMacArray.push(sensor.macAddress);
-        }
-      }
-    }
+  //   if (sensorMacAddresses && sensorMacAddresses.length > 0) {
+  //     sensorMacArray = sensorMacAddresses;
+  //   } else {
+  //     const gateways = await gatewayRepo.getAllGateways(network);
+  //     for (const gateway of gateways) {
+  //       const sensors = await sensorRepo.getAllSensors(gateway);
+  //       for (const sensor of sensors) {
+  //         sensorMacArray.push(sensor.macAddress);
+  //       }
+  //     }
+  //   }
 
-    if (sensorMacArray.length === 0) {
-      return [];
-    }
+  //   if (sensorMacArray.length === 0) {
+  //     return [];
+  //   }
 
-    const results: MeasurementDAO[] = [];
+  //   const results: MeasurementDAO[] = [];
 
-    for (const sensorMac of sensorMacArray) {
-      let sensorFound = false;
-      let gatewayMac = '';
+  //   for (const sensorMac of sensorMacArray) {
+  //     let sensorFound = false;
+  //     let gatewayMac = '';
 
-      for (const gateway of network.gateways) {
-        if (gateway.sensors.some(s => s.macAddress === sensorMac)) {
-          sensorFound = true;
-          gatewayMac = gateway.macAddress;
-          break;
-        }
-      }
+  //     for (const gateway of network.gateways) {
+  //       if (gateway.sensors.some(s => s.macAddress === sensorMac)) {
+  //         sensorFound = true;
+  //         gatewayMac = gateway.macAddress;
+  //         break;
+  //       }
+  //     }
 
-      if (!sensorFound) continue;
+  //     if (!sensorFound) continue;
 
-      try {
-        const measurements = await this.getSensorMeasurements(
-          sensorMac,
-          startDate,
-          endDate
-        );
-        if (measurements && measurements.length > 0) {
-          results.push(...measurements);
-        }
-      } catch (error) {
-        console.error(`Error getting measurements for sensor ${sensorMac}:`, error);
-      }
-    }
+  //     try {
+  //       const measurements = await this.getSensorMeasurements(
+  //         sensorMac,
+  //         startDate,
+  //         endDate
+  //       );
+  //       if (measurements && measurements.length > 0) {
+  //         results.push(...measurements);
+  //       }
+  //     } catch (error) {
+  //       console.error(`Error getting measurements for sensor ${sensorMac}:`, error);
+  //     }
+  //   }
 
-    return results;
-  }
+  //   return results;
+  // }
 
 
-  async getNetworkStats(
-    network: NetworkDAO,
-    sensorMacAddresses?: string[],
-    startDate?: Date,
-    endDate?: Date
-  ): Promise<MeasurementDAO[]> {
-    return await this.getNetworkMeasurements(
-      network,
-      sensorMacAddresses,
-      startDate,
-      endDate
-    );
-  }
+  // async getNetworkStats(
+  //   network: NetworkDAO,
+  //   sensorMacAddresses?: string[],
+  //   startDate?: Date,
+  //   endDate?: Date
+  // ): Promise<MeasurementDAO[]> {
+  //   return await this.getNetworkMeasurements(
+  //     network,
+  //     sensorMacAddresses,
+  //     startDate,
+  //     endDate
+  //   );
+  // }
 
-  async getNetworkOutliers(
-    network: NetworkDAO,
-    sensorMacAddresses?: string[],
-    startDate?: Date,
-    endDate?: Date
-  ): Promise<MeasurementDAO[]> {
-    return await this.getNetworkMeasurements(
-      network,
-      sensorMacAddresses,
-      startDate,
-      endDate
-    );
-  }
+  // async getNetworkOutliers(
+  //   network: NetworkDAO,
+  //   sensorMacAddresses?: string[],
+  //   startDate?: Date,
+  //   endDate?: Date
+  // ): Promise<MeasurementDAO[]> {
+  //   return await this.getNetworkMeasurements(
+  //     network,
+  //     sensorMacAddresses,
+  //     startDate,
+  //     endDate
+  //   );
+  // }
 
 
   /* Sensor-level */

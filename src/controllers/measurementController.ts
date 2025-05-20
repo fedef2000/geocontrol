@@ -149,18 +149,98 @@ export async function getSensorOutliers(
 
 export async function getNetworkMeasurements(
   networkCode: string,
-  sensorMacs?: string[],
+  sensorMacArray?: string[],
+  startDate?: string,
+  endDate?: string
+): Promise<MeasurementsDTO[]> {
+
+  return getNetworkFunction(getSensorMeasurements, networkCode, sensorMacArray, startDate, endDate);
+
+  // // 4. get measurement
+  // const measurements = await measurementRepo.getNetworkMeasurements(
+  //   sensors,
+  //   startDateUTC,
+  //   endDateUTC
+  // );
+
+  // // 5. group by sensormac
+  // const measurementsBySensor = new Map<string, MeasurementDAO[]>();
+
+  // measurements.forEach(measurement => {
+  //   const sensorMac = measurement.sensorMacAddress.toString();
+  //   if (!measurementsBySensor.has(sensorMac)) {
+  //     measurementsBySensor.set(sensorMac, []);
+  //   }
+  //   measurementsBySensor.get(sensorMac).push(measurement);
+  // });
+
+  // // 6. MeasurementsDTO for each sensors
+  // const result: MeasurementsDTO[] = [];
+
+  // for (const [sensorMac, sensorMeasurements] of measurementsBySensor.entries()) {
+  //   const rawMeasurements = {
+  //     sensorMacAddress: sensorMac,
+  //     measurements: sensorMeasurements.map(mapMeasurementDAOToDTO)
+  //   };
+
+  //   const measurementsDTO = {
+  //     sensorMacAddress: sensorMac,
+  //     stats: computeStats(
+  //       rawMeasurements,
+  //       startDate,
+  //       endDate
+  //     ),
+  //     measurements: rawMeasurements.measurements
+  //   };
+
+  //   result.push(flagOutliers(measurementsDTO));
+  // }
+
+  // return result;
+}
+
+export async function getNetworkStats(
+  networkCode: string,
+  sensorMacArray?: string[],
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO[]> {
   const measurementRepo = new MeasurementRepository();
+
+  // Steps
+  // 1. Map each measurements of measurementsArray to its stats
+  return getNetworkFunction(getSensorStats, networkCode, sensorMacArray, startDate, endDate);
+}
+
+export async function getNetworkOutliers(
+  networkCode: string,
+  sensorMacArray?: string[],
+  startDate?: string,
+  endDate?: string
+): Promise<MeasurementsDTO[]> {
+  const measurementRepo = new MeasurementRepository();
+
+  // Steps
+  // 1. Map each measurements of measurementsArray to its outliers
+  return getNetworkFunction(getSensorOutliers, networkCode, sensorMacArray, startDate, endDate);
+}
+
+async function getNetworkFunction(
+  getterFunction,
+  networkCode: string,
+  sensorMacArray?: string[],
+  startDate?: string,
+  endDate?: string,
+  ): Promise<MeasurementsDTO[]> {
+  const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
 
-  // 1. check exsit
-  const network = await networkRepo.getNetworkByCode(networkCode);
-  if (!network) {
-    throw new NotFoundError(`Network with code '${networkCode}' not found`);
-  }
+  // 1. check Network existence
+  const network = findOrThrowNotFound([
+    await networkRepo.getNetworkByCode(networkCode)],
+    () => true,
+    `Network with code '${networkCode}' not found`
+  );
 
   // 2. date format
   const startDateUTC: Date = parseISODateParamToUTC(startDate);
@@ -178,64 +258,26 @@ export async function getNetworkMeasurements(
     );
   }
 
-  // 3. get measurement
-  const measurements = await measurementRepo.getNetworkMeasurements(
-    network,
-    sensorMacs,
-    startDateUTC,
-    endDateUTC
+  // 3. get all sensors and eventually filter them
+  // const sensors = network.gateways?.flatMap(gateway => gateway.sensors?.map(sensor => sensor.macAddress) ?? []);
+  // const sensors = network.gateways?.flatMap(gateway => gateway.sensors ?? []);
+  const sensors = network.gateways?.flatMap(gateway =>
+    (gateway.sensors ?? []).map(sensor => {
+      sensor.gateway = gateway;
+      return sensor;
+    })
+  ) ?? [];
+
+  const filteredSensors = sensorMacArray.length === 0
+    ? sensors
+    : sensors.filter(sensor => sensorMacArray.includes(sensor.macAddress));
+
+  // Naive implementation: for each sensor, call getSensorMeasurements();
+  // ask prof if efficiency is enough
+
+  const measurementsArray = await Promise.all(
+    filteredSensors.map(sensor => getterFunction(network.code, sensor.gateway.macAddress, sensor.macAddress, startDate, endDate))
   );
 
-  //4. group by sensormac
-  const measurementsBySensor = new Map<string, MeasurementDAO[]>();
-
-  measurements.forEach(measurement => {
-    const sensorMac = measurement.sensorMacAddress.toString();
-    if (!measurementsBySensor.has(sensorMac)) {
-      measurementsBySensor.set(sensorMac, []);
-    }
-    measurementsBySensor.get(sensorMac).push(measurement);
-  });
-
-  // 5. MeasurementsDTO for each sensors
-  const result: MeasurementsDTO[] = [];
-
-  for (const [sensorMac, sensorMeasurements] of measurementsBySensor.entries()) {
-    const rawMeasurements = {
-      sensorMacAddress: sensorMac,
-      measurements: sensorMeasurements.map(mapMeasurementDAOToDTO)
-    };
-
-    const measurementsDTO = {
-      sensorMacAddress: sensorMac,
-      stats: computeStats(
-        rawMeasurements,
-        startDate,
-        endDate
-      ),
-      measurements: rawMeasurements.measurements
-    };
-
-    result.push(flagOutliers(measurementsDTO));
-  }
-
-  return result;
-}
-
-export async function getNetworkStats(): Promise<MeasurementsDTO[]> {
-  const measurementRepo = new MeasurementRepository();
-
-  // Steps
-
-  // 1. Map each measurements of measurementsArray to its stats
-  return undefined;
-}
-
-export async function getNetworkOutliers(): Promise<MeasurementsDTO[]> {
-  const measurementRepo = new MeasurementRepository();
-
-  // Steps
-
-  // 1. Map each measurements of measurementsArray to its outliers
-  return undefined;
+  return measurementsArray;
 }
