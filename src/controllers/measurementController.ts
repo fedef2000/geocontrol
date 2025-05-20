@@ -17,13 +17,28 @@ import { findOrThrowNotFound, parseISODateParamToUTC } from "@utils";
 
 export async function storeSensorMeasurements(
   Measurements: MeasurementsDTO,
+  networkCode: string,
+  gatewayMac: string,
   sensorMac: string
 ): Promise<void> {
   const measurementRepo = new MeasurementRepository();
+  const networkRepo = new NetworkRepository();
+  const gatewayRepo = new GatewayRepository();
   const sensorRepo = new SensorRepository();
 
+  const network = findOrThrowNotFound(
+    [await networkRepo.getNetworkByCode(networkCode)],
+    () => true,
+    `Network with code '${networkCode}' not found`
+  )
+  const gateway = findOrThrowNotFound(
+    [await gatewayRepo.getGatewayByMacAddress(network, gatewayMac)],
+    () => true,
+    `Gateway with MAC address '${gatewayMac}' not found`
+  )
+
   const sensor = findOrThrowNotFound(
-    [await sensorRepo.getSensorByMacAddressOnly(sensorMac)],
+    [await sensorRepo.getSensorByMacAddress(gateway, sensorMac)],
     () => true,
     `Sensor with MAC '${sensorMac}' not found`
   );
