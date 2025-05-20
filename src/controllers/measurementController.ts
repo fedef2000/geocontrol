@@ -3,22 +3,32 @@ import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { InvalidInputDataError } from "@models/errors/InvalidInputDataError";
 import { NotFoundError } from "@models/errors/NotFoundError";
+import { GatewayRepository } from "@repositories/GatewayRepository";
 import { MeasurementRepository } from "@repositories/MeasurementRepository";
 import { NetworkRepository } from "@repositories/NetworkRepository";
+import { SensorRepository } from "@repositories/SensorRepository";
 import {
   mapMeasurementDAOToDTO,
   mapMeasurementsToOutliers,
   mapMeasurementsToStats,
 } from "@services/mapperService";
 import { computeStats, flagOutliers } from "@services/statsService";
-import { parseISODateParamToUTC } from "@utils";
+import { findOrThrowNotFound, parseISODateParamToUTC } from "@utils";
 
 export async function storeSensorMeasurements(
-  Measurements: MeasurementsDTO
+  Measurements: MeasurementsDTO,
+  sensorMac: string
 ): Promise<void> {
   const measurementRepo = new MeasurementRepository();
+  const sensorRepo = new SensorRepository();
+
+  const sensor = findOrThrowNotFound(
+    [await sensorRepo.getSensorByMacAddressOnly(sensorMac)],
+    () => true,
+    `Sensor with MAC '${sensorMac}' not found`
+  );
   await measurementRepo.storeSensorMeasurements(
-    Measurements.sensorMacAddress,
+    sensor,
     Measurements.measurements
   );
 }
@@ -31,7 +41,25 @@ export async function getSensorMeasurements(
   endDate?: string
 ): Promise<MeasurementsDTO> {
   const measurementRepo = new MeasurementRepository();
+  const networkRepo = new NetworkRepository();
+  const gatewayRepo = new GatewayRepository();
+  const sensorRepo = new SensorRepository();
 
+  const network = findOrThrowNotFound(
+    [await networkRepo.getNetworkByCode(networkCode)],
+    () => true,
+    `Network with code '${networkCode}' not found`
+  )
+  const gateway = findOrThrowNotFound(
+    [await gatewayRepo.getGatewayByMacAddress(network, gatewayMac)],
+    () => true,
+    `Gateway with MAC address '${gatewayMac}' not found`
+  )
+  const sensor = findOrThrowNotFound(
+    [await sensorRepo.getSensorByMacAddress(gateway, sensorMac)],
+    () => true,
+    `Sensor with MAC address '${sensorMac}' not found`
+  )
   // TODO: perform checks on topology correctness
 
   const startDateUTC: Date = parseISODateParamToUTC(startDate);
@@ -47,10 +75,10 @@ export async function getSensorMeasurements(
     );
 
   const rawMeasurements = {
-    sensorMacAddress: sensorMac,
+    sensorMacAddress: sensor.macAddress,
     measurements: (
       await measurementRepo.getSensorMeasurements(
-        sensorMac,
+        sensor,
         startDate ? startDateUTC : undefined,
         endDate ? endDateUTC : undefined
       )
@@ -112,17 +140,17 @@ export async function getNetworkMeasurements(
 ): Promise<MeasurementsDTO[]> {
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
-  
+
   // 1. check exsit
   const network = await networkRepo.getNetworkByCode(networkCode);
   if (!network) {
     throw new NotFoundError(`Network with code '${networkCode}' not found`);
   }
-  
+
   // 2. date format
   const startDateUTC: Date = parseISODateParamToUTC(startDate);
   const endDateUTC: Date = parseISODateParamToUTC(endDate);
-  
+
   if (startDate && !startDateUTC) {
     throw new InvalidInputDataError(
       "request/query/startDate must match format 'date-time'"
@@ -134,7 +162,7 @@ export async function getNetworkMeasurements(
       "request/query/endDate must match format 'date-time'"
     );
   }
-  
+
   // 3. get measurement
   const measurements = await measurementRepo.getNetworkMeasurements(
     network,
@@ -142,10 +170,10 @@ export async function getNetworkMeasurements(
     startDateUTC,
     endDateUTC
   );
-  
+
   //4. group by sensormac
   const measurementsBySensor = new Map<string, MeasurementDAO[]>();
-  
+
   measurements.forEach(measurement => {
     const sensorMac = measurement.sensorMacAddress.toString();
     if (!measurementsBySensor.has(sensorMac)) {
@@ -153,16 +181,16 @@ export async function getNetworkMeasurements(
     }
     measurementsBySensor.get(sensorMac).push(measurement);
   });
-  
+
   // 5. MeasurementsDTO for each sensors
   const result: MeasurementsDTO[] = [];
-  
+
   for (const [sensorMac, sensorMeasurements] of measurementsBySensor.entries()) {
     const rawMeasurements = {
       sensorMacAddress: sensorMac,
       measurements: sensorMeasurements.map(mapMeasurementDAOToDTO)
     };
-    
+
     const measurementsDTO = {
       sensorMacAddress: sensorMac,
       stats: computeStats(
@@ -172,10 +200,10 @@ export async function getNetworkMeasurements(
       ),
       measurements: rawMeasurements.measurements
     };
-    
+
     result.push(flagOutliers(measurementsDTO));
   }
-  
+
   return result;
 }
 

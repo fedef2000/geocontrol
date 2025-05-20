@@ -45,6 +45,10 @@ export class SensorRepository {
         return this.repo.findOne({ where: { macAddress, gateway } });
     }
 
+    async getSensorByMacAddressOnly(macAddress: string): Promise<SensorDAO> {
+        return this.repo.findOne({where: {macAddress}})
+    }
+
     async updateSensor(
         networkCode: string,
         gatewayMacAddress: string,

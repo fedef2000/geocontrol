@@ -5,8 +5,8 @@ import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 import { error } from "console";
 import { Measurement as MeasurementDTO } from "@dto/Measurement"
-import {NetworkRepository} from "@repositories/NetworkRepository"
-import {GatewayRepository} from "@repositories/GatewayRepository"
+import { NetworkRepository } from "@repositories/NetworkRepository"
+import { GatewayRepository } from "@repositories/GatewayRepository"
 import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { SensorRepository } from "./SensorRepository";
 import { getNetworkOutliers, getNetworkStats, getSensorMeasurements, storeSensorMeasurements } from "@controllers/measurementController";
@@ -15,15 +15,16 @@ import { computeStats, flagOutliers } from "@services/statsService";
 import { mapMeasurementsToStats, mapMeasurementsToOutliers } from "@services/mapperService";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { Stats } from "@dto/Stats";
+import { SensorDAO } from "@models/dao/SensorDAO";
 
-export class MeasurementRepository 
-{
+
+export class MeasurementRepository {
   private repo: Repository<MeasurementDAO>;
 
   constructor() {
     this.repo = AppDataSource.getRepository(MeasurementDAO);
   }
-  
+
 
   /* Network-level */
 
@@ -36,10 +37,10 @@ export class MeasurementRepository
     const networkRepo = new NetworkRepository();
     const gatewayRepo = new GatewayRepository();
     const sensorRepo = new SensorRepository();
-    
-  
+
+
     let sensorMacArray: string[] = [];
-    
+
     if (sensorMacAddresses && sensorMacAddresses.length > 0) {
       sensorMacArray = sensorMacAddresses;
     } else {
@@ -51,17 +52,17 @@ export class MeasurementRepository
         }
       }
     }
-    
+
     if (sensorMacArray.length === 0) {
       return [];
     }
-    
+
     const results: MeasurementDAO[] = [];
-    
+
     for (const sensorMac of sensorMacArray) {
       let sensorFound = false;
       let gatewayMac = '';
-      
+
       for (const gateway of network.gateways) {
         if (gateway.sensors.some(s => s.macAddress === sensorMac)) {
           sensorFound = true;
@@ -69,9 +70,9 @@ export class MeasurementRepository
           break;
         }
       }
-      
+
       if (!sensorFound) continue;
-      
+
       try {
         const measurements = await this.getSensorMeasurements(
           sensorMac,
@@ -85,7 +86,7 @@ export class MeasurementRepository
         console.error(`Error getting measurements for sensor ${sensorMac}:`, error);
       }
     }
-    
+
     return results;
   }
 
@@ -95,14 +96,13 @@ export class MeasurementRepository
     sensorMacAddresses?: string[],
     startDate?: Date,
     endDate?: Date
-  ): Promise<MeasurementDAO[]> 
-  {
-      return await this.getNetworkMeasurements(
-        network,
-        sensorMacAddresses,
-        startDate,
-        endDate
-      );
+  ): Promise<MeasurementDAO[]> {
+    return await this.getNetworkMeasurements(
+      network,
+      sensorMacAddresses,
+      startDate,
+      endDate
+    );
   }
 
   async getNetworkOutliers(
@@ -110,39 +110,34 @@ export class MeasurementRepository
     sensorMacAddresses?: string[],
     startDate?: Date,
     endDate?: Date
-  ):Promise<MeasurementDAO[]> 
-{
-  return await this.getNetworkMeasurements(
-    network,
-    sensorMacAddresses,
-    startDate,
-    endDate
-  );
-}
+  ): Promise<MeasurementDAO[]> {
+    return await this.getNetworkMeasurements(
+      network,
+      sensorMacAddresses,
+      startDate,
+      endDate
+    );
+  }
 
 
   /* Sensor-level */
 
-  // missing error checks on duplicate values
   async storeSensorMeasurements(
-    sensorMacAddress: String,
+    sensor: SensorDAO,
     measurements: MeasurementDTO[]
-  ): Promise<MeasurementDAO[]> 
-  {
+  ): Promise<MeasurementDAO[]> {
     const storedMeasurements: MeasurementDAO[] = [];
 
     for (const m of measurements) {
-      const stored = await this.createMeasurement(sensorMacAddress, m);
+      const stored = await this.createMeasurement(sensor, m);
       storedMeasurements.push(stored);
     }
     return storedMeasurements;
   }
 
-  // missing error checks on duplicate values
-  async createMeasurement(sensorMacAddress: String, m: MeasurementDTO): Promise<MeasurementDAO> 
-  {
+  async createMeasurement(sensor: SensorDAO, m: MeasurementDTO): Promise<MeasurementDAO> {
     return this.repo.save({
-      sensorMacAddress: sensorMacAddress,
+      sensor: sensor,
       createdAt: m.createdAt,
       value: m.value,
     }
@@ -150,27 +145,25 @@ export class MeasurementRepository
   }
 
   async getSensorMeasurements(
-    sensorMacAddress: string,
-    // TODO: change to correct type
+    sensor: SensorDAO,
     startDate?: Date,
     endDate?: Date
-  ): Promise<MeasurementDAO[]> 
-  {
+  ): Promise<MeasurementDAO[]> {
     let errorMessage: String;
-    let where: any = { sensorMacAddress };
+    let where: any = { sensor };
 
     if (startDate && endDate) {
       where.createdAt = Between(startDate, endDate);
-      errorMessage = `No measurements by sensor ${sensorMacAddress} created after ${startDate} and before ${endDate}.`;
+      errorMessage = `No measurements by sensor ${sensor.macAddress} created after ${startDate} and before ${endDate}.`;
     } else if (startDate) {
       where.createdAt = MoreThan(startDate);
-      errorMessage = `No measurements by sensor ${sensorMacAddress} created after ${startDate}.`;
+      errorMessage = `No measurements by sensor ${sensor.macAddress} created after ${startDate}.`;
     } else if (endDate) {
       where.createdAt = LessThan(endDate);
-      errorMessage = `No measurements by sensor ${sensorMacAddress} created before ${endDate}.`;
+      errorMessage = `No measurements by sensor ${sensor.macAddress} created before ${endDate}.`;
     } else {
       where.createdAt = undefined;
-      errorMessage = `No measurements by sensor ${sensorMacAddress}`;
+      errorMessage = `No measurements by sensor ${sensor.macAddress}`;
     }
 
     return (await this.repo.find({ where }));

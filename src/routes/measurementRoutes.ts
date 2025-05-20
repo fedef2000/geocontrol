@@ -26,7 +26,7 @@ router.post(
         sensorMacAddress: req.params.sensorMac,
         measurements: body,
       }
-      await storeSensorMeasurements(MeasurementsFromJSON(newJson));
+      await storeSensorMeasurements(MeasurementsFromJSON(newJson), req.params["sensorMac"]);
 
       res.status(201).send();
     } catch (error) {
