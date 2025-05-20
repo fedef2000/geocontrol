@@ -2,7 +2,9 @@ import { Measurement as MeasurementDTO } from "@dto/Measurement";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { InvalidInputDataError } from "@models/errors/InvalidInputDataError";
+import { NotFoundError } from "@models/errors/NotFoundError";
 import { MeasurementRepository } from "@repositories/MeasurementRepository";
+import { NetworkRepository } from "@repositories/NetworkRepository";
 import {
   mapMeasurementDAOToDTO,
   mapMeasurementsToOutliers,
@@ -102,24 +104,79 @@ export async function getSensorOutliers(
   return mapMeasurementsToOutliers(measurements);
 }
 
-export async function getNetworkMeasurements(): Promise<MeasurementsDTO[]> {
+export async function getNetworkMeasurements(
+  networkCode: string,
+  sensorMacs?: string[],
+  startDate?: string,
+  endDate?: string
+): Promise<MeasurementsDTO[]> {
   const measurementRepo = new MeasurementRepository();
+  const networkRepo = new NetworkRepository();
+  
+  // 1. 检查网络是否存在
+  const network = await networkRepo.getNetworkByCode(networkCode);
+  if (!network) {
+    throw new NotFoundError(`Network with code '${networkCode}' not found`);
+  }
+  
+  // 2. 处理日期参数
+  const startDateUTC: Date = parseISODateParamToUTC(startDate);
+  const endDateUTC: Date = parseISODateParamToUTC(endDate);
+  
+  if (startDate && !startDateUTC) {
+    throw new InvalidInputDataError(
+      "request/query/startDate must match format 'date-time'"
+    );
+  }
 
-  // Steps
-
-  // 1. Check network existence
-  // 2. If sensorMacs is defined, use it to build the where object
-  //    (what happens if an invalid string is passed?)
-  // 3. Query NetworkRepo and get all sensor belonging to it, filter it and return sensorMacArray
-  // 4. Query MeasurementRepo and get all sensor where sensorMac in sensorMacArray
-  // To achieve step 4., use "In" from TypeORM:
-  //  where: {
-  //   sensorMacAddress: In(sensorMacArray)
-  // }
-
-  // measurementRepo.getNetworkMeasurements();
-
-  return undefined;
+  if (endDate && !endDateUTC) {
+    throw new InvalidInputDataError(
+      "request/query/endDate must match format 'date-time'"
+    );
+  }
+  
+  // 3\get measurement
+  const measurements = await measurementRepo.getNetworkMeasurements(
+    network,
+    sensorMacs,
+    startDateUTC,
+    endDateUTC
+  );
+  
+  //4\group by sensormac
+  const measurementsBySensor = new Map<string, MeasurementDAO[]>();
+  
+  measurements.forEach(measurement => {
+    const sensorMac = measurement.sensorMacAddress.toString();
+    if (!measurementsBySensor.has(sensorMac)) {
+      measurementsBySensor.set(sensorMac, []);
+    }
+    measurementsBySensor.get(sensorMac).push(measurement);
+  });
+  
+  // 5. 为每个传感器创建MeasurementsDTO
+  const result: MeasurementsDTO[] = [];
+  
+  for (const [sensorMac, sensorMeasurements] of measurementsBySensor.entries()) {
+    const rawMeasurements = {
+      sensorMacAddress: sensorMac,
+      measurements: sensorMeasurements.map(mapMeasurementDAOToDTO)
+    };
+    
+    const measurementsDTO = {
+      sensorMacAddress: sensorMac,
+      stats: computeStats(
+        rawMeasurements,
+        startDate,
+        endDate
+      ),
+      measurements: rawMeasurements.measurements
+    };
+    
+    result.push(flagOutliers(measurementsDTO));
+  }
+  
+  return result;
 }
 
 export async function getNetworkStats(): Promise<MeasurementsDTO[]> {
