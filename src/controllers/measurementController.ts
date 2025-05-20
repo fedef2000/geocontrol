@@ -113,13 +113,13 @@ export async function getNetworkMeasurements(
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
   
-  // 1. 检查网络是否存在
+  // 1. check exsit
   const network = await networkRepo.getNetworkByCode(networkCode);
   if (!network) {
     throw new NotFoundError(`Network with code '${networkCode}' not found`);
   }
   
-  // 2. 处理日期参数
+  // 2. date format
   const startDateUTC: Date = parseISODateParamToUTC(startDate);
   const endDateUTC: Date = parseISODateParamToUTC(endDate);
   
@@ -135,7 +135,7 @@ export async function getNetworkMeasurements(
     );
   }
   
-  // 3\get measurement
+  // 3. get measurement
   const measurements = await measurementRepo.getNetworkMeasurements(
     network,
     sensorMacs,
@@ -143,7 +143,7 @@ export async function getNetworkMeasurements(
     endDateUTC
   );
   
-  //4\group by sensormac
+  //4. group by sensormac
   const measurementsBySensor = new Map<string, MeasurementDAO[]>();
   
   measurements.forEach(measurement => {
@@ -154,7 +154,7 @@ export async function getNetworkMeasurements(
     measurementsBySensor.get(sensorMac).push(measurement);
   });
   
-  // 5. 为每个传感器创建MeasurementsDTO
+  // 5. MeasurementsDTO for each sensors
   const result: MeasurementsDTO[] = [];
   
   for (const [sensorMac, sensorMeasurements] of measurementsBySensor.entries()) {
