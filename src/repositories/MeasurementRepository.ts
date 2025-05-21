@@ -143,28 +143,9 @@ export class MeasurementRepository {
   }
 
   async getSensorMeasurements(
-    sensor: SensorDAO,
-    startDate?: Date,
-    endDate?: Date
+    sensor: SensorDAO
   ): Promise<MeasurementDAO[]> {
-    let errorMessage: String;
-    let where: FindOptionsWhere<MeasurementDAO> = { sensor };
 
-    if (startDate && endDate) {
-      where.createdAt = Between(startDate, endDate);
-      errorMessage = `No measurements by sensor ${sensor.macAddress} created after ${startDate} and before ${endDate}.`;
-    } else if (startDate) {
-      where.createdAt = MoreThan(startDate);
-      errorMessage = `No measurements by sensor ${sensor.macAddress} created after ${startDate}.`;
-    } else if (endDate) {
-      where.createdAt = LessThan(endDate);
-      errorMessage = `No measurements by sensor ${sensor.macAddress} created before ${endDate}.`;
-    } else {
-      errorMessage = `No measurements by sensor ${sensor.macAddress}`;
-    }
-    // if (errorMessage)
-    //   console.log(errorMessage)
-
-    return (await this.repo.find({ where }));
+    return (await this.repo.find({ where: { sensor } }));
   }
 }

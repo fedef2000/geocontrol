@@ -14,6 +14,8 @@ import {
 } from "@services/mapperService";
 import { computeStats, flagOutliers } from "@services/statsService";
 import { findOrThrowNotFound, parseISODateParamToUTC } from "@utils";
+import { raw } from "mysql2";
+import { start } from "repl";
 
 export async function storeSensorMeasurements(
   Measurements: MeasurementsDTO,
@@ -75,7 +77,6 @@ export async function getSensorMeasurements(
     () => true,
     `Sensor with MAC address '${sensorMac}' not found`
   )
-  // TODO: perform checks on topology correctness
 
   const startDateUTC: Date = parseISODateParamToUTC(startDate);
   const endDateUTC: Date = parseISODateParamToUTC(endDate);
@@ -92,12 +93,9 @@ export async function getSensorMeasurements(
   const rawMeasurements = {
     sensorMacAddress: sensor.macAddress,
     measurements: (
-      await measurementRepo.getSensorMeasurements(
-        sensor,
-        startDate ? startDateUTC : undefined,
-        endDate ? endDateUTC : undefined
-      )
-    ).map(mapMeasurementDAOToDTO),
+      await measurementRepo.getSensorMeasurements(sensor)
+    ).map(mapMeasurementDAOToDTO)
+      .filter(m => isWithinDateRange(m, startDateUTC, endDateUTC)),
   };
 
   const measurements = {
@@ -231,7 +229,7 @@ async function getNetworkFunction(
   sensorMacArray?: string[],
   startDate?: string,
   endDate?: string,
-  ): Promise<MeasurementsDTO[]> {
+): Promise<MeasurementsDTO[]> {
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
 
@@ -277,12 +275,22 @@ async function getNetworkFunction(
 
   const measurementsArray = await Promise.all(
     filteredSensors.map(sensor => getterFunction(
-      network.code, 
-      sensor.gateway.macAddress, 
-      sensor.macAddress, 
+      network.code,
+      sensor.gateway.macAddress,
+      sensor.macAddress,
       startDate,
       endDate))
   );
 
   return measurementsArray;
+}
+
+
+function isWithinDateRange(measurement: MeasurementDTO, startDate?: Date, endDate?: Date) {
+  if (!measurement.createdAt) return false;
+
+  if (startDate && measurement.createdAt < startDate) return false;
+  if (endDate && measurement.createdAt > endDate) return false;
+
+  return true;
 }
