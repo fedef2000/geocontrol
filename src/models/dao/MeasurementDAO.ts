@@ -1,6 +1,4 @@
-import { Entity, PrimaryColumn, Column, ManyToOne, PrimaryGeneratedColumn, Index } from "typeorm";
-import { Measurement } from "../dto/Measurement";
-import { Stats } from "../dto/Stats";
+import { Entity, Column, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { SensorDAO } from "./SensorDAO";
 
 @Entity("measurement")

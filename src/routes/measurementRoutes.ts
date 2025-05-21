@@ -54,7 +54,6 @@ router.get(
           req.params.networkCode,
           req.params.gatewayMac,
           req.params.sensorMac,
-          // startDate, endDate is in req.query ???
           req.query.startDate as string,
           req.query.endDate as string
         )
@@ -76,7 +75,6 @@ router.get(
           req.params.networkCode,
           req.params.gatewayMac,
           req.params.sensorMac,
-          // startDate, endDate is in req.query ???
           req.query.startDate as string,
           req.query.endDate as string
         )
@@ -98,7 +96,6 @@ router.get(
           req.params.networkCode,
           req.params.gatewayMac,
           req.params.sensorMac,
-          // startDate, endDate is in req.query ???
           req.query.startDate as string,
           req.query.endDate as string
         )
@@ -121,7 +118,6 @@ router.get(
       res.status(200).json(
         await getNetworkMeasurements(
           req.params["networkCode"],
-          // sensorMac[], startDate, endDate is in req.query ???
           sensorMacs, // sensorMac filter array
           req.query.startDate as string,
           req.query.endDate as string
@@ -139,11 +135,13 @@ router.get(
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
     try {
+      const rawSensorMacs = req.query.sensorMacs ? req.query.sensorMacs[0] : [];
+      const sensorMacs = typeof (rawSensorMacs) === "string" ? rawSensorMacs.split(",") : [];
+
       res.status(200).json(
         await getNetworkStats(
           req.params["networkCode"],
-          // sensorMac[], startDate, endDate is in req.query ???
-          [], // sensorMac filter array
+          sensorMacs, // sensorMac filter array
           req.query.startDate as string,
           req.query.endDate as string
         )
@@ -160,11 +158,13 @@ router.get(
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
     try {
+      const rawSensorMacs = req.query.sensorMacs ? req.query.sensorMacs[0] : [];
+      const sensorMacs = typeof (rawSensorMacs) === "string" ? rawSensorMacs.split(",") : [];
+
       res.status(200).json(
         await getNetworkOutliers(
           req.params["networkCode"],
-          // sensorMac[], startDate, endDate is in req.query ???
-          [], // sensorMac filter array
+          sensorMacs, // sensorMac filter array
           req.query.startDate as string,
           req.query.endDate as string
         )

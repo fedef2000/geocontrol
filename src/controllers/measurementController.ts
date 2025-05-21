@@ -1,8 +1,6 @@
 import { Measurement as MeasurementDTO } from "@dto/Measurement";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
-import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { InvalidInputDataError } from "@models/errors/InvalidInputDataError";
-import { NotFoundError } from "@models/errors/NotFoundError";
 import { GatewayRepository } from "@repositories/GatewayRepository";
 import { MeasurementRepository } from "@repositories/MeasurementRepository";
 import { NetworkRepository } from "@repositories/NetworkRepository";
@@ -14,8 +12,7 @@ import {
 } from "@services/mapperService";
 import { computeStats, flagOutliers } from "@services/statsService";
 import { findOrThrowNotFound, parseISODateParamToUTC } from "@utils";
-import { raw } from "mysql2";
-import { start } from "repl";
+
 
 export async function storeSensorMeasurements(
   Measurements: MeasurementsDTO,
