@@ -276,7 +276,12 @@ async function getNetworkFunction(
   // ask prof if efficiency is enough
 
   const measurementsArray = await Promise.all(
-    filteredSensors.map(sensor => getterFunction(network.code, sensor.gateway.macAddress, sensor.macAddress, startDate, endDate))
+    filteredSensors.map(sensor => getterFunction(
+      network.code, 
+      sensor.gateway.macAddress, 
+      sensor.macAddress, 
+      startDate,
+      endDate))
   );
 
   return measurementsArray;

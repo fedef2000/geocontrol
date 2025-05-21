@@ -1,5 +1,5 @@
 import { AppDataSource } from "@database";
-import { Between, FindOperator, In, LessThan, MoreThan, Repository } from "typeorm";
+import { Between, FindOperator, In, LessThan, MoreThan, FindOptionsWhere, Repository } from "typeorm";
 import { MeasurementDAO } from "@dao/MeasurementDAO";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
@@ -16,7 +16,6 @@ import { mapMeasurementsToStats, mapMeasurementsToOutliers } from "@services/map
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { Stats } from "@dto/Stats";
 import { SensorDAO } from "@models/dao/SensorDAO";
-
 
 export class MeasurementRepository {
   private repo: Repository<MeasurementDAO>;
@@ -149,7 +148,7 @@ export class MeasurementRepository {
     endDate?: Date
   ): Promise<MeasurementDAO[]> {
     let errorMessage: String;
-    let where: any = { sensor };
+    let where: FindOptionsWhere<MeasurementDAO> = { sensor };
 
     if (startDate && endDate) {
       where.createdAt = Between(startDate, endDate);
@@ -161,9 +160,10 @@ export class MeasurementRepository {
       where.createdAt = LessThan(endDate);
       errorMessage = `No measurements by sensor ${sensor.macAddress} created before ${endDate}.`;
     } else {
-      where.createdAt = undefined;
       errorMessage = `No measurements by sensor ${sensor.macAddress}`;
     }
+    // if (errorMessage)
+    //   console.log(errorMessage)
 
     return (await this.repo.find({ where }));
   }
