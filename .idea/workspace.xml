@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/models/dao/GatewayDAO.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/dao/GatewayDAO.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/dao/MeasurementDAO.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/dao/MeasurementDAO.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/dao/NetworkDAO.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/dao/NetworkDAO.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/dao/SensorDAO.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/dao/SensorDAO.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="dev-topology" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="2wRhc3TrNlDKugPc7FqJPtYiCWB" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Jest.UserRepository: SQLite in-memory.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.UserRepository: mocked database.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/fede/Desktop/geocontrol&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs.jest.jest_package&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/jest&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager" selected="Jest.UserRepository: mocked database">
+    <configuration name="UserRepository: SQLite in-memory" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/unit/repositories/UserRepository.db.test.ts" />
+      <test-names>
+        <test-name value="UserRepository: SQLite in-memory" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="UserRepository: mocked database" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/unit/repositories/UserRepository.mock.test.ts" />
+      <test-names>
+        <test-name value="UserRepository: mocked database" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Jest.UserRepository: mocked database" />
+        <item itemvalue="Jest.UserRepository: SQLite in-memory" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-WS-251.25410.117" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="" />
+      <created>1746010369271</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1746010369271</updated>
+      <workItem from="1746010370386" duration="621000" />
+      <workItem from="1746023449179" duration="9084000" />
+      <workItem from="1746091422155" duration="8479000" />
+      <workItem from="1746190868745" duration="3404000" />
+      <workItem from="1746435267740" duration="1730000" />
+      <workItem from="1746462430374" duration="281000" />
+      <workItem from="1746618290631" duration="629000" />
+      <workItem from="1746697843572" duration="30000" />
+      <workItem from="1746722277084" duration="902000" />
+      <workItem from="1746783792697" duration="1219000" />
+      <workItem from="1747124340760" duration="213000" />
+      <workItem from="1747227278888" duration="3481000" />
+      <workItem from="1747301826671" duration="634000" />
+      <workItem from="1747309708095" duration="714000" />
+      <workItem from="1747563156507" duration="12776000" />
+      <workItem from="1747731826420" duration="412000" />
+      <workItem from="1747834693081" duration="836000" />
+      <workItem from="1747835531278" duration="327000" />
+      <workItem from="1747853545300" duration="9000" />
+      <workItem from="1747906705732" duration="3915000" />
+      <workItem from="1748020851786" duration="385000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

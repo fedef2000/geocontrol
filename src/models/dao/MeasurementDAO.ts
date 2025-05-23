@@ -10,7 +10,7 @@ export class MeasurementDAO {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements, { nullable: true, onUpdate: "CASCADE" })
+  @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements, { nullable: true, onDelete:"CASCADE", onUpdate: "CASCADE" })
   sensor: SensorDAO;
 
   @Column({ nullable: false })
