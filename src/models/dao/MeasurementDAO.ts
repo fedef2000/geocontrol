@@ -16,6 +16,6 @@ export class MeasurementDAO {
   @Column({ nullable: false })
   createdAt: Date;
 
-  @Column({ nullable: false })
+  @Column("float", { nullable: false })
   value: number;
 }
