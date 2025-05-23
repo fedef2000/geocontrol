@@ -2,10 +2,10 @@ import { AppDataSource } from "@database";
 import { Repository } from "typeorm";
 import { SensorDAO } from "@dao/SensorDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
-import {GatewayDAO} from "@dao/GatewayDAO";
-import {GatewayRepository} from "@repositories/GatewayRepository";
-import {NetworkRepository} from "@repositories/NetworkRepository";
-import {Sensor as SensorDTO} from "@dto/Sensor";
+import { GatewayDAO } from "@dao/GatewayDAO";
+import { GatewayRepository } from "@repositories/GatewayRepository";
+import { NetworkRepository } from "@repositories/NetworkRepository";
+import { Sensor as SensorDTO } from "@dto/Sensor";
 
 export class SensorRepository {
     private repo: Repository<SensorDAO>;
@@ -15,7 +15,7 @@ export class SensorRepository {
     }
 
     getAllSensors(gateway: GatewayDAO): Promise<SensorDAO[]> {
-        return this.repo.find({where: {gateway:gateway}});
+        return this.repo.find({ where: { gateway: gateway } });
     }
 
     async createSensor(

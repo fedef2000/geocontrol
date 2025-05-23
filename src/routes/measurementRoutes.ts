@@ -4,6 +4,9 @@ import {
   getSensorStats,
   getSensorOutliers,
   storeSensorMeasurements,
+  getNetworkMeasurements,
+  getNetworkStats,
+  getNetworkOutliers,
 } from "@controllers/measurementController";
 import { authenticateUser } from "@middlewares/authMiddleware";
 import { MeasurementsFromJSON } from "@dto/Measurements";
@@ -25,8 +28,13 @@ router.post(
       const newJson: MeasurementsDTO = {
         sensorMacAddress: req.params.sensorMac,
         measurements: body,
-      }
-      await storeSensorMeasurements(MeasurementsFromJSON(newJson));
+      };
+      await storeSensorMeasurements(
+        MeasurementsFromJSON(newJson),
+        req.params["networkCode"],
+        req.params["gatewayMac"],
+        req.params["sensorMac"]
+      );
 
       res.status(201).send();
     } catch (error) {
@@ -41,17 +49,15 @@ router.get(
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
     try {
-      res
-        .status(200)
-        .json(
-          await getSensorMeasurements(
-            req.params.networkCode,
-            req.params.gatewayMac,
-            req.params.sensorMac,
-            req.params.startDate ? req.params.startDate : undefined,
-            req.params.endDate ? req.params.endDate : undefined
-          )
-        );
+      res.status(200).json(
+        await getSensorMeasurements(
+          req.params.networkCode,
+          req.params.gatewayMac,
+          req.params.sensorMac,
+          req.query.startDate as string,
+          req.query.endDate as string
+        )
+      );
     } catch (error) {
       next(error);
     }
@@ -64,17 +70,15 @@ router.get(
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
     try {
-      res
-        .status(200)
-        .json(
-          await getSensorStats(
-            req.params.networkCode,
-            req.params.gatewayMac,
-            req.params.sensorMac,
-            req.params.startDate ? req.params.startDate : undefined,
-            req.params.endDate ? req.params.endDate : undefined
-          )
-        );
+      res.status(200).json(
+        await getSensorStats(
+          req.params.networkCode,
+          req.params.gatewayMac,
+          req.params.sensorMac,
+          req.query.startDate as string,
+          req.query.endDate as string
+        )
+      );
     } catch (error) {
       next(error);
     }
@@ -87,17 +91,15 @@ router.get(
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
     try {
-      res
-        .status(200)
-        .json(
-          await getSensorOutliers(
-            req.params.networkCode,
-            req.params.gatewayMac,
-            req.params.sensorMac,
-            req.params.startDate ? req.params.startDate : undefined,
-            req.params.endDate ? req.params.endDate : undefined
-          )
-        );
+      res.status(200).json(
+        await getSensorOutliers(
+          req.params.networkCode,
+          req.params.gatewayMac,
+          req.params.sensorMac,
+          req.query.startDate as string,
+          req.query.endDate as string
+        )
+      );
     } catch (error) {
       next(error);
     }
@@ -107,27 +109,69 @@ router.get(
 // Retrieve measurements for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/measurements",
-  // authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
+  async (req, res, next) => {
+    try {
+      const rawSensorMacs = req.query.sensorMacs ? req.query.sensorMacs[0] : [];
+      const sensorMacs = typeof (rawSensorMacs) === "string" ? rawSensorMacs.split(",") : [];
+
+      res.status(200).json(
+        await getNetworkMeasurements(
+          req.params["networkCode"],
+          sensorMacs, // sensorMac filter array
+          req.query.startDate as string,
+          req.query.endDate as string
+        )
+      );
+    } catch (error) {
+      next(error);
+    }
   }
 );
 
 // Retrieve statistics for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/stats",
-  // authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
+  async (req, res, next) => {
+    try {
+      const rawSensorMacs = req.query.sensorMacs ? req.query.sensorMacs[0] : [];
+      const sensorMacs = typeof (rawSensorMacs) === "string" ? rawSensorMacs.split(",") : [];
+
+      res.status(200).json(
+        await getNetworkStats(
+          req.params["networkCode"],
+          sensorMacs, // sensorMac filter array
+          req.query.startDate as string,
+          req.query.endDate as string
+        )
+      );
+    } catch (error) {
+      next(error);
+    }
   }
 );
 
 // Retrieve only outliers for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/outliers",
-  // authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
+  async (req, res, next) => {
+    try {
+      const rawSensorMacs = req.query.sensorMacs ? req.query.sensorMacs[0] : [];
+      const sensorMacs = typeof (rawSensorMacs) === "string" ? rawSensorMacs.split(",") : [];
+
+      res.status(200).json(
+        await getNetworkOutliers(
+          req.params["networkCode"],
+          sensorMacs, // sensorMac filter array
+          req.query.startDate as string,
+          req.query.endDate as string
+        )
+      );
+    } catch (error) {
+      next(error);
+    }
   }
 );
 
