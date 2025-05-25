@@ -5,10 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/models/dao/GatewayDAO.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/dao/GatewayDAO.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/dao/MeasurementDAO.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/dao/MeasurementDAO.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/dao/NetworkDAO.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/dao/NetworkDAO.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/dao/SensorDAO.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/dao/SensorDAO.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/networkController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/networkController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/repositories/SensorRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/repositories/SensorRepository.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -127,7 +126,9 @@
       <workItem from="1747835531278" duration="327000" />
       <workItem from="1747853545300" duration="9000" />
       <workItem from="1747906705732" duration="3915000" />
-      <workItem from="1748020851786" duration="385000" />
+      <workItem from="1748020851786" duration="1257000" />
+      <workItem from="1748181158235" duration="164000" />
+      <workItem from="1748200617179" duration="366000" />
     </task>
     <servers />
   </component>

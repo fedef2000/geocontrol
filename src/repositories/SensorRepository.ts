@@ -27,7 +27,9 @@ export class SensorRepository {
         gateway: GatewayDAO
     ): Promise<SensorDAO> {
         throwConflictIfFound(
-            [await this.getSensorByMacAddress(gateway, macAddress)],
+            await this.repo.find({
+                where: { macAddress }
+            }),
             () => true,
             `Sensor with MAC address '${macAddress}' already exists`
         );
@@ -66,13 +68,6 @@ export class SensorRepository {
             [await gatewayRepo.getGatewayByMacAddress(network, gatewayMacAddress)],
             () => true,
             `Gateway with MAC address '${gatewayMacAddress}' not found`
-        );
-
-        // Verifica sensore esistente
-        const sensor = findOrThrowNotFound(
-            [await this.getSensorByMacAddress(gateway, sensorMacAddress)],
-            () => true,
-            `Sensor with MAC address '${sensorMacAddress}' not found`
         );
 
         // Verifica conflitti solo se stai cambiando MAC address

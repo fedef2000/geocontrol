@@ -33,15 +33,5 @@ export async function updateNetwork(code: string, networkDto: NetworkDTO): Promi
 
 export async function deleteNetwork(code: string): Promise<void> {
     const networkRepo = new NetworkRepository();
-    const network = findOrThrowNotFound(
-        [await networkRepo.getNetworkByCode(code)],
-        () => true,
-        `Network with code '${code}' not found`
-    );
-
-    for (const gateway of network.gateways) {
-        await deleteGateway(code, gateway.macAddress);
-    }
-
     await networkRepo.deleteNetwork(code);
 }
