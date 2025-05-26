@@ -70,6 +70,6 @@ export async function deleteSensor(networkCode: string, gatewayMacAddress: strin
 
     const network = await networkRepo.getNetworkByCode(networkCode);
     const gateway = await gatewayRepo.getGatewayByMacAddress(network, gatewayMacAddress);
-    const sensor = await sensorRepo.getSensorByMacAddress(gateway, sensorMacAddress);
-    await sensorRepo.deleteSensor(sensor);
+    // const sensor = await sensorRepo.getSensorByMacAddress(gateway, sensorMacAddress);
+    await sensorRepo.deleteSensor(sensorMacAddress);
 }

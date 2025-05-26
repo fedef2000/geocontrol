@@ -27,9 +27,7 @@ export class SensorRepository {
         gateway: GatewayDAO
     ): Promise<SensorDAO> {
         throwConflictIfFound(
-            await this.repo.find({
-                where: { macAddress }
-            }),
+            await this.repo.find({ where: { macAddress } }),
             () => true,
             `Sensor with MAC address '${macAddress}' already exists`
         );
@@ -67,17 +65,31 @@ export class SensorRepository {
         const gateway = await gatewayRepo.getGatewayByMacAddress(network, gatewayMacAddress);
 
         // Verifica conflitti solo se stai cambiando MAC address
-        if (updatedSensor.macAddress !== sensorMacAddress) {
-            const duplicate = await this.repo.findOne({
-                where: { macAddress: updatedSensor.macAddress }
-            });
+        // if (updatedSensor.macAddress !== sensorMacAddress) {
+        //     const duplicate = await this.repo.findOne({
+        //         where: { macAddress: updatedSensor.macAddress }
+        //     });
 
-            throwConflictIfFound(
-                duplicate ? [duplicate] : [],
-                () => true,
-                `Sensor with MAC address '${updatedSensor.macAddress}' already exists`
-            );
-        }
+        //     throwConflictIfFound(
+        //         duplicate ? [duplicate] : [],
+        //         () => true,
+        //         `Sensor with MAC address '${updatedSensor.macAddress}' already exists`
+        //     );
+        // }
+
+        // check if updatedSensor's Mac is alredy in use
+        throwConflictIfFound(
+            await this.repo.find({ where: { macAddress: updatedSensor.macAddress } }),
+            () => true,
+            `Sensor with MAC address '${updatedSensor.macAddress}' already exists`
+        )
+
+        // check if sensor exists
+        findOrThrowNotFound(
+            await this.repo.find({ where: { macAddress: sensorMacAddress, gateway: gateway } }),
+            () => true,
+            `Sensor with MAC address '${sensorMacAddress}' not found`
+        )
 
         // Esegui l'update diretto
         await this.repo.update(
@@ -93,7 +105,14 @@ export class SensorRepository {
         );
     }
 
-    async deleteSensor(sensor: SensorDAO,): Promise<void> {
+    async deleteSensor(sensorMacAddress: string,): Promise<void> {
+        // check if sensor exists
+        const sensor = findOrThrowNotFound(
+            await this.repo.find({ where: { macAddress: sensorMacAddress } }),
+            () => true,
+            `Sensor with MAC address '${sensorMacAddress}' not found`
+        )
+
         await this.repo.remove(sensor);
     }
 }
