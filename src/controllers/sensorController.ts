@@ -6,6 +6,8 @@ import {NetworkRepository} from "@repositories/NetworkRepository";
 import {findOrThrowNotFound} from "@utils";
 
 export async function getAllSensors(networkCode: string, gatewayMacAddress: string): Promise<SensorDTO[]> {
+    networkCode = networkCode.toUpperCase();
+    gatewayMacAddress = gatewayMacAddress.toUpperCase();
     const sensorRepo = new SensorRepository();
     const gatewayRepo = new GatewayRepository();
     const networkRepo = new NetworkRepository();
@@ -24,6 +26,9 @@ export async function getAllSensors(networkCode: string, gatewayMacAddress: stri
 }
 
 export async function createSensor(sensor: SensorDTO, networkCode:string, gatewayMacAddress: string): Promise<void> {
+    sensor.macAddress = sensor.macAddress.toUpperCase();
+    networkCode = networkCode.toUpperCase();
+    gatewayMacAddress = gatewayMacAddress.toUpperCase();
     const sensorRepo = new SensorRepository();
     const gatewayRepo = new GatewayRepository();
     const networkRepo = new NetworkRepository();
@@ -41,7 +46,10 @@ export async function createSensor(sensor: SensorDTO, networkCode:string, gatewa
     await sensorRepo.createSensor(sensor.macAddress, sensor.name, sensor.description, sensor.variable, sensor.unit, gateway);
 }
 
-export async function getSensorByMacAddress(networkCode: string, gatewayMacAddress: string, SensorMacAddress: string): Promise<SensorDTO> {
+export async function getSensorByMacAddress(networkCode: string, gatewayMacAddress: string, sensorMacAddress: string): Promise<SensorDTO> {
+    networkCode = networkCode.toUpperCase();
+    gatewayMacAddress = gatewayMacAddress.toUpperCase();
+    sensorMacAddress = sensorMacAddress.toUpperCase();
     const sensorRepo = new SensorRepository();
     const gatewayRepo = new GatewayRepository();
     const networkRepo = new NetworkRepository();
@@ -56,20 +64,27 @@ export async function getSensorByMacAddress(networkCode: string, gatewayMacAddre
         `Gateway with MAC address '${gatewayMacAddress}' not found`
     )
     const sensor = findOrThrowNotFound(
-        [await sensorRepo.getSensorByMacAddress(gateway, SensorMacAddress)],
+        [await sensorRepo.getSensorByMacAddress(gateway, sensorMacAddress)],
         () => true,
-        `Sensor with MAC address '${SensorMacAddress}' not found`
+        `Sensor with MAC address '${sensorMacAddress}' not found`
     )
 
     return mapSensorDAOToDTO(sensor);
 }
 
-export async function updateSensor(networkCode: string, gatewayMacAddress: string, SensorMacAddress: string, updatedSensor: SensorDTO): Promise<void> {
+export async function updateSensor(networkCode: string, gatewayMacAddress: string, sensorMacAddress: string, updatedSensor: SensorDTO): Promise<void> {
+    networkCode = networkCode.toUpperCase();
+    gatewayMacAddress = gatewayMacAddress.toUpperCase();
+    sensorMacAddress = sensorMacAddress.toUpperCase();
+    updatedSensor.macAddress = updatedSensor.macAddress.toUpperCase();
     const sensorRepo = new SensorRepository();
-    await sensorRepo.updateSensor(networkCode, gatewayMacAddress, SensorMacAddress, updatedSensor);
+    await sensorRepo.updateSensor(networkCode, gatewayMacAddress, sensorMacAddress, updatedSensor);
 }
 
-export async function deleteSensor(networkCode: string, gatewayMacAddress: string, SensorMacAddress: string): Promise<void> {
+export async function deleteSensor(networkCode: string, gatewayMacAddress: string, sensorMacAddress: string): Promise<void> {
+    networkCode = networkCode.toUpperCase();
+    gatewayMacAddress = gatewayMacAddress.toUpperCase();
+    sensorMacAddress = sensorMacAddress.toUpperCase();
     const sensorRepo = new SensorRepository();
     const gatewayRepo = new GatewayRepository();
     const networkRepo = new NetworkRepository();
@@ -81,9 +96,9 @@ export async function deleteSensor(networkCode: string, gatewayMacAddress: strin
     if (!gateway) {
         throw new Error(`Gateway with MAC address '${gatewayMacAddress}' not found`);
     }
-    const sensor = await sensorRepo.getSensorByMacAddress(gateway, SensorMacAddress);
+    const sensor = await sensorRepo.getSensorByMacAddress(gateway, sensorMacAddress);
     if (!sensor) {
-        throw new Error(`Sensor with MAC address '${SensorMacAddress}' not found`);
+        throw new Error(`Sensor with MAC address '${sensorMacAddress}' not found`);
     }
     await sensorRepo.deleteSensor(sensor);
 }

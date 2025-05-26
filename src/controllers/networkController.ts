@@ -1,7 +1,6 @@
 import { Network as NetworkDTO } from "@dto/Network";
 import { NetworkRepository } from "@repositories/NetworkRepository";
 import { mapNetworkDAOToDTO } from "@services/mapperService";
-import {deleteGateway} from "@controllers/gatewayController";
 import {findOrThrowNotFound} from "@utils";
 
 export async function getAllNetworks(): Promise<NetworkDTO[]> {
@@ -11,6 +10,7 @@ export async function getAllNetworks(): Promise<NetworkDTO[]> {
 }
 
 export async function getNetworkByCode(code:string): Promise<NetworkDTO> {
+    code = code.toUpperCase();
     const networkRepo = new NetworkRepository();
     findOrThrowNotFound(
         [await networkRepo.getNetworkByCode(code)],
@@ -22,16 +22,20 @@ export async function getNetworkByCode(code:string): Promise<NetworkDTO> {
 }
 
 export async function createNetwork(networkDTO: NetworkDTO): Promise<void> {
+    networkDTO.code = networkDTO.code.toUpperCase();
     const networkRepo = new NetworkRepository();
-    await networkRepo.createNetwork(networkDTO.code, networkDTO.name, networkDTO.description);
+    await networkRepo.createNetwork(networkDTO.code.toUpperCase(), networkDTO.name, networkDTO.description);
 }
 
-export async function updateNetwork(code: string, networkDto: NetworkDTO): Promise<void> {
+export async function updateNetwork(code: string, networkDTO: NetworkDTO): Promise<void> {
+    code = code.toUpperCase();
+    networkDTO.code = networkDTO.code.toUpperCase();
     const networkRepo = new NetworkRepository();
-    await networkRepo.updateNetwork(code, networkDto);
+    await networkRepo.updateNetwork(code, networkDTO);
 }
 
 export async function deleteNetwork(code: string): Promise<void> {
+    code = code.toUpperCase();
     const networkRepo = new NetworkRepository();
     await networkRepo.deleteNetwork(code);
 }

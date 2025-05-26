@@ -5,6 +5,7 @@ import { Gateway, Gateway as GatewayDTO } from "@dto/Gateway";
 import { findOrThrowNotFound } from "@utils";
 
 export async function getAllGateways(networkCode: string): Promise<GatewayDTO[]> {
+    networkCode = networkCode.toUpperCase();
     const networkRepo = new NetworkRepository();
     const gatewayRepo = new GatewayRepository();
     const network = findOrThrowNotFound(
@@ -16,10 +17,9 @@ export async function getAllGateways(networkCode: string): Promise<GatewayDTO[]>
     return gateways.map(mapGatewayDAOToDTO);
 }
 
-export async function createGateway(
-    gateway: Gateway,
-    networkCode: string
-): Promise<void> {
+export async function createGateway(gateway: Gateway, networkCode: string): Promise<void> {
+    networkCode = networkCode.toUpperCase();
+    gateway.macAddress = gateway.macAddress.toUpperCase();
     const networkRepo = new NetworkRepository();
     const gatewayRepo = new GatewayRepository();
     const network = findOrThrowNotFound(
@@ -27,20 +27,24 @@ export async function createGateway(
         () => true,
         `Network with code '${networkCode}' not found`
     )
-    await gatewayRepo.createGateway(gateway.macAddress, gateway.name, gateway.description, network);
+    await gatewayRepo.createGateway(gateway.macAddress.toUpperCase(), gateway.name, gateway.description, network);
 }
 
 export async function getGatewayByMacAddress(networkCode: string, macAddress: string): Promise<GatewayDTO> {
+    networkCode = networkCode.toUpperCase();
+    macAddress = macAddress.toUpperCase();
     const gatewayRepo = new GatewayRepository();
     const networkRepo = new NetworkRepository();
-    const network = await networkRepo.getNetworkByCode(networkCode);
-    if (!network) {
-        throw new Error(`Network with code '${networkCode}' not found`);
-    }
-    const gateway = await gatewayRepo.getGatewayByMacAddress(network, macAddress);
-    if (!gateway) {
-        throw new Error(`Gateway not found`);
-    }
+    const network = findOrThrowNotFound(
+        [await networkRepo.getNetworkByCode(networkCode)],
+        () => true,
+        `Network with code '${networkCode}' not found`
+    )
+    const gateway = findOrThrowNotFound(
+        [await gatewayRepo.getGatewayByMacAddress(network, macAddress)],
+        () => true,
+        `Gateway with macAddress '${macAddress}' not found`
+    )
     return mapGatewayDAOToDTO(gateway);
 }
 
@@ -49,11 +53,16 @@ export async function updateGateway(
     gatewayMacAddress: string,
     updatedGateway: GatewayDTO
 ): Promise<void> {
+    networkCode = networkCode.toUpperCase();
+    gatewayMacAddress = gatewayMacAddress.toUpperCase();
+    updatedGateway.macAddress = updatedGateway.macAddress.toUpperCase();
     const gatewayRepo = new GatewayRepository();
     await gatewayRepo.updateGateway(networkCode, gatewayMacAddress, updatedGateway);
 }
 
 export async function deleteGateway(networkCode: string, gatewayMacAddress: string): Promise<void> {
+    networkCode = networkCode.toUpperCase();
+    gatewayMacAddress = gatewayMacAddress.toUpperCase();
     const gatewayRepo = new GatewayRepository();
     await gatewayRepo.deleteGateway(networkCode, gatewayMacAddress);
 }

@@ -20,6 +20,9 @@ export async function storeSensorMeasurements(
   gatewayMac: string,
   sensorMac: string
 ): Promise<void> {
+  networkCode = networkCode.toUpperCase();
+  gatewayMac = gatewayMac.toUpperCase();
+  sensorMac = sensorMac.toUpperCase();
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
   const gatewayRepo = new GatewayRepository();
@@ -54,6 +57,9 @@ export async function getSensorMeasurements(
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO> {
+  networkCode = networkCode.toUpperCase();
+  gatewayMac = gatewayMac.toUpperCase();
+  sensorMac = sensorMac.toUpperCase();
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
   const gatewayRepo = new GatewayRepository();
@@ -115,6 +121,9 @@ export async function getSensorStats(
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO> {
+  networkCode = networkCode.toUpperCase();
+  gatewayMac = gatewayMac.toUpperCase();
+  sensorMac = sensorMac.toUpperCase();
   const measurements = await getSensorMeasurements(
     networkCode,
     gatewayMac,
@@ -132,6 +141,9 @@ export async function getSensorOutliers(
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO> {
+  networkCode = networkCode.toUpperCase();
+  gatewayMac = gatewayMac.toUpperCase();
+  sensorMac = sensorMac.toUpperCase();
   const measurements = await getSensorMeasurements(
     networkCode,
     gatewayMac,
@@ -148,7 +160,7 @@ export async function getNetworkMeasurements(
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO[]> {
-
+  networkCode = networkCode.toUpperCase();
   return getNetworkFunction(getSensorMeasurements, networkCode, sensorMacArray, startDate, endDate);
 
   // // 4. get measurement
@@ -200,6 +212,8 @@ export async function getNetworkStats(
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO[]> {
+  networkCode = networkCode.toUpperCase();
+
   const measurementRepo = new MeasurementRepository();
 
   // Steps
@@ -213,6 +227,8 @@ export async function getNetworkOutliers(
   startDate?: string,
   endDate?: string
 ): Promise<MeasurementsDTO[]> {
+  networkCode = networkCode.toUpperCase();
+
   const measurementRepo = new MeasurementRepository();
 
   // Steps
@@ -227,6 +243,8 @@ async function getNetworkFunction(
   startDate?: string,
   endDate?: string,
 ): Promise<MeasurementsDTO[]> {
+  networkCode = networkCode.toUpperCase();
+
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
 
