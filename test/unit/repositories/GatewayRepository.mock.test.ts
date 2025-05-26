@@ -4,8 +4,6 @@ import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { GatewayRepository } from "@repositories/GatewayRepository";
 import { NetworkRepository } from "@repositories/NetworkRepository";
-import exp from "constants";
-import e from "express";
 
 const mockFind = jest.fn();
 const mockSave = jest.fn();
@@ -24,7 +22,6 @@ jest.mock("@database", () => ({
 }));
 
 describe("GatewayRepository: mocked database", () => {
-    const networkRepo = new NetworkRepository();
     const gatewayRepo = new GatewayRepository();
     const network = new NetworkDAO();
     network.code = "NetCode1";
