@@ -2,7 +2,7 @@ import { AppDataSource } from "@database";
 import { Repository } from "typeorm";
 import { NetworkDAO } from "@dao/NetworkDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
-import { Network as NetworkDTO} from "@dto/Network";
+import { Network as NetworkDTO } from "@dto/Network";
 
 export class NetworkRepository {
     private repo: Repository<NetworkDAO>;
@@ -12,13 +12,12 @@ export class NetworkRepository {
     }
 
     getAllNetworks(): Promise<NetworkDAO[]> {
-        return this.repo.find({relations: ["gateways", "gateways.sensors"]});
+        return this.repo.find({ relations: ["gateways", "gateways.sensors"] });
     }
 
-    async getNetworkByCode(code:string): Promise<NetworkDAO> {
-        // return this.repo.findOne({where: {code}, relations: ["gateways", "gateways.sensors"]});
+    async getNetworkByCode(code: string): Promise<NetworkDAO> {
         return findOrThrowNotFound(
-            await this.repo.find({where: {code}, relations: ["gateways", "gateways.sensors"]}),
+            await this.repo.find({ where: { code }, relations: ["gateways", "gateways.sensors"] }),
             () => true,
             `Network with code ${code} not found`
         );
@@ -71,5 +70,5 @@ export class NetworkRepository {
         )
         await this.repo.remove(await this.getNetworkByCode(code));
     }
-    
+
 }
