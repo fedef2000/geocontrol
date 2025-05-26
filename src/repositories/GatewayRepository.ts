@@ -44,7 +44,6 @@ export class GatewayRepository {
             () => true,
             `Gateway with MAC ${macAddress} not found`
         );
-        // return this.repo.findOne({ where: { macAddress, network }, relations: ["sensors"] });
     }
 
     async updateGateway(
