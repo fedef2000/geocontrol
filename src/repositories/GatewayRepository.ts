@@ -92,19 +92,17 @@ export class GatewayRepository {
 
     async deleteGateway(networkCode: string, macAddress: string): Promise<void> {
         const networkRepo = new NetworkRepository();
-        const network = findOrThrowNotFound(
-            [await networkRepo.getNetworkByCode(networkCode)],
-            () => true,
-            `Network with code '${networkCode}' not found`
-        )
+        // const network = findOrThrowNotFound(
+        //     [await networkRepo.getNetworkByCode(networkCode)],
+        //     () => true,
+        //     `Network with code '${networkCode}' not found`
+        // )
+        const network = await networkRepo.getNetworkByCode(networkCode);
         const gateway = findOrThrowNotFound(
-            [await this.getGatewayByMacAddress(network, macAddress)],
+            await this.repo.find({ where: { macAddress } }),
             () => true,
             `Gateway with MAC address '${macAddress}' not found`
         )
-        for (const sensor of gateway.sensors) {
-            await deleteSensor(network.code, gateway.macAddress, sensor.macAddress);
-        }
 
         await this.repo.remove(gateway);
     }
