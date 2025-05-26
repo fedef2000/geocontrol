@@ -1,5 +1,7 @@
+import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { NetworkRepository } from "@repositories/NetworkRepository";
 import { mock } from "node:test";
+import { resolve } from "path";
 
 const mockFind = jest.fn();
 const mockFindOne = jest.fn();
@@ -26,11 +28,40 @@ describe("NetworkRepository: mocked database", () => {
     jest.clearAllMocks();
   });
 
-  it("create network", async () => {});
+  it("create network", async () => {
+    mockFind.mockResolvedValue([]);
+
+    const savedNetwork = new NetworkDAO();
+    savedNetwork.code = "NetCode1";
+    savedNetwork.description = "Description of NetCode1";
+    savedNetwork.gateways = [];
+    savedNetwork.name = "Network One";
+
+    mockSave.mockResolvedValue(savedNetwork);
+
+    const result = await repo.createNetwork(
+      "NetCode1",
+      "Network One",
+      "Description of NetCode1"
+    );
+
+    expect(result).toBeInstanceOf(NetworkDAO);
+    expect(result.code).toBe("NetCode1");
+    expect(result.name).toBe("Network One");
+    expect(result.description).toBe("Description of NetCode1");
+    expect(result.gateways).toStrictEqual([]);
+    expect(mockSave).toHaveBeenCalledWith({
+      code: "NetCode1",
+      name: "Network One",
+      description: "Description of NetCode1",
+      gateways: [],
+    });
+  });
   it("create network: conflict", async () => {});
   it("find network by network code", async () => {});
   it("find network by network code: not found", async () => {});
-  it("update network with network code");
-  it("update network with network code: not existing");
-  it("")
+  it("update network with network code", async () => {});
+  it("update network with network code: not existing", async () => {});
+  it("delete user", async () => {});
+  it("delete user: not found", async () => {});
 });
