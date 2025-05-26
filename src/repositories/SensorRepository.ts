@@ -105,7 +105,14 @@ export class SensorRepository {
         );
     }
 
-    async deleteSensor(sensor: SensorDAO,): Promise<void> {
+    async deleteSensor(sensorMacAddress: string,): Promise<void> {
+        // check if sensor exists
+        const sensor = findOrThrowNotFound(
+            await this.repo.find({ where: { macAddress: sensorMacAddress } }),
+            () => true,
+            `Sensor with MAC address '${sensorMacAddress}' not found`
+        )
+
         await this.repo.remove(sensor);
     }
 }
