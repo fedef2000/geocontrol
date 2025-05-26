@@ -15,8 +15,13 @@ export class NetworkRepository {
         return this.repo.find({relations: ["gateways", "gateways.sensors"]});
     }
 
-    getNetworkByCode(code:string): Promise<NetworkDAO> {
-        return this.repo.findOne({where: {code}, relations: ["gateways", "gateways.sensors"]});
+    async getNetworkByCode(code:string): Promise<NetworkDAO> {
+        // return this.repo.findOne({where: {code}, relations: ["gateways", "gateways.sensors"]});
+        return findOrThrowNotFound(
+            await this.repo.find({where: {code}, relations: ["gateways", "gateways.sensors"]}),
+            () => true,
+            `Network with code ${code} not found`
+        );
     }
 
     async createNetwork(

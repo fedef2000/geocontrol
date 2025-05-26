@@ -12,11 +12,6 @@ export async function getAllNetworks(): Promise<NetworkDTO[]> {
 export async function getNetworkByCode(code:string): Promise<NetworkDTO> {
     code = code.toUpperCase();
     const networkRepo = new NetworkRepository();
-    findOrThrowNotFound(
-        [await networkRepo.getNetworkByCode(code)],
-        () => true,
-        `Network with code '${code}' not found`
-    )
     const network = await networkRepo.getNetworkByCode(code);
     return mapNetworkDAOToDTO(network);
 }
