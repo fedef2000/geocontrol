@@ -42,18 +42,20 @@ export class NetworkRepository {
     }
 
     async updateNetwork(code: string, updatedNetwork: NetworkDTO): Promise<void> {
-        const existing = await this.repo.find({ where: { code: updatedNetwork.code } });
+        // const existing = await this.repo.find({ where: { code: updatedNetwork.code } });
 
         throwConflictIfFound(
-            existing.filter(e => e.code !== code), // Escludi l'entità corrente
+            // existing.filter(e => e.code !== code), // Escludi l'entità corrente
+            await this.repo.find({ where: { code: updatedNetwork.code } }),
             () => true,
             `Entity with code '${updatedNetwork.code}' already exists`
         );
 
-        const target = await this.repo.findOne({ where: { code } });
-        if (!target) {
-            throw new Error(`Network with code '${code}' not found`);
-        }
+        findOrThrowNotFound(
+            await this.repo.find({ where: { code } }),
+            () => true,
+            `Network with code '${code}' not found`
+        )
 
         await this.repo.update({ code }, {
             code: updatedNetwork.code,
