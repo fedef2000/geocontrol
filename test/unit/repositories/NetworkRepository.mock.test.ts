@@ -2,12 +2,8 @@ import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { NetworkRepository } from "@repositories/NetworkRepository";
-import exp from "constants";
-import { mock } from "node:test";
-import { resolve } from "path";
 
 const mockFind = jest.fn();
-// const mockFindOne = jest.fn();
 const mockSave = jest.fn();
 const mockUpdate = jest.fn();
 const mockRemove = jest.fn();
@@ -16,7 +12,6 @@ jest.mock("@database", () => ({
   AppDataSource: {
     getRepository: () => ({
       find: mockFind,
-      // findOne: mockFindOne,
       save: mockSave,
       update: mockUpdate,
       remove: mockRemove,
@@ -100,7 +95,7 @@ describe("NetworkRepository: mocked database", () => {
     network.description = "Description of NetCode1";
     network.gateways = [];
 
-    mockFind.mockResolvedValueOnce([]); // no conflict: "NetCode2" not used by anyone
+    mockFind.mockResolvedValueOnce([]);        // no conflict: "NetCode2" not used by anyone
     mockFind.mockResolvedValueOnce([network]); // find network to be updated
 
     const updatedNetwork = new NetworkDAO();
