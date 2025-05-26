@@ -44,7 +44,11 @@ export class SensorRepository {
     }
 
     async getSensorByMacAddress(gateway: GatewayDAO, macAddress: string): Promise<SensorDAO> {
-        return this.repo.findOne({ where: { macAddress, gateway } });
+        return findOrThrowNotFound(
+            await this.repo.find({ where: { macAddress, gateway } }),
+            () => true,
+            `Sensor with MAC ${macAddress} not found`
+        )
     }
 
     async updateSensor(
@@ -57,18 +61,10 @@ export class SensorRepository {
         const networkRepo = new NetworkRepository();
 
         // Verifica rete esistente
-        const network = findOrThrowNotFound(
-            [await networkRepo.getNetworkByCode(networkCode)],
-            () => true,
-            `Network with code '${networkCode}' not found`
-        );
+        const network = await networkRepo.getNetworkByCode(networkCode);
 
         // Verifica gateway esistente
-        const gateway = findOrThrowNotFound(
-            [await gatewayRepo.getGatewayByMacAddress(network, gatewayMacAddress)],
-            () => true,
-            `Gateway with MAC address '${gatewayMacAddress}' not found`
-        );
+        const gateway = await gatewayRepo.getGatewayByMacAddress(network, gatewayMacAddress);
 
         // Verifica conflitti solo se stai cambiando MAC address
         if (updatedSensor.macAddress !== sensorMacAddress) {
