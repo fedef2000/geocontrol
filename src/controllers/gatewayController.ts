@@ -8,11 +8,12 @@ export async function getAllGateways(networkCode: string): Promise<GatewayDTO[]>
     networkCode = networkCode.toUpperCase();
     const networkRepo = new NetworkRepository();
     const gatewayRepo = new GatewayRepository();
-    const network = findOrThrowNotFound(
-        [await networkRepo.getNetworkByCode(networkCode)],
-        () => true,
-        `Network with code '${networkCode}' not found`
-    )
+    // const network = findOrThrowNotFound(
+    //     [await networkRepo.getNetworkByCode(networkCode)],
+    //     () => true,
+    //     `Network with code '${networkCode}' not found`
+    // )
+    const network = await networkRepo.getNetworkByCode(networkCode);
     const gateways = await gatewayRepo.getAllGateways(network);
     return gateways.map(mapGatewayDAOToDTO);
 }
@@ -22,11 +23,12 @@ export async function createGateway(gateway: Gateway, networkCode: string): Prom
     gateway.macAddress = gateway.macAddress.toUpperCase();
     const networkRepo = new NetworkRepository();
     const gatewayRepo = new GatewayRepository();
-    const network = findOrThrowNotFound(
-        [await networkRepo.getNetworkByCode(networkCode)],
-        () => true,
-        `Network with code '${networkCode}' not found`
-    )
+    // const network = findOrThrowNotFound(
+    //     [await networkRepo.getNetworkByCode(networkCode)],
+    //     () => true,
+    //     `Network with code '${networkCode}' not found`
+    // )
+    const network = await networkRepo.getNetworkByCode(networkCode);
     await gatewayRepo.createGateway(gateway.macAddress.toUpperCase(), gateway.name, gateway.description, network);
 }
 
@@ -35,11 +37,12 @@ export async function getGatewayByMacAddress(networkCode: string, macAddress: st
     macAddress = macAddress.toUpperCase();
     const gatewayRepo = new GatewayRepository();
     const networkRepo = new NetworkRepository();
-    const network = findOrThrowNotFound(
-        [await networkRepo.getNetworkByCode(networkCode)],
-        () => true,
-        `Network with code '${networkCode}' not found`
-    )
+    // const network = findOrThrowNotFound(
+    //     [await networkRepo.getNetworkByCode(networkCode)],
+    //     () => true,
+    //     `Network with code '${networkCode}' not found`
+    // )
+    const network = await networkRepo.getNetworkByCode(networkCode);
     const gateway = findOrThrowNotFound(
         [await gatewayRepo.getGatewayByMacAddress(network, macAddress)],
         () => true,

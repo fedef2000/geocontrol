@@ -1,11 +1,11 @@
 import { AppDataSource } from "@database";
 import { Repository } from "typeorm";
 import { NetworkDAO } from "@dao/NetworkDAO";
-import {findOrThrowNotFound, throwConflictIfFound} from "@utils";
-import {GatewayDAO} from "@dao/GatewayDAO";
-import {NetworkRepository} from "@repositories/NetworkRepository";
-import {deleteSensor} from "@controllers/sensorController";
-import {Gateway} from "@dto/Gateway";
+import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
+import { GatewayDAO } from "@dao/GatewayDAO";
+import { NetworkRepository } from "@repositories/NetworkRepository";
+import { deleteSensor } from "@controllers/sensorController";
+import { Gateway } from "@dto/Gateway";
 
 export class GatewayRepository {
     private repo: Repository<GatewayDAO>;
@@ -15,7 +15,7 @@ export class GatewayRepository {
     }
 
     getAllGateways(network: NetworkDAO): Promise<GatewayDAO[]> {
-        return this.repo.find({where: {network:network}, relations: ["sensors"]});
+        return this.repo.find({ where: { network: network }, relations: ["sensors"] });
     }
 
     async createGateway(
@@ -39,7 +39,12 @@ export class GatewayRepository {
     }
 
     async getGatewayByMacAddress(network: NetworkDAO, macAddress: string): Promise<GatewayDAO> {
-        return this.repo.findOne({ where: { macAddress, network }, relations: ["sensors"] });
+        return findOrThrowNotFound(
+            await this.repo.find({ where: { macAddress, network }, relations: ["sensors"] }),
+            () => true,
+            `Gateway with MAC ${macAddress} not found`
+        );
+        // return this.repo.findOne({ where: { macAddress, network }, relations: ["sensors"] });
     }
 
     async updateGateway(
