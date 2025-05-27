@@ -2,13 +2,15 @@ import request from "supertest";
 import { app } from "@app";
 import { generateToken } from "@services/authService";
 import { beforeAllE2e, afterAllE2e, TEST_USERS } from "@test/e2e/lifecycle";
+import {TestDataSource} from "@test/setup/test-datasource";
+import {NetworkDAO} from "@dao/NetworkDAO";
+import {GatewayDAO} from "@dao/GatewayDAO";
 
 describe("Gateways E2E", () => {
   let token: string;
   let viewerToken: string;
   const networkCode = "NET01";
   let macAddress = "94:3F:BE:4C:4A:99";
-  const duplicateMac = "AA:BB:CC:DD:EE:FF";
   const updatedMacAddress = "FF:EE:DD:CC:BB:AA";
 
   beforeAll(async () => {
@@ -30,6 +32,9 @@ describe("Gateways E2E", () => {
     await afterAllE2e();
   });
 
+  beforeEach(async () => {
+      await TestDataSource.getRepository(GatewayDAO).clear();
+  })
   it("should retrieve an empty array of gateways", async () => {
     const res = await request(app)
         .get(`/api/v1/networks/${networkCode}/gateways`)
@@ -75,7 +80,16 @@ describe("Gateways E2E", () => {
   });
 
   it("should not create a gateway with duplicate macAddress", async () => {
-    const res = await request(app)
+      await request(app)
+          .post(`/api/v1/networks/${networkCode}/gateways`)
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: macAddress,
+              name: "Dup Gateway 2",
+              description: "Duplicate",
+          });
+
+      const res = await request(app)
         .post(`/api/v1/networks/${networkCode}/gateways`)
         .set("Authorization", `Bearer ${token}`)
         .send({
@@ -110,17 +124,34 @@ describe("Gateways E2E", () => {
         expect(res.status).toBe(404);
     })
   it("should retrieve all gateways in a network", async () => {
-    const res = await request(app)
+      await request(app)
+          .post(`/api/v1/networks/${networkCode}/gateways`)
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: macAddress,
+              name: "Dup Gateway 2",
+              description: "Duplicate",
+          });
+
+      const res = await request(app)
         .get(`/api/v1/networks/${networkCode}/gateways`)
         .set("Authorization", `Bearer ${token}`);
     expect(res.status).toBe(200);
     expect(res.body.length).toBe(1);
-    const macs = res.body.map((g: any) => g.macAddress);
-    expect(macs).toContain(macAddress.toUpperCase());
+    expect(res.body[0].macAddress).toBe(macAddress.toUpperCase());
   });
 
   it("should retrieve a specific gateway", async () => {
-    const res = await request(app)
+      await request(app)
+          .post(`/api/v1/networks/${networkCode}/gateways`)
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: macAddress,
+              name: "Dup Gateway 2",
+              description: "Duplicate",
+          });
+
+      const res = await request(app)
         .get(`/api/v1/networks/${networkCode}/gateways/${macAddress}`)
         .set("Authorization", `Bearer ${token}`);
     expect(res.status).toBe(200);
@@ -145,7 +176,16 @@ describe("Gateways E2E", () => {
 
 
   it("should update the gateway including macAddress", async () => {
-    const res = await request(app)
+      await request(app)
+          .post(`/api/v1/networks/${networkCode}/gateways`)
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: macAddress,
+              name: "Dup Gateway 2",
+              description: "Duplicate",
+          });
+
+      const res = await request(app)
         .patch(`/api/v1/networks/${networkCode}/gateways/${macAddress}`)
         .set("Authorization", `Bearer ${token}`)
         .send({
@@ -157,8 +197,16 @@ describe("Gateways E2E", () => {
   });
 
   it("should update a gateway without macAddress", async () => {
+      await request(app)
+          .post(`/api/v1/networks/${networkCode}/gateways`)
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: macAddress,
+              name: "Dup Gateway 2",
+              description: "Duplicate",
+          });
     const res = await request(app)
-        .patch(`/api/v1/networks/${networkCode}/gateways/${updatedMacAddress}`)
+        .patch(`/api/v1/networks/${networkCode}/gateways/${macAddress}`)
         .set("Authorization", `Bearer ${token}`)
         .send({
           name: "No MAC Update",
@@ -169,19 +217,27 @@ describe("Gateways E2E", () => {
 
   it("should not update a gateway to a duplicate macAddress", async () => {
       await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways`)
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                macAddress: macAddress,
+                name: "Dup MAC Gateway",
+                description: "For duplicate test",
+            });
+      await request(app)
           .post(`/api/v1/networks/${networkCode}/gateways`)
-        .set("Authorization", `Bearer ${token}`)
-        .send({
-          macAddress: macAddress,
-          name: "Dup MAC Gateway",
-          description: "For duplicate test",
-        });
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: "AA:BB:CC:DD:EE:FF",
+              name: "Dup MAC Gateway",
+              description: "For duplicate test",
+          });
 
       const res = await request(app)
         .patch(`/api/v1/networks/${networkCode}/gateways/${macAddress}`)
         .set("Authorization", `Bearer ${token}`)
         .send({
-          macAddress: updatedMacAddress,
+          macAddress: "AA:BB:CC:DD:EE:FF",
           name: "Dup MAC Update",
           description: "Should fail",
         });
@@ -211,7 +267,17 @@ describe("Gateways E2E", () => {
   });
 
   it("should delete the gateway", async () => {
-    const res = await request(app)
+
+    await request(app)
+        .post(`/api/v1/networks/${networkCode}/gateways`)
+        .set("Authorization", `Bearer ${token}`)
+        .send({
+          macAddress: macAddress,
+          name: "Gateway to Delete",
+          description: "For deletion test",
+        });
+
+      const res = await request(app)
         .delete(`/api/v1/networks/${networkCode}/gateways/${macAddress}`)
         .set("Authorization", `Bearer ${token}`);
     expect(res.status).toBe(204);

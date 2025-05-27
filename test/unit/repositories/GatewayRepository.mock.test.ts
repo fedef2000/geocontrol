@@ -129,23 +129,31 @@ describe("GatewayRepository: mocked database", () => {
     });
 
     it("updates a gateway with gatewayMac: throws ConflictError", async () => {
-        const gateway = new GatewayDAO();
-        gateway.macAddress = "AA:BB:CC:DD:EE:FF";
-        gateway.name = "GatewayABCDEF";
-        gateway.description = "DescriptionABCDEF";
-        gateway.network = network;
-        gateway.sensors = [];
+        const gateway1 = new GatewayDAO();
+        gateway1.macAddress = "AA:AA:AA:AA:AA:AA";
+        gateway1.name = "GatewayABCDEF";
+        gateway1.description = "DescriptionABCDEF";
+        gateway1.network = network;
+        gateway1.sensors = [];
+
+        const gateway2 = new GatewayDAO();
+        gateway2.macAddress = "BB:BB:BB:BB:BB:BB";
+        gateway2.name = "GatewayABCDEF";
+        gateway2.description = "DescriptionABCDEF";
+        gateway2.network = network;
+        gateway2.sensors = [];
+
         const updatedGateway = new GatewayDAO();
-        updatedGateway.macAddress = "AA:BB:CC:DD:EE:FF";
-        updatedGateway.name = "GatewayDEFABC";
-        updatedGateway.description = "DescriptionDEFABC";
+        updatedGateway.macAddress = "AA:AA:AA:AA:AA:AA";
+        updatedGateway.name = "Gateway  updated";
+        updatedGateway.description = "Description updated";
         updatedGateway.network = network;
         updatedGateway.sensors = [];
 
         mockFind.mockResolvedValueOnce([network]); // networkRepo.getNetworkByCode();
-        mockFind.mockResolvedValueOnce([gateway]); // throwConflictIfFound()
+        mockFind.mockResolvedValueOnce([gateway1, gateway2]); // throwConflictIfFound()
 
-        await expect(gatewayRepo.updateGateway("NetCode1", "AA:BB:CC:DD:EE:FF", updatedGateway)).rejects.toThrow(ConflictError);
+        await expect(gatewayRepo.updateGateway("NetCode1", "BB:BB:BB:BB:BB:BB", updatedGateway)).rejects.toThrow(ConflictError);
     });
 
     it("updates a gateway with gatewayMac: throws NotFoundError", async () => {

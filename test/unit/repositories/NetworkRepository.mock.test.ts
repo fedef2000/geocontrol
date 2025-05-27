@@ -118,11 +118,17 @@ describe("NetworkRepository: mocked database", () => {
   });
 
   it("update network with network code: already in use", async () => {
-    const network = new NetworkDAO();
-    network.code = "NetCode1";
-    network.name = "Network One";
-    network.description = "Description of NetCode1";
-    network.gateways = [];
+    const network1 = new NetworkDAO();
+    network1.code = "NetCode1";
+    network1.name = "Network One";
+    network1.description = "Description of NetCode1";
+    network1.gateways = [];
+
+    const network2 = new NetworkDAO();
+    network2.code = "NetCode2";
+    network2.name = "Network Two";
+    network2.description = "Description of Network Two";
+    network2.gateways = [];
 
     const updatedNetwork = new NetworkDAO();
     updatedNetwork.code = "NetCode1";
@@ -130,9 +136,9 @@ describe("NetworkRepository: mocked database", () => {
     updatedNetwork.description = "Description of NetCode2 (ex 1)";
     updatedNetwork.gateways = [];
 
-    mockFind.mockResolvedValueOnce([network]);
+    mockFind.mockResolvedValueOnce([network1, network2]);
 
-    await expect(repo.updateNetwork("NetCode1", updatedNetwork)).rejects.toThrow(ConflictError);
+    await expect(repo.updateNetwork("NetCode2", updatedNetwork)).rejects.toThrow(ConflictError);
   })
 
   it("update network with network code: not existing", async () => {
