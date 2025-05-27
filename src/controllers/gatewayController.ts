@@ -43,7 +43,7 @@ export async function updateGateway(
 ): Promise<void> {
     networkCode = networkCode.toUpperCase();
     gatewayMacAddress = gatewayMacAddress.toUpperCase();
-    updatedGateway.macAddress = updatedGateway.macAddress.toUpperCase();
+    updatedGateway.macAddress = updatedGateway.macAddress ? updatedGateway.macAddress.toUpperCase() : gatewayMacAddress;
     const gatewayRepo = new GatewayRepository();
     await gatewayRepo.updateGateway(networkCode, gatewayMacAddress, updatedGateway);
 }

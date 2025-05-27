@@ -36,54 +36,112 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Jest.UserRepository: SQLite in-memory.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.UserRepository: mocked database.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;QA&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/fede/Desktop/geocontrol&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs.jest.jest_package&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/jest&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/typescript/lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Jest.Gateways E2E.executor": "Run",
+    "Jest.Measurements E2E.executor": "Run",
+    "Jest.Networks E2E.executor": "Run",
+    "Jest.Networks E2E.should retrieve a specific network.executor": "Run",
+    "Jest.Networks E2E.should retrieve all networks.executor": "Run",
+    "Jest.Networks E2E.should retrieve an array with one element.executor": "Run",
+    "Jest.Networks E2E.try to create a network with insufficient rights.executor": "Run",
+    "Jest.Networks E2E.try to create a network without network code.executor": "Run",
+    "Jest.Networks E2E.try to delete a network that doesn't exist.executor": "Run",
+    "Jest.Networks E2E.try to delete a network with insufficient rights.executor": "Run",
+    "Jest.Networks E2E.try to retrieve a network that doesn't exist.executor": "Run",
+    "Jest.Networks E2E.try to update a network that doesn't exist.executor": "Run",
+    "Jest.Networks E2E.try to update a network with insufficient rights.executor": "Run",
+    "Jest.Networks E2E.try to update a network without network code.executor": "Run",
+    "Jest.Sensors E2E.executor": "Run",
+    "Jest.UserRepository: SQLite in-memory.executor": "Run",
+    "Jest.UserRepository: mocked database.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "QA",
+    "last_opened_file_path": "/Users/fede/Desktop/geocontrol",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs.jest.jest_package": "/Users/fede/Desktop/geocontrol/node_modules/jest",
+    "nodejs_package_manager_path": "npm",
+    "ts.external.directory.path": "/Users/fede/Desktop/geocontrol/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
-  <component name="RunManager" selected="Jest.UserRepository: mocked database">
-    <configuration name="UserRepository: SQLite in-memory" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+}]]></component>
+  <component name="RunManager" selected="Jest.Networks E2E">
+    <configuration name="Networks E2E" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/unit/repositories/UserRepository.db.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
       <test-names>
-        <test-name value="UserRepository: SQLite in-memory" />
+        <test-name value="Networks E2E" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="UserRepository: mocked database" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Networks E2E.try to create a network without network code" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
-      <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/unit/repositories/UserRepository.mock.test.ts" />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
       <test-names>
-        <test-name value="UserRepository: mocked database" />
+        <test-name value="Networks E2E" />
+        <test-name value="try to create a network without network code" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Networks E2E.try to delete a network with insufficient rights" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
+      <test-names>
+        <test-name value="Networks E2E" />
+        <test-name value="try to delete a network with insufficient rights" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Networks E2E.try to update a network with insufficient rights" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
+      <test-names>
+        <test-name value="Networks E2E" />
+        <test-name value="try to update a network with insufficient rights" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Networks E2E.try to update a network without network code" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
+      <test-names>
+        <test-name value="Networks E2E" />
+        <test-name value="try to update a network without network code" />
       </test-names>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Jest.UserRepository: mocked database" />
-        <item itemvalue="Jest.UserRepository: SQLite in-memory" />
+        <item itemvalue="Jest.Networks E2E" />
+        <item itemvalue="Jest.Networks E2E.try to delete a network with insufficient rights" />
+        <item itemvalue="Jest.Networks E2E.try to update a network with insufficient rights" />
+        <item itemvalue="Jest.Networks E2E.try to update a network without network code" />
+        <item itemvalue="Jest.Networks E2E.try to create a network without network code" />
       </list>
     </recent_temporary>
   </component>
@@ -126,6 +184,7 @@
       <workItem from="1748181158235" duration="164000" />
       <workItem from="1748200617179" duration="927000" />
       <workItem from="1748246161522" duration="1380000" />
+      <workItem from="1748333189434" duration="5761000" />
     </task>
     <servers />
   </component>

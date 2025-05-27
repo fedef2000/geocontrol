@@ -54,24 +54,14 @@ export class GatewayRepository {
         const networkRepo = new NetworkRepository();
         const network = await networkRepo.getNetworkByCode(networkCode);
 
-        // if (updatedGateway.macAddress !== gatewayMacAddress) {
-        //     const duplicate = await this.getGatewayByMacAddress(network, updatedGateway.macAddress)
-
-        //     throwConflictIfFound(
-        //         // duplicate ? [duplicate] : [],
-        //         await this.getGatewayByMacAddress(network, updatedGateway.macAddress),
-        //         () => true,
-        //         `Gateway with MAC address '${updatedGateway.macAddress}' already exists`
-        //     );
-        // }
-
         // check if updatedGateway's Mac is alredy in use
-        throwConflictIfFound(
-            await this.repo.find({ where: { macAddress: updatedGateway.macAddress } }),
-            () => true,
-            `Gateway with MAC address '${updatedGateway.macAddress}' already exists`
-        );
-
+        if (gatewayMacAddress !== updatedGateway.macAddress) {
+            throwConflictIfFound(
+                await this.repo.find({where: {macAddress: updatedGateway.macAddress}}),
+                () => true,
+                `Gateway with MAC address '${updatedGateway.macAddress}' already exists`
+            );
+        }
         // check if gateway 
         findOrThrowNotFound(
             await this.repo.find({ where: { macAddress: gatewayMacAddress, network: network } }),

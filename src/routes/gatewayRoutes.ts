@@ -42,7 +42,7 @@ router.get("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator, 
 });
 
 // Update a gateway (Admin & Operator)
-router.patch("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async (req, res, next) => {
+router.patch("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator]), async (req, res, next) => {
   try {
     await updateGateway(req.params["networkCode"], req.params["gatewayMac"], GatewayFromJSON(req.body));
     res.status(204).send();
@@ -52,7 +52,7 @@ router.patch("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator
 });
 
 // Delete a gateway (Admin & Operator)
-router.delete("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async  (req, res, next) => {
+router.delete("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator]), async  (req, res, next) => {
   try {
     await deleteGateway(req.params["networkCode"], req.params["gatewayMac"]);
     res.status(204).send()
