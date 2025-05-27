@@ -46,18 +46,24 @@
     "Jest.Gateways E2E.try to retrieve a gateway in a network that doesn't exist.executor": "Run",
     "Jest.Measurements E2E.executor": "Run",
     "Jest.NetworkRepository: mocked database.update network with network code: already in use.executor": "Run",
+    "Jest.Networks E2E.delete a network.executor": "Run",
     "Jest.Networks E2E.executor": "Run",
+    "Jest.Networks E2E.retrieve a specific network.executor": "Run",
+    "Jest.Networks E2E.retrieve an array with one element.executor": "Run",
     "Jest.Networks E2E.should retrieve a specific network.executor": "Run",
     "Jest.Networks E2E.should retrieve all networks.executor": "Run",
     "Jest.Networks E2E.should retrieve an array with one element.executor": "Run",
     "Jest.Networks E2E.try to create a network with insufficient rights.executor": "Run",
+    "Jest.Networks E2E.try to create a network with the same code.executor": "Run",
     "Jest.Networks E2E.try to create a network without network code.executor": "Run",
     "Jest.Networks E2E.try to delete a network that doesn't exist.executor": "Run",
     "Jest.Networks E2E.try to delete a network with insufficient rights.executor": "Run",
     "Jest.Networks E2E.try to retrieve a network that doesn't exist.executor": "Run",
     "Jest.Networks E2E.try to update a network that doesn't exist.executor": "Run",
+    "Jest.Networks E2E.try to update a network with a code that already exists.executor": "Run",
     "Jest.Networks E2E.try to update a network with insufficient rights.executor": "Run",
     "Jest.Networks E2E.try to update a network without network code.executor": "Run",
+    "Jest.Networks E2E.update a network.executor": "Run",
     "Jest.Sensors E2E.executor": "Run",
     "Jest.UserRepository: SQLite in-memory.executor": "Run",
     "Jest.UserRepository: mocked database.executor": "Run",
@@ -76,78 +82,78 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError">
-    <configuration name="GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/unit/repositories/GatewayRepository.mock.test.ts" />
-      <test-names>
-        <test-name value="GatewayRepository: mocked database" />
-        <test-name value="updates a gateway with gatewayMac: throws ConflictError" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Gateways E2E" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Jest.Networks E2E">
+    <configuration name="Networks E2E" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/e2e/gateways.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
       <test-names>
-        <test-name value="Gateways E2E" />
+        <test-name value="Networks E2E" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Gateways E2E.should return 404 for a non-existent network" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Networks E2E.delete a network" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/gateways.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
       <test-names>
-        <test-name value="Gateways E2E" />
-        <test-name value="should return 404 for a non-existent network" />
+        <test-name value="Networks E2E" />
+        <test-name value="delete a network" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Gateways E2E.try to create a gateway in a network that doesn't exist" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Networks E2E.retrieve a specific network" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/gateways.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
       <test-names>
-        <test-name value="Gateways E2E" />
-        <test-name value="try to create a gateway in a network that doesn't exist" />
+        <test-name value="Networks E2E" />
+        <test-name value="retrieve a specific network" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="NetworkRepository: mocked database.update network with network code: already in use" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Networks E2E.try to update a network with a code that already exists" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/unit/repositories/NetworkRepository.mock.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
       <test-names>
-        <test-name value="NetworkRepository: mocked database" />
-        <test-name value="update network with network code: already in use" />
+        <test-name value="Networks E2E" />
+        <test-name value="try to update a network with a code that already exists" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Networks E2E.update a network" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/networks.e2e.test.ts" />
+      <test-names>
+        <test-name value="Networks E2E" />
+        <test-name value="update a network" />
       </test-names>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError" />
-        <item itemvalue="Jest.NetworkRepository: mocked database.update network with network code: already in use" />
-        <item itemvalue="Jest.Gateways E2E" />
-        <item itemvalue="Jest.Gateways E2E.should return 404 for a non-existent network" />
-        <item itemvalue="Jest.Gateways E2E.try to create a gateway in a network that doesn't exist" />
+        <item itemvalue="Jest.Networks E2E" />
+        <item itemvalue="Jest.Networks E2E.delete a network" />
+        <item itemvalue="Jest.Networks E2E.try to update a network with a code that already exists" />
+        <item itemvalue="Jest.Networks E2E.update a network" />
+        <item itemvalue="Jest.Networks E2E.retrieve a specific network" />
       </list>
     </recent_temporary>
   </component>
@@ -191,7 +197,7 @@
       <workItem from="1748200617179" duration="927000" />
       <workItem from="1748246161522" duration="1380000" />
       <workItem from="1748333189434" duration="7888000" />
-      <workItem from="1748365843838" duration="3417000" />
+      <workItem from="1748365843838" duration="4505000" />
     </task>
     <servers />
   </component>
