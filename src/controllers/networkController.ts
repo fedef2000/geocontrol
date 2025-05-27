@@ -24,7 +24,7 @@ export async function createNetwork(networkDTO: NetworkDTO): Promise<void> {
 
 export async function updateNetwork(code: string, networkDTO: NetworkDTO): Promise<void> {
     code = code.toUpperCase();
-    networkDTO.code = networkDTO.code.toUpperCase();
+    networkDTO.code = networkDTO.code? networkDTO.code.toUpperCase() : code;
     const networkRepo = new NetworkRepository();
     await networkRepo.updateNetwork(code, networkDTO);
 }
