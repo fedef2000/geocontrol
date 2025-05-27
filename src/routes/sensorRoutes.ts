@@ -35,7 +35,7 @@ router.get("/:sensorMac", authenticateUser([UserType.Admin, UserType.Operator, U
 });
 
 // Update a sensor (Admin & Operator)
-router.patch("/:sensorMac", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async(req, res, next) => {
+router.patch("/:sensorMac", authenticateUser([UserType.Admin, UserType.Operator]), async(req, res, next) => {
   try {
     await updateSensor(req.params["networkCode"], req.params["gatewayMac"], req.params["sensorMac"], req.body);
     res.status(204).send();
@@ -45,7 +45,7 @@ router.patch("/:sensorMac", authenticateUser([UserType.Admin, UserType.Operator,
 });
 
 // Delete a sensor (Admin & Operator)
-router.delete("/:sensorMac", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async (req, res, next) => {
+router.delete("/:sensorMac", authenticateUser([UserType.Admin, UserType.Operator]), async (req, res, next) => {
   try {
     await deleteSensor(req.params["networkCode"], req.params["gatewayMac"], req.params["sensorMac"]);
     res.status(204).send();
