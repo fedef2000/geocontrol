@@ -10,7 +10,7 @@ const router = Router();
 // Get all networks (Any authenticated user)
 router.get("", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async (req, res, next) => {
   try {
-    res.status(201).json(await getAllNetworks());
+    res.status(200).json(await getAllNetworks());
   } catch (error) {
     next(error);
   }
@@ -29,7 +29,7 @@ router.post("", authenticateUser([UserType.Admin, UserType.Operator]), async (re
 // Get a specific network (Any authenticated user)
 router.get("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),  async (req, res, next) => {
   try {
-    res.status(201).json(await getNetworkByCode(req.params.networkCode));
+    res.status(200).json(await getNetworkByCode(req.params.networkCode));
   } catch (error) {
     next(error);
   }});
