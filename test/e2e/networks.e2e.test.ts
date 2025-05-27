@@ -2,6 +2,10 @@ import request from "supertest";
 import { app } from "@app";
 import { generateToken } from "@services/authService";
 import { beforeAllE2e, afterAllE2e, TEST_USERS } from "@test/e2e/lifecycle";
+import {NetworkRepository} from "@repositories/NetworkRepository";
+import {TestDataSource} from "@test/setup/test-datasource";
+import {UserDAO} from "@dao/UserDAO";
+import {NetworkDAO} from "@dao/NetworkDAO";
 
 describe("Networks E2E", () => {
   let token: string;
@@ -18,6 +22,10 @@ describe("Networks E2E", () => {
   afterAll(async () => {
     await afterAllE2e();
   });
+
+  beforeEach(async () => {
+      await TestDataSource.getRepository(NetworkDAO).clear();
+  })
 
   it("should retrieve an empty array", async () => {
     const res = await request(app)
@@ -72,12 +80,21 @@ describe("Networks E2E", () => {
   })
 
   it("try to create a network with the same code", async () => {
-    const res = await request(app)
+      await request(app)
+          .post("/api/v1/networks")
+          .set("Authorization", `Bearer ${token}`)
+          .set("Content-Type", "application/json")
+          .send({
+              code: "NET01",
+              name: "Test Network Duplicate",
+              description: "This is a test network with duplicate code"
+          });
+      const res = await request(app)
       .post("/api/v1/networks")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .send({
-        code: originalCode,
+        code: "NET01",
         name: "Test Network Duplicate",
         description: "This is a test network with duplicate code"
       });
@@ -86,23 +103,42 @@ describe("Networks E2E", () => {
   })
 
   it("retrieve an array with one element", async () => {
-    const res = await request(app)
+      await request(app)
+          .post("/api/v1/networks")
+          .set("Authorization", `Bearer ${token}`)
+          .set("Content-Type", "application/json")
+          .send({
+              code: "NET01",
+              name: "Test Network Duplicate",
+              description: "This is a test network with duplicate code"
+          });
+
+      const res = await request(app)
         .get("/api/v1/networks")
         .set("Authorization", `Bearer ${token}`);
 
     expect(res.status).toBe(200);
     expect(res.body).toHaveLength(1);
-    const netcode = res.body[0].code;
-    expect(netcode).toBe(originalCode);
+    expect(res.body[0].code).toBe("NET01");
   });
 
   it("retrieve a specific network", async () => {
-    const res = await request(app)
-      .get(`/api/v1/networks/${originalCode}`)
+      await request(app)
+          .post("/api/v1/networks")
+          .set("Authorization", `Bearer ${token}`)
+          .set("Content-Type", "application/json")
+          .send({
+              code: "NET01",
+              name: "Test Network Duplicate",
+              description: "This is a test network with duplicate code"
+          });
+
+      const res = await request(app)
+      .get(`/api/v1/networks/NET01`)
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.status).toBe(200);
-    expect(res.body.code).toBe(originalCode);
+    expect(res.body.code).toBe("NET01");
   });
 
   it("try to retrieve a network that doesn't exist", async () => {
@@ -115,22 +151,32 @@ describe("Networks E2E", () => {
   });
 
   it("update a network", async () => {
-    const res = await request(app)
-      .patch(`/api/v1/networks/${originalCode}`)
+      await request(app)
+          .post("/api/v1/networks")
+          .set("Authorization", `Bearer ${token}`)
+          .set("Content-Type", "application/json")
+          .send({
+              code: "NET01",
+              name: "Test Network Duplicate",
+              description: "This is a test network with duplicate code"
+          });
+
+      const res = await request(app)
+      .patch(`/api/v1/networks/NET01`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .send({
-        code: updatedCode,
+        code: "Net02",
         name: "Updated Network Name",
         description: "Updated description"
       });
     expect(res.status).toBe(204);
 
     const res2 = await request(app)
-        .get(`/api/v1/networks/${updatedCode}`)
+        .get(`/api/v1/networks/Net02`)
         .set("Authorization", `Bearer ${token}`);
     expect(res2.status).toBe(200);
-    expect(res2.body.code).toBe(updatedCode);
+    expect(res2.body.code).toBe("NET02");
   });
 
     it("Update a network without network code", async () => {
@@ -156,12 +202,30 @@ describe("Networks E2E", () => {
     });
 
     it("try to update a network with a code that already exists", async () => {
-        const res = await request(app)
-            .patch(`/api/v1/networks/${updatedCode}`)
+        await request(app)
+            .post("/api/v1/networks")
             .set("Authorization", `Bearer ${token}`)
             .set("Content-Type", "application/json")
             .send({
                 code: "NET01",
+                name: "Test Network Duplicate",
+                description: "This is a test network with duplicate code"
+            });
+        await request(app)
+            .post("/api/v1/networks")
+            .set("Authorization", `Bearer ${token}`)
+            .set("Content-Type", "application/json")
+            .send({
+                code: "NET02",
+                name: "Test Network Duplicate",
+                description: "This is a test network with duplicate code"
+            });
+        const res = await request(app)
+            .patch(`/api/v1/networks/NET01`)
+            .set("Authorization", `Bearer ${token}`)
+            .set("Content-Type", "application/json")
+            .send({
+                code: "NET02",
                 name: "Updated Network Name",
                 description: "Updated description"
             });
@@ -197,14 +261,24 @@ describe("Networks E2E", () => {
 
 
   it("delete a network", async () => {
-    const res = await request(app)
-      .delete(`/api/v1/networks/${updatedCode}`)
+      await request(app)
+          .post("/api/v1/networks")
+          .set("Authorization", `Bearer ${token}`)
+          .set("Content-Type", "application/json")
+          .send({
+              code: "NET01",
+              name: "Test Network Duplicate",
+              description: "This is a test network with duplicate code"
+          });
+
+      const res = await request(app)
+      .delete(`/api/v1/networks/NET01`)
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.status).toBe(204);
 
     const res2 = await request(app)
-      .get(`/api/v1/networks/${updatedCode}`)
+      .get(`/api/v1/networks/NET01`)
       .set("Authorization", `Bearer ${token}`);
 
     expect(res2.status).toBe(404);

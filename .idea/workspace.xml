@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/unit/repositories/GatewayRepository.mock.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/unit/repositories/GatewayRepository.mock.test.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/unit/repositories/NetworkRepository.mock.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/unit/repositories/NetworkRepository.mock.test.ts" afterDir="false" />
-    </list>
+    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -195,7 +191,7 @@
       <workItem from="1748200617179" duration="927000" />
       <workItem from="1748246161522" duration="1380000" />
       <workItem from="1748333189434" duration="7888000" />
-      <workItem from="1748365843838" duration="2143000" />
+      <workItem from="1748365843838" duration="3417000" />
     </task>
     <servers />
   </component>
