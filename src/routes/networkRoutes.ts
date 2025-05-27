@@ -35,7 +35,7 @@ router.get("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator,
   }});
 
 // Update a network (Admin & Operator)
-router.patch("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async (req, res, next) => {
+router.patch("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator]), async (req, res, next) => {
   try {
     await updateNetwork(req.params.networkCode, NetworkFromJSON(req.body));
     res.status(204).send();
@@ -45,7 +45,7 @@ router.patch("/:networkCode", authenticateUser([UserType.Admin, UserType.Operato
 });
 
 // Delete a network (Admin & Operator)
-router.delete("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async (req, res, next) => {
+router.delete("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator]), async (req, res, next) => {
   try {
     await deleteNetwork(req.params.networkCode);
     res.status(204).send();
