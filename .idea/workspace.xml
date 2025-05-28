@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" afterDir="false" />
-    </list>
+    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -39,131 +36,136 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should create a gateway.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should delete the gateway.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should not create a gateway with duplicate macAddress.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should not update a gateway to a duplicate macAddress.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should retrieve a specific gateway.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should retrieve all gateways in a network.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should return 404 for a non-existent network.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should update a gateway without macAddress.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.should update the gateway including macAddress.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.try to create a gateway in a network that doesn't exist.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Gateways E2E.try to retrieve a gateway in a network that doesn't exist.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Measurements E2E.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.NetworkRepository: mocked database.update network with network code: already in use.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.delete a network.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.retrieve a specific network.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.retrieve an array with one element.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.should retrieve a specific network.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.should retrieve all networks.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.should retrieve an array with one element.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to create a network with insufficient rights.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to create a network with the same code.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to create a network without network code.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to delete a network that doesn't exist.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to delete a network with insufficient rights.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to retrieve a network that doesn't exist.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to update a network that doesn't exist.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to update a network with a code that already exists.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to update a network with insufficient rights.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.try to update a network without network code.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Networks E2E.update a network.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Sensors E2E.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.UserRepository: SQLite in-memory.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.UserRepository: mocked database.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;QA&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/fede/Desktop/geocontrol&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs.jest.jest_package&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/jest&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/typescript/lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError.executor": "Run",
+    "Jest.Gateways E2E.executor": "Run",
+    "Jest.Gateways E2E.should create a gateway.executor": "Run",
+    "Jest.Gateways E2E.should delete the gateway.executor": "Run",
+    "Jest.Gateways E2E.should not create a gateway with duplicate macAddress.executor": "Run",
+    "Jest.Gateways E2E.should not update a gateway to a duplicate macAddress.executor": "Run",
+    "Jest.Gateways E2E.should retrieve a specific gateway.executor": "Run",
+    "Jest.Gateways E2E.should retrieve all gateways in a network.executor": "Run",
+    "Jest.Gateways E2E.should return 404 for a non-existent network.executor": "Run",
+    "Jest.Gateways E2E.should update a gateway without macAddress.executor": "Run",
+    "Jest.Gateways E2E.should update the gateway including macAddress.executor": "Run",
+    "Jest.Gateways E2E.try to create a gateway in a network that doesn't exist.executor": "Run",
+    "Jest.Gateways E2E.try to retrieve a gateway in a network that doesn't exist.executor": "Run",
+    "Jest.Measurements E2E.executor": "Run",
+    "Jest.NetworkRepository: mocked database.update network with network code: already in use.executor": "Run",
+    "Jest.Networks E2E.delete a network.executor": "Run",
+    "Jest.Networks E2E.executor": "Run",
+    "Jest.Networks E2E.retrieve a specific network.executor": "Run",
+    "Jest.Networks E2E.retrieve an array with one element.executor": "Run",
+    "Jest.Networks E2E.should retrieve a specific network.executor": "Run",
+    "Jest.Networks E2E.should retrieve all networks.executor": "Run",
+    "Jest.Networks E2E.should retrieve an array with one element.executor": "Run",
+    "Jest.Networks E2E.try to create a network with insufficient rights.executor": "Run",
+    "Jest.Networks E2E.try to create a network with the same code.executor": "Run",
+    "Jest.Networks E2E.try to create a network without network code.executor": "Run",
+    "Jest.Networks E2E.try to delete a network that doesn't exist.executor": "Run",
+    "Jest.Networks E2E.try to delete a network with insufficient rights.executor": "Run",
+    "Jest.Networks E2E.try to retrieve a network that doesn't exist.executor": "Run",
+    "Jest.Networks E2E.try to update a network that doesn't exist.executor": "Run",
+    "Jest.Networks E2E.try to update a network with a code that already exists.executor": "Run",
+    "Jest.Networks E2E.try to update a network with insufficient rights.executor": "Run",
+    "Jest.Networks E2E.try to update a network without network code.executor": "Run",
+    "Jest.Networks E2E.update a network.executor": "Run",
+    "Jest.SensorRepository: mocked database.deletes a sensor with sensorMac.executor": "Run",
+    "Jest.SensorRepository: mocked database.executor": "Run",
+    "Jest.SensorRepository: mocked database.updates a sensor with sensorMac: throws ConflictError.executor": "Run",
+    "Jest.Sensors E2E.executor": "Run",
+    "Jest.Sensors E2E.should retrieve all sensors under the gateway.executor": "Run",
+    "Jest.Sensors E2E.should retrieve the specific sensor.executor": "Run",
+    "Jest.Sensors E2E.should update the sensor without specifying a macAddress.executor": "Run",
+    "Jest.UserRepository: SQLite in-memory.executor": "Run",
+    "Jest.UserRepository: mocked database.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "QA",
+    "last_opened_file_path": "/Users/fede/Desktop/geocontrol",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs.jest.jest_package": "/Users/fede/Desktop/geocontrol/node_modules/jest",
+    "nodejs_package_manager_path": "npm",
+    "ts.external.directory.path": "/Users/fede/Desktop/geocontrol/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
-  <component name="RunManager" selected="Jest.Gateways E2E">
-    <configuration name="Gateways E2E" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+}]]></component>
+  <component name="RunManager" selected="Jest.SensorRepository: mocked database">
+    <configuration name="SensorRepository: mocked database" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/e2e/gateways.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/unit/repositories/SensorRepository.mock.test.ts" />
       <test-names>
-        <test-name value="Gateways E2E" />
+        <test-name value="SensorRepository: mocked database" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Gateways E2E.should delete the gateway" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="SensorRepository: mocked database.deletes a sensor with sensorMac" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/gateways.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/unit/repositories/SensorRepository.mock.test.ts" />
       <test-names>
-        <test-name value="Gateways E2E" />
-        <test-name value="should delete the gateway" />
+        <test-name value="SensorRepository: mocked database" />
+        <test-name value="deletes a sensor with sensorMac" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Gateways E2E.should not update a gateway to a duplicate macAddress" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="SensorRepository: mocked database.updates a sensor with sensorMac: throws ConflictError" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/gateways.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/unit/repositories/SensorRepository.mock.test.ts" />
       <test-names>
-        <test-name value="Gateways E2E" />
-        <test-name value="should not update a gateway to a duplicate macAddress" />
+        <test-name value="SensorRepository: mocked database" />
+        <test-name value="updates a sensor with sensorMac: throws ConflictError" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Gateways E2E.should update a gateway without macAddress" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Sensors E2E" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" />
+      <test-names>
+        <test-name value="Sensors E2E" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Sensors E2E.should update the sensor without specifying a macAddress" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/gateways.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" />
       <test-names>
-        <test-name value="Gateways E2E" />
-        <test-name value="should update a gateway without macAddress" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Gateways E2E.should update the gateway including macAddress" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/gateways.e2e.test.ts" />
-      <test-names>
-        <test-name value="Gateways E2E" />
-        <test-name value="should update the gateway including macAddress" />
+        <test-name value="Sensors E2E" />
+        <test-name value="should update the sensor without specifying a macAddress" />
       </test-names>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Jest.Gateways E2E" />
-        <item itemvalue="Jest.Gateways E2E.should delete the gateway" />
-        <item itemvalue="Jest.Gateways E2E.should not update a gateway to a duplicate macAddress" />
-        <item itemvalue="Jest.Gateways E2E.should update a gateway without macAddress" />
-        <item itemvalue="Jest.Gateways E2E.should update the gateway including macAddress" />
+        <item itemvalue="Jest.SensorRepository: mocked database" />
+        <item itemvalue="Jest.SensorRepository: mocked database.deletes a sensor with sensorMac" />
+        <item itemvalue="Jest.SensorRepository: mocked database.updates a sensor with sensorMac: throws ConflictError" />
+        <item itemvalue="Jest.Sensors E2E" />
+        <item itemvalue="Jest.Sensors E2E.should update the sensor without specifying a macAddress" />
       </list>
     </recent_temporary>
   </component>
@@ -208,7 +210,7 @@
       <workItem from="1748246161522" duration="1380000" />
       <workItem from="1748333189434" duration="7888000" />
       <workItem from="1748365843838" duration="4907000" />
-      <workItem from="1748417963897" duration="2412000" />
+      <workItem from="1748417963897" duration="4399000" />
     </task>
     <servers />
   </component>

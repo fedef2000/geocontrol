@@ -36,7 +36,7 @@ describe("SensorRepository: mocked database", () => {
     gateway.sensors = [];
 
     beforeEach(() => {
-        jest.clearAllMocks();
+        jest.resetAllMocks();
     });
 
     it("creates a sensor with sensorMac", async () => {
