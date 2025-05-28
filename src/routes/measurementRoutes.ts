@@ -15,6 +15,7 @@ import { UserType } from "@models/UserType";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { Router } from "express";
 import { MeasurementFromJSON } from "@models/dto/Measurement";
+import { parseStringArrayParam } from "@utils";
 
 const router = Router();
 
@@ -112,8 +113,7 @@ router.get(
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
     try {
-      const rawSensorMacs = req.query.sensorMacs ? req.query.sensorMacs[0] : [];
-      const sensorMacs = typeof (rawSensorMacs) === "string" ? rawSensorMacs.split(",") : [];
+      const sensorMacs = req.query.sensorMacs ? parseStringArrayParam(req.query.sensorMacs) : [];
 
       res.status(200).json(
         await getNetworkMeasurements(
