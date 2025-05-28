@@ -5,6 +5,9 @@ import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { MeasurementRepository } from "@repositories/MeasurementRepository";
 import { AppDataSource } from "@database";
+import {closeTestDataSource, initializeTestDataSource, TestDataSource} from "@test/setup/test-datasource";
+import {NetworkRepository} from "@repositories/NetworkRepository";
+import {GatewayRepository} from "@repositories/GatewayRepository";
 
 describe("MeasurementRepository: real DB", () => {
   let dataSource: DataSource;
@@ -12,22 +15,18 @@ describe("MeasurementRepository: real DB", () => {
   let gateway: GatewayDAO;
   let sensor: SensorDAO;
   let measurementRepo: MeasurementRepository;
+  let networkRepo: NetworkRepository;
+  let gatewayRepo: GatewayRepository;
 
   beforeAll(async () => {
+    await initializeTestDataSource();
     dataSource = AppDataSource;
-    if (!dataSource.isInitialized) {
-      await dataSource.initialize();
-    }
-
-    // Clean DB before tests
-    await dataSource.synchronize(true);
-
     // Create and save entities for testing
     network = new NetworkDAO();
     network.code = "NetCode1";
     network.name = "Network One";
     network.description = "Description of NetCode1";
-    await dataSource.manager.save(network);
+    await dataSource.getRepository(NetworkDAO).save(network);
 
     gateway = new GatewayDAO();
     gateway.macAddress = "AA:BB:CC:DD:EE:FF";
@@ -49,7 +48,7 @@ describe("MeasurementRepository: real DB", () => {
   });
 
   afterAll(async () => {
-    await dataSource.destroy();
+    await closeTestDataSource();
   });
 
   it("stores measurements from an array", async () => {
