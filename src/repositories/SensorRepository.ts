@@ -57,32 +57,19 @@ export class SensorRepository {
     ): Promise<void> {
         const gatewayRepo = new GatewayRepository();
         const networkRepo = new NetworkRepository();
-
         // Verifica rete esistente
         const network = await networkRepo.getNetworkByCode(networkCode);
-
         // Verifica gateway esistente
         const gateway = await gatewayRepo.getGatewayByMacAddress(network, gatewayMacAddress);
 
-        // Verifica conflitti solo se stai cambiando MAC address
-        // if (updatedSensor.macAddress !== sensorMacAddress) {
-        //     const duplicate = await this.repo.findOne({
-        //         where: { macAddress: updatedSensor.macAddress }
-        //     });
-
-        //     throwConflictIfFound(
-        //         duplicate ? [duplicate] : [],
-        //         () => true,
-        //         `Sensor with MAC address '${updatedSensor.macAddress}' already exists`
-        //     );
-        // }
-
         // check if updatedSensor's Mac is alredy in use
-        throwConflictIfFound(
-            await this.repo.find({ where: { macAddress: updatedSensor.macAddress } }),
-            () => true,
-            `Sensor with MAC address '${updatedSensor.macAddress}' already exists`
-        )
+        if (sensorMacAddress !== updatedSensor.macAddress) {
+            throwConflictIfFound(
+                await this.repo.find({where: {macAddress: updatedSensor.macAddress}}),
+                () => true,
+                `Sensor with MAC address '${updatedSensor.macAddress}' already exists`
+            )
+        }
 
         // check if sensor exists
         findOrThrowNotFound(

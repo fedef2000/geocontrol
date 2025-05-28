@@ -182,7 +182,7 @@ describe("SensorRepository: mocked database", () => {
         mockFind.mockResolvedValueOnce([sensor]);  // throwConflictIfFound()
 
         await expect(sensorRepo.updateSensor(network.code, gateway.macAddress,
-            "11:22:33:44:55:66", updatedSensor
+            "00:00:00:00:00:00", updatedSensor
         )).rejects.toThrow(ConflictError);
     });
 
@@ -216,7 +216,7 @@ describe("SensorRepository: mocked database", () => {
 
     it("deletes a sensor with sensorMac", async () => {
         const sensor = new SensorDAO;
-        sensor.macAddress = "11:22:33:44:55:66";
+        sensor.macAddress = "AA:22:33:44:55:66";
         sensor.name = "Sensor123456";
         sensor.description = "Description123456";
         sensor.variable = "temperature";
@@ -226,7 +226,7 @@ describe("SensorRepository: mocked database", () => {
 
         mockFind.mockResolvedValue([sensor]);
 
-        await sensorRepo.deleteSensor("11:22:33:44:55:66");
+        await sensorRepo.deleteSensor("AA:22:33:44:55:66");
     });
 
     it("deletes a sensor with sensorMac: throws NotFoundError", async () => {

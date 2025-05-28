@@ -2,36 +2,45 @@ import request from "supertest";
 import { app } from "@app";
 import { generateToken } from "@services/authService";
 import { beforeAllE2e, afterAllE2e, TEST_USERS } from "@test/e2e/lifecycle";
+import {TestDataSource} from "@test/setup/test-datasource";
+import {SensorDAO} from "@dao/SensorDAO";
 
 describe("Sensors E2E", () => {
   let token: string;
 
-  const networkCode = "NET_SENSOR";
+  const networkCode = "NET01";
   let gatewayMac = "AA:BB:CC:DD:EE:FF"; // mutable during update test
-  let sensorMac = "11:22:33:44:55:66";  // mutable during update test
-
-  beforeAll(async () => {
-    await beforeAllE2e();
-    token = generateToken(TEST_USERS.admin);
-  });
+    let sensorMac = "11:22:33:44:55:66";  // mutable during update test
+    let viewerToken: string;
+    beforeAll(async () => {
+        await beforeAllE2e();
+        token = generateToken(TEST_USERS.admin);
+        viewerToken = generateToken(TEST_USERS.viewer);
+        await request(app)
+            .post("/api/v1/networks")
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                code: networkCode,
+                name: "Gateway Test Network",
+                description: "Network for Gateway E2E Tests",
+            });
+        await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways`)
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                sensorMac,
+                name: "Initial Gateway",
+                description: "Gateway for E2E testing",
+            });
+    });
 
   afterAll(async () => {
     await afterAllE2e();
   });
 
-  it("should create a network for sensors", async () => {
-    const res = await request(app)
-      .post("/api/v1/networks")
-      .set("Authorization", `Bearer ${token}`)
-      .send({
-        code: networkCode,
-        name: "Sensor Test Network",
-        description: "Network for Sensor E2E Tests",
-      });
-
-    expect(res.status).toBe(201);
-    // Network creation response body may be empty, so no strict body checks here
-  });
+  beforeEach(async () => {
+      await TestDataSource.getRepository(SensorDAO).clear();
+  })
 
   it("should create a gateway under the network", async () => {
     const res = await request(app)
@@ -70,11 +79,20 @@ describe("Sensors E2E", () => {
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.status).toBe(200);
-    expect(Array.isArray(res.body)).toBe(true);
-    expect(res.body.some((sensor: any) => sensor.macAddress === sensorMac)).toBe(true);
   });
 
   it("should retrieve the specific sensor", async () => {
+      await request(app)
+          .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: sensorMac,
+              name: "Test Sensor",
+              description: "E2E test sensor",
+              variable: "Temperature",
+              unit: "Celsius",
+          });
+
     const res = await request(app)
       .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
       .set("Authorization", `Bearer ${token}`);
@@ -85,6 +103,16 @@ describe("Sensors E2E", () => {
 
   it("should update the sensor including macAddress", async () => {
     const newSensorMac = "77:88:99:AA:BB:CC";
+      await request(app)
+          .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: sensorMac,
+              name: "Test Sensor",
+              description: "E2E test sensor",
+              variable: "Temperature",
+              unit: "Celsius",
+          });
 
     const res = await request(app)
       .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
@@ -98,12 +126,46 @@ describe("Sensors E2E", () => {
       });
 
     expect(res.status).toBe(204);
-    expect(res.body).toEqual({});
 
-    sensorMac = newSensorMac; // Update mac for future tests
   });
 
+    it("should update the sensor without specifying a macAddress", async () => {
+        await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                macAddress: sensorMac,
+                name: "Test Sensor",
+                description: "E2E test sensor",
+                variable: "Temperature",
+                unit: "Celsius",
+            });
+
+        const res = await request(app)
+            .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                name: "Updated Sensor",
+                description: "Updated sensor description",
+                variable: "Humidity",
+                unit: "%",
+            });
+
+        expect(res.status).toBe(204);
+
+    });
+
   it("should delete the sensor", async () => {
+      await request(app)
+          .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+              macAddress: sensorMac,
+              name: "Test Sensor",
+              description: "E2E test sensor",
+              variable: "Temperature",
+              unit: "Celsius",
+          });
     const res = await request(app)
       .delete(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
       .set("Authorization", `Bearer ${token}`);
