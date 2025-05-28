@@ -4,12 +4,14 @@ import { NetworkRepository } from "@repositories/NetworkRepository";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { AppDataSource } from "@database";
+import {initializeTestDataSource, TestDataSource} from "@test/setup/test-datasource";
 
 describe("NetworkRepository: real DB", () => {
   let dataSource: DataSource;
   let repo: NetworkRepository;
 
   beforeAll(async () => {
+    await initializeTestDataSource();
     dataSource = AppDataSource;
     if (!dataSource.isInitialized) {
       await dataSource.initialize();
