@@ -136,7 +136,9 @@ describe("NetworkRepository: mocked database", () => {
     updatedNetwork.description = "Description of NetCode2 (ex 1)";
     updatedNetwork.gateways = [];
 
-    mockFind.mockResolvedValueOnce([network1, network2]);
+    mockFind.mockResolvedValueOnce([
+      // network1, 
+      network2]);
 
     await expect(repo.updateNetwork("NetCode2", updatedNetwork)).rejects.toThrow(ConflictError);
   })
