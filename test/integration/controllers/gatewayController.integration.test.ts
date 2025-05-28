@@ -84,7 +84,7 @@ describe("GatewayController integration", () => {
       macAddress: "GATEWAY:MAC",
       name: "Test Gateway",
       description: "Gateway Description",
-      sensors: []
+      //sensors: []
     };
 
     (NetworkRepository as jest.Mock).mockImplementation(() => ({

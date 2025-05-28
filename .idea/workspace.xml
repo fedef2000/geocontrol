@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="" />
+    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/mapperService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/mapperService.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/unit/services/mapperService.mock.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/unit/services/mapperService.mock.test.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -51,7 +55,11 @@
     "Jest.Gateways E2E.should update the gateway including macAddress.executor": "Run",
     "Jest.Gateways E2E.try to create a gateway in a network that doesn't exist.executor": "Run",
     "Jest.Gateways E2E.try to retrieve a gateway in a network that doesn't exist.executor": "Run",
+    "Jest.Mapper service test.empty array.executor": "Run",
+    "Jest.Mapper service test.executor": "Run",
+    "Jest.Mapper service test.should map SensorDAO to SensorDTO.executor": "Run",
     "Jest.Measurements E2E.executor": "Run",
+    "Jest.NetworkController integration.getNetworkByCode: mapperService integration.executor": "Run",
     "Jest.NetworkRepository: mocked database.update network with network code: already in use.executor": "Run",
     "Jest.Networks E2E.delete a network.executor": "Run",
     "Jest.Networks E2E.executor": "Run",
@@ -95,7 +103,58 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Jest.SensorRepository: mocked database">
+  <component name="RunManager" selected="Jest.Mapper service test">
+    <configuration name="Mapper service test" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/unit/services/mapperService.mock.test.ts" />
+      <test-names>
+        <test-name value="Mapper service test" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Mapper service test.empty array" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/unit/services/mapperService.mock.test.ts" />
+      <test-names>
+        <test-name value="Mapper service test" />
+        <test-name value="empty array" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Mapper service test.should map SensorDAO to SensorDTO" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/unit/services/mapperService.mock.test.ts" />
+      <test-names>
+        <test-name value="Mapper service test" />
+        <test-name value="should map SensorDAO to SensorDTO" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="NetworkController integration.getNetworkByCode: mapperService integration" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/integration/controllers/networkController.integration.test.ts" />
+      <test-names>
+        <test-name value="NetworkController integration" />
+        <test-name value="getNetworkByCode: mapperService integration" />
+      </test-names>
+      <method v="2" />
+    </configuration>
     <configuration name="SensorRepository: mocked database" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
@@ -108,64 +167,13 @@
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="SensorRepository: mocked database.deletes a sensor with sensorMac" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/unit/repositories/SensorRepository.mock.test.ts" />
-      <test-names>
-        <test-name value="SensorRepository: mocked database" />
-        <test-name value="deletes a sensor with sensorMac" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="SensorRepository: mocked database.updates a sensor with sensorMac: throws ConflictError" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/unit/repositories/SensorRepository.mock.test.ts" />
-      <test-names>
-        <test-name value="SensorRepository: mocked database" />
-        <test-name value="updates a sensor with sensorMac: throws ConflictError" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Sensors E2E" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" />
-      <test-names>
-        <test-name value="Sensors E2E" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Sensors E2E.should update the sensor without specifying a macAddress" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" />
-      <test-names>
-        <test-name value="Sensors E2E" />
-        <test-name value="should update the sensor without specifying a macAddress" />
-      </test-names>
-      <method v="2" />
-    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Jest.Mapper service test" />
+        <item itemvalue="Jest.NetworkController integration.getNetworkByCode: mapperService integration" />
+        <item itemvalue="Jest.Mapper service test.empty array" />
+        <item itemvalue="Jest.Mapper service test.should map SensorDAO to SensorDTO" />
         <item itemvalue="Jest.SensorRepository: mocked database" />
-        <item itemvalue="Jest.SensorRepository: mocked database.deletes a sensor with sensorMac" />
-        <item itemvalue="Jest.SensorRepository: mocked database.updates a sensor with sensorMac: throws ConflictError" />
-        <item itemvalue="Jest.Sensors E2E" />
-        <item itemvalue="Jest.Sensors E2E.should update the sensor without specifying a macAddress" />
       </list>
     </recent_temporary>
   </component>
@@ -210,7 +218,7 @@
       <workItem from="1748246161522" duration="1380000" />
       <workItem from="1748333189434" duration="7888000" />
       <workItem from="1748365843838" duration="4907000" />
-      <workItem from="1748417963897" duration="4399000" />
+      <workItem from="1748417963897" duration="7998000" />
     </task>
     <servers />
   </component>

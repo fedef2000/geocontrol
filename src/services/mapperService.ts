@@ -43,15 +43,15 @@ export function createUserDTO(
   }) as UserDTO;
 }
 
-export function createNetworkDTO(code: string, name: string, description: string, gateways: GatewayDTO[]): NetworkDTO {
-  return { code, name, description, gateways } as NetworkDTO;
+export function createNetworkDTO(code: string, name?: string, description?: string, gateways?: GatewayDTO[]): NetworkDTO {
+  return removeNullAttributes({ code, name, description, gateways }) as NetworkDTO;
 }
 
-export function createGatewayDTO(macAddress: string, name: string, description: string, sensors: SensorDTO[]): GatewayDTO {
-  return { macAddress, name, description, sensors } as NetworkDTO;
+export function createGatewayDTO(macAddress: string, name?: string, description?: string, sensors?: SensorDTO[]): GatewayDTO {
+  return removeNullAttributes({ macAddress, name, description, sensors }) as GatewayDTO;
 }
 
-export function createSensorDTO(macAddress: string, name: string, description: string, variable: string, unit: string): SensorDTO {
+export function createSensorDTO(macAddress: string, name?: string, description?: string, variable?: string, unit?: string): SensorDTO {
   return removeNullAttributes({ macAddress, name, description, variable, unit }) as SensorDTO;
 }
 

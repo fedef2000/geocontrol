@@ -84,7 +84,7 @@ describe("NetworkController integration", () => {
       code: fakeNetworkDAO.code,
       name: fakeNetworkDAO.name,
       description: fakeNetworkDAO.description,
-      gateways: fakeNetworkDAO.gateways
+      //gateways: fakeNetworkDAO.gateways
     };
 
     (NetworkRepository as jest.Mock).mockImplementation(() => ({
@@ -100,7 +100,7 @@ describe("NetworkController integration", () => {
     expect(result).toHaveProperty('code');
     expect(result).toHaveProperty('name');
     expect(result).toHaveProperty('description');
-    expect(result).toHaveProperty('gateways');
+    //expect(result).toHaveProperty('gateways');
   });
 
 });
