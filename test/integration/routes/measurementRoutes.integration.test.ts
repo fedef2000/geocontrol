@@ -1,7 +1,6 @@
 import request from "supertest";
 import { app } from "@app";
 import * as authService from "@services/authService";
-import * as userController from "@controllers/userController";
 import * as measurementController from "@controllers/measurementController"
 import { Network as NetworkDTO } from "@models/dto/Network";
 import { Gateway as GatewayDTO } from "@models/dto/Gateway";
@@ -15,7 +14,7 @@ import { InvalidInputDataError } from "@models/errors/InvalidInputDataError";
 jest.mock("@services/authService");
 jest.mock("@controllers/measurementController");
 
-describe("UserRoutes integration", () => {
+describe("MeasurementRoutes integration", () => {
     const token = "Bearer faketoken";
     const m1DTO: MeasurementDTO = {
         createdAt: new Date("2025-02-18T17:00:00+01:00"),
@@ -155,12 +154,41 @@ describe("UserRoutes integration", () => {
         expect(measurementController.getNetworkMeasurements).toHaveBeenCalled();
     })
 
+    it("get network measurements: 404 NotFoundError", async () => {
+        (measurementController.getNetworkMeasurements as jest.Mock).mockImplementation(() => {
+            throw new NotFoundError(`Network with code NetCodeInvalid not found`)
+        });
+
+        const response = await request(app)
+            .get(`/api/v1/networks/NetCodeInvalid/measurements`)
+            .set("Authorization", token);
+
+        expect(response.status).toBe(404);
+        expect(response.body.message).toMatch(/not found/);
+    });
+
+
+
     it("get network stats", async () => {
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);
         (measurementController.getNetworkStats as jest.Mock).mockResolvedValue([mockMeasurementsStats]);
 
         const response = await request(app)
             .get(`/api/v1/networks/NetCode1/stats`)
+            .set("Authorization", token);
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual([mockMeasurementsStats]);
+        expect(measurementController.getNetworkStats).toHaveBeenCalled();
+    })
+
+    it("get network stats querying sensorMacs", async () => {
+        (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+        (measurementController.getNetworkStats as jest.Mock).mockResolvedValue([mockMeasurementsStats]);
+
+        const response = await request(app)
+            .get(`/api/v1/networks/NetCode1/stats`)
+            .query({sensorMacs: ["11:22:33:44:55:66"]})
             .set("Authorization", token);
 
         expect(response.status).toBe(200);
