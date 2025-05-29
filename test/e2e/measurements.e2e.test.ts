@@ -80,6 +80,16 @@ describe("Measurements E2E", () => {
     expect(Array.isArray(res.body)).toBe(true);
   });
 
+    it("should retrieve measurements for a specific network with sensor mac addresses as comma-separated string", async () => {
+        const res = await request(app)
+            .get(`${prefix}/networks/NET_TEST/measurements`)
+            .query({ sensorMacs: "AA:BB:CC:DD:EE:FF" })
+            .set("Authorization", `Bearer ${token}`);
+
+        expect(res.status).toBe(200);
+        expect(Array.isArray(res.body)).toBe(true);
+    });
+
   it("should retrieve statistics for a specific sensor", async () => {
     const startDate = new Date(new Date(measurementTimestamp).getTime() - 1000).toISOString();
     const endDate = new Date(new Date(measurementTimestamp).getTime() + 1000).toISOString();

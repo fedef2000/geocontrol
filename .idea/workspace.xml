@@ -6,8 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/unit/repositories/MeasurementRepository.db.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/unit/repositories/MeasurementRepository.db.test.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/unit/repositories/NetworkRepository.db.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/unit/repositories/NetworkRepository.db.test.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,6 +61,8 @@
     "Jest.Mapper service test.should map SensorDAO to SensorDTO.executor": "Run",
     "Jest.MeasurementRepository: real DB.executor": "Run",
     "Jest.Measurements E2E.executor": "Run",
+    "Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query.executor": "Run",
+    "Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string.executor": "Run",
     "Jest.NetworkController integration.getNetworkByCode: mapperService integration.executor": "Run",
     "Jest.NetworkRepository: mocked database.update network with network code: already in use.executor": "Run",
     "Jest.NetworkRepository: real DB.executor": "Run",
@@ -106,32 +108,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Jest.NetworkRepository: real DB">
-    <configuration name="GatewayController integration.getGatewayByMacAddress: mapperService integration" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/integration/controllers/gatewayController.integration.test.ts" />
-      <test-names>
-        <test-name value="GatewayController integration" />
-        <test-name value="getGatewayByMacAddress: mapperService integration" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Mapper service test" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/unit/services/mapperService.mock.test.ts" />
-      <test-names>
-        <test-name value="Mapper service test" />
-      </test-names>
-      <method v="2" />
-    </configuration>
+  <component name="RunManager" selected="Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string">
     <configuration name="MeasurementRepository: real DB" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
@@ -141,6 +118,32 @@
       <test-file value="$PROJECT_DIR$/test/unit/repositories/MeasurementRepository.db.test.ts" />
       <test-names>
         <test-name value="MeasurementRepository: real DB" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
+      <test-names>
+        <test-name value="Measurements E2E" />
+        <test-name value="should retrieve measurements for a specific network with sensor mac address in query" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
+      <test-names>
+        <test-name value="Measurements E2E" />
+        <test-name value="should retrieve measurements for a specific network with sensor mac addresses as comma-separated string" />
       </test-names>
       <method v="2" />
     </configuration>
@@ -171,11 +174,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string" />
+        <item itemvalue="Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query" />
         <item itemvalue="Jest.NetworkRepository: real DB" />
         <item itemvalue="Jest.MeasurementRepository: real DB" />
         <item itemvalue="Jest.NetworkController integration.getNetworkByCode: mapperService integration" />
-        <item itemvalue="Jest.GatewayController integration.getGatewayByMacAddress: mapperService integration" />
-        <item itemvalue="Jest.Mapper service test" />
       </list>
     </recent_temporary>
   </component>
@@ -222,7 +225,8 @@
       <workItem from="1748365843838" duration="4907000" />
       <workItem from="1748417963897" duration="9697000" />
       <workItem from="1748447929860" duration="77000" />
-      <workItem from="1748458004516" duration="898000" />
+      <workItem from="1748458004516" duration="1628000" />
+      <workItem from="1748507607963" duration="1442000" />
     </task>
     <servers />
   </component>
