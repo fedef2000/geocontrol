@@ -5,8 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/test/unit/authMiddleware.test.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/measurementRoutes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/measurementRoutes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,6 +41,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Jest.Authentication E2E Tests.executor": "Run",
     "Jest.Authentication route e2e).authenticate user not found.executor": "Run",
     "Jest.Authentication route e2e).authenticate valid user.executor": "Run",
     "Jest.Authentication route e2e).authenticate with invalid password.executor": "Run",
@@ -99,12 +100,13 @@
     "Jest.UserRepository: mocked database.executor": "Run",
     "Jest.Utils Functions.executor": "Run",
     "Jest.Utils Functions.findOrThrowNotFound.should return the found item when predicate matches.executor": "Run",
+    "Jest.authenticateUser middleware.executor": "Run",
     "Jest.parseStringArrayParam.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "QA",
-    "last_opened_file_path": "/Users/fede/Desktop/geocontrol",
+    "last_opened_file_path": "/Users/fede/Desktop/geocontrol/test/unit",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -115,7 +117,24 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Jest.Authentication route e2e)">
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/test/unit" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Jest.authenticateUser middleware">
+    <configuration name="Authentication E2E Tests" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/e2e/users/users.e2e.test.ts" />
+      <test-names>
+        <test-name value="Authentication E2E Tests" />
+      </test-names>
+      <method v="2" />
+    </configuration>
     <configuration name="Authentication route e2e)" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
@@ -154,39 +173,25 @@
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Authentication route e2e).authenticate with invalid password" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="authenticateUser middleware" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/unit/authMiddleware.test.ts" />
       <test-names>
-        <test-name value="Authentication route e2e)" />
-        <test-name value="authenticate with invalid password" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Authentication route e2e).authenticate without username" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
-      <test-names>
-        <test-name value="Authentication route e2e)" />
-        <test-name value="authenticate without username" />
+        <test-name value="authenticateUser middleware" />
       </test-names>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Jest.authenticateUser middleware" />
+        <item itemvalue="Jest.Authentication E2E Tests" />
         <item itemvalue="Jest.Authentication route e2e)" />
         <item itemvalue="Jest.Authentication route e2e).authenticate valid user" />
         <item itemvalue="Jest.Authentication route e2e).authenticate user not found" />
-        <item itemvalue="Jest.Authentication route e2e).authenticate without username" />
-        <item itemvalue="Jest.Authentication route e2e).authenticate with invalid password" />
       </list>
     </recent_temporary>
   </component>
@@ -234,7 +239,7 @@
       <workItem from="1748417963897" duration="9697000" />
       <workItem from="1748447929860" duration="77000" />
       <workItem from="1748458004516" duration="1628000" />
-      <workItem from="1748507607963" duration="3539000" />
+      <workItem from="1748507607963" duration="5054000" />
     </task>
     <servers />
   </component>
