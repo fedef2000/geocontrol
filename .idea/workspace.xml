@@ -5,8 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/test/unit/authMiddleware.test.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/unit/services/authService.test.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/e2e/users/users.e2e.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/e2e/users/users.e2e.test.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,6 +48,8 @@
     "Jest.Authentication route e2e).authenticate with invalid password.executor": "Run",
     "Jest.Authentication route e2e).authenticate without username.executor": "Run",
     "Jest.Authentication route e2e).executor": "Run",
+    "Jest.GET /users (e2e).executor": "Run",
+    "Jest.GET /users (e2e).try to get user without token.executor": "Run",
     "Jest.GatewayController integration.getGatewayByMacAddress: mapperService integration.executor": "Run",
     "Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError.executor": "Run",
     "Jest.Gateways E2E.executor": "Run",
@@ -100,7 +103,12 @@
     "Jest.UserRepository: mocked database.executor": "Run",
     "Jest.Utils Functions.executor": "Run",
     "Jest.Utils Functions.findOrThrowNotFound.should return the found item when predicate matches.executor": "Run",
+    "Jest.authenticateUser middleware without .should call next(error) when authentication fails.executor": "Run",
     "Jest.authenticateUser middleware.executor": "Run",
+    "Jest.authentication service errors.test with invalid token.executor": "Run",
+    "Jest.authentication service errors.test without passing token.executor": "Run",
+    "Jest.authentication service.executor": "Run",
+    "Jest.authentication service.returns 200.executor": "Run",
     "Jest.parseStringArrayParam.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -122,76 +130,78 @@
       <recent name="$PROJECT_DIR$/test/unit" />
     </key>
   </component>
-  <component name="RunManager" selected="Jest.authenticateUser middleware">
-    <configuration name="Authentication E2E Tests" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Jest.authentication service errors.test without passing token">
+    <configuration name="GET /users (e2e).try to get user without token" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
-      <scope-kind value="SUITE" />
+      <scope-kind value="TEST" />
       <test-file value="$PROJECT_DIR$/test/e2e/users/users.e2e.test.ts" />
       <test-names>
-        <test-name value="Authentication E2E Tests" />
+        <test-name value="GET $PROJECT_DIR$/../../.. (e2e)" />
+        <test-name value="try to get user without token" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Authentication route e2e)" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
-      <test-names>
-        <test-name value="Authentication route e2e)" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Authentication route e2e).authenticate user not found" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="authentication service errors.test with invalid token" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/unit/services/authService.test.ts" />
       <test-names>
-        <test-name value="Authentication route e2e)" />
-        <test-name value="authenticate user not found" />
+        <test-name value="authentication service errors" />
+        <test-name value="test with invalid token" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Authentication route e2e).authenticate valid user" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="authentication service errors.test without passing token" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/unit/services/authService.test.ts" />
       <test-names>
-        <test-name value="Authentication route e2e)" />
-        <test-name value="authenticate valid user" />
+        <test-name value="authentication service errors" />
+        <test-name value="test without passing token" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="authenticateUser middleware" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="authentication service" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/unit/authMiddleware.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/unit/services/authService.test.ts" />
       <test-names>
-        <test-name value="authenticateUser middleware" />
+        <test-name value="authentication service" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="authentication service.returns 200" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/unit/services/authService.test.ts" />
+      <test-names>
+        <test-name value="authentication service" />
+        <test-name value="returns 200" />
       </test-names>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Jest.authenticateUser middleware" />
-        <item itemvalue="Jest.Authentication E2E Tests" />
-        <item itemvalue="Jest.Authentication route e2e)" />
-        <item itemvalue="Jest.Authentication route e2e).authenticate valid user" />
-        <item itemvalue="Jest.Authentication route e2e).authenticate user not found" />
+        <item itemvalue="Jest.authentication service errors.test without passing token" />
+        <item itemvalue="Jest.authentication service errors.test with invalid token" />
+        <item itemvalue="Jest.authentication service.returns 200" />
+        <item itemvalue="Jest.authentication service" />
+        <item itemvalue="Jest.GET /users (e2e).try to get user without token" />
       </list>
     </recent_temporary>
   </component>
@@ -239,7 +249,7 @@
       <workItem from="1748417963897" duration="9697000" />
       <workItem from="1748447929860" duration="77000" />
       <workItem from="1748458004516" duration="1628000" />
-      <workItem from="1748507607963" duration="5054000" />
+      <workItem from="1748507607963" duration="7868000" />
     </task>
     <servers />
   </component>
