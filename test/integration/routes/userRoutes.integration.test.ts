@@ -10,6 +10,7 @@ import { response } from "express";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { exec } from "child_process";
 import { ConflictError } from "@models/errors/ConflictError";
+import {InternalServerError} from "express-openapi-validator/dist/framework/types";
 
 jest.mock("@services/authService");
 jest.mock("@controllers/userController");
@@ -40,6 +41,15 @@ describe("UserRoutes integration", () => {
       UserType.Admin
     ]);
     expect(userController.getAllUsers).toHaveBeenCalled();
+  });
+  it("get all users with internal server error", async () => {
+    (userController.getAllUsers as jest.Mock).mockRejectedValue(InternalServerError);
+
+    const response = await request(app)
+        .get("/api/v1/users")
+        .set("Authorization", token);
+
+    expect(response.status).toBe(500);
   });
 
   it("get all users: 401 UnauthorizedError", async () => {
