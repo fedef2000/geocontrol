@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/measurementController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/measurementController.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -47,6 +48,7 @@
     "Jest.Authentication route e2e).authenticate with invalid password.executor": "Run",
     "Jest.Authentication route e2e).authenticate without username.executor": "Run",
     "Jest.Authentication route e2e).executor": "Run",
+    "Jest.Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways.executor": "Run",
     "Jest.ErrorService.test internal server error.executor": "Run",
     "Jest.GET /users (e2e).executor": "Run",
     "Jest.GET /users (e2e).try to get user without token.executor": "Run",
@@ -69,6 +71,8 @@
     "Jest.Mapper service test.should map SensorDAO to SensorDTO.executor": "Run",
     "Jest.MeasurementController Integration Tests.executor": "Run",
     "Jest.MeasurementController Integration Tests.getSensorMeasurements: passing wrong end date.executor": "Run",
+    "Jest.MeasurementController Integration Tests.try invalid ending date in network measurements.executor": "Run",
+    "Jest.MeasurementController Integration Tests.try invalid starting date in network measurements.executor": "Run",
     "Jest.MeasurementController Integration Tests.try.executor": "Run",
     "Jest.MeasurementRepository: real DB.executor": "Run",
     "Jest.Measurements E2E.executor": "Run",
@@ -149,8 +153,8 @@
       <recent name="$PROJECT_DIR$/test/unit" />
     </key>
   </component>
-  <component name="RunManager" selected="Jest.MeasurementController Integration Tests.try invalid starting date in network measurements">
-    <configuration name="MeasurementController Integration Tests" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Jest.Empty gateways array scenarios">
+    <configuration name="Empty gateways array scenarios" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
@@ -158,11 +162,11 @@
       <scope-kind value="SUITE" />
       <test-file value="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" />
       <test-names>
-        <test-name value="MeasurementController Integration Tests" />
+        <test-name value="Empty gateways array scenarios" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="MeasurementController Integration Tests.getSensorMeasurements: passing wrong end date" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
@@ -170,8 +174,8 @@
       <scope-kind value="TEST" />
       <test-file value="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" />
       <test-names>
-        <test-name value="MeasurementController Integration Tests" />
-        <test-name value="getSensorMeasurements: passing wrong end date" />
+        <test-name value="Empty gateways array scenarios" />
+        <test-name value="getNetworkMeasurements: handles network with undefined gateways" />
       </test-names>
       <method v="2" />
     </configuration>
@@ -216,11 +220,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Jest.Empty gateways array scenarios" />
+        <item itemvalue="Jest.Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways" />
         <item itemvalue="Jest.MeasurementController Integration Tests.try invalid starting date in network measurements" />
         <item itemvalue="Jest.MeasurementController Integration Tests.try invalid ending date in network measurements" />
         <item itemvalue="Jest.MeasurementController Integration Tests.try" />
-        <item itemvalue="Jest.MeasurementController Integration Tests.getSensorMeasurements: passing wrong end date" />
-        <item itemvalue="Jest.MeasurementController Integration Tests" />
       </list>
     </recent_temporary>
   </component>
@@ -268,7 +272,8 @@
       <workItem from="1748417963897" duration="9697000" />
       <workItem from="1748447929860" duration="77000" />
       <workItem from="1748458004516" duration="1628000" />
-      <workItem from="1748507607963" duration="13808000" />
+      <workItem from="1748507607963" duration="14151000" />
+      <workItem from="1748537862245" duration="811000" />
     </task>
     <servers />
   </component>

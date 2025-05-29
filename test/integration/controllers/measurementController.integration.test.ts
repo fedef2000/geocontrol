@@ -9,7 +9,7 @@ import { SensorDAO } from "@dao/SensorDAO";
 import { MeasurementDAO } from "@dao/MeasurementDAO";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { InvalidInputDataError } from "@models/errors/InvalidInputDataError";
-import {getNetworkMeasurements} from "@controllers/measurementController";
+import {getNetworkMeasurements, getNetworkOutliers, getNetworkStats} from "@controllers/measurementController";
 
 jest.mock("@repositories/MeasurementRepository");
 jest.mock("@repositories/NetworkRepository");
@@ -131,4 +131,426 @@ describe("MeasurementController Integration Tests", () => {
     const res = getNetworkMeasurements("NET01", ["94:3F:BE:4C:4A:79"], "2025-02-18T17:15:00+01:00", "invalid-date");
     await expect(res).rejects.toThrow(InvalidInputDataError);
   })
+});
+
+
+// Add these tests to the existing describe block in measurementController.integration.test.ts
+
+describe("Empty gateways array scenarios", () => {
+  it("getNetworkMeasurements: handles network with empty gateways array", async () => {
+    const emptyGatewaysNetwork: NetworkDAO = {
+      code: "NET01",
+      name: "Test Network",
+      description: "Test",
+      gateways: [] // Empty array
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(emptyGatewaysNetwork)
+    }));
+
+    const result = await measurementController.getNetworkMeasurements("NET01", []);
+
+    expect(result).toEqual([]);
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBe(0);
+  });
+
+  it("getNetworkMeasurements: handles network with undefined gateways", async () => {
+    const undefinedGatewaysNetwork: NetworkDAO = {
+      code: "NET01",
+      name: "Test Network",
+      description: "Test",
+      gateways: undefined // Undefined gateways
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(undefinedGatewaysNetwork)
+    }));
+
+    const result = await measurementController.getNetworkMeasurements("NET01", []);
+
+    expect(result).toEqual([]);
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBe(0);
+  });
+
+  it("getNetworkStats: handles network with empty gateways array", async () => {
+    const emptyGatewaysNetwork: NetworkDAO = {
+      code: "NET01",
+      name: "Test Network",
+      description: "Test",
+      gateways: []
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(emptyGatewaysNetwork)
+    }));
+
+    const result = await measurementController.getNetworkStats("NET01", []);
+
+    expect(result).toEqual([]);
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBe(0);
+  });
+
+  it("getNetworkOutliers: handles network with undefined gateways", async () => {
+    const undefinedGatewaysNetwork: NetworkDAO = {
+      code: "NET01",
+      name: "Test Network",
+      description: "Test",
+      gateways: undefined
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(undefinedGatewaysNetwork)
+    }));
+
+    const result = await measurementController.getNetworkOutliers("NET01", []);
+
+    expect(result).toEqual([]);
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBe(0);
+  });
+
+  it("getNetworkMeasurements: handles gateways with empty sensors array", async () => {
+    const testNetwork: NetworkDAO = {
+      code: "NET01",
+      name: "Test Network",
+      description: "Test",
+      gateways: []
+    };
+
+    const gatewaysWithEmptySensors: NetworkDAO = {
+      code: "NET01",
+      name: "Test Network",
+      description: "Test",
+      gateways: [
+        {
+          macAddress: "94:3F:BE:4C:4A:79",
+          name: "Test Gateway",
+          description: "Test",
+          network: testNetwork,
+          sensors: [] // Empty sensors array
+        }
+      ]
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(gatewaysWithEmptySensors)
+    }));
+
+    const result = await measurementController.getNetworkMeasurements("NET01", []);
+
+    expect(result).toEqual([]);
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBe(0);
+  });
+
+  it("getNetworkMeasurements: handles gateways with undefined sensors", async () => {
+    const testNetwork: NetworkDAO = {
+      code: "NET01",
+      name: "Test Network",
+      description: "Test",
+      gateways: []
+    };
+
+    const gatewaysWithUndefinedSensors: NetworkDAO = {
+      code: "NET01",
+      name: "Test Network",
+      description: "Test",
+      gateways: [
+        {
+          macAddress: "94:3F:BE:4C:4A:79",
+          name: "Test Gateway",
+          description: "Test",
+          network: testNetwork,
+          sensors: undefined // Undefined sensors
+        }
+      ]
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(gatewaysWithUndefinedSensors)
+    }));
+
+    const result = await measurementController.getNetworkMeasurements("NET01", []);
+
+    expect(result).toEqual([]);
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBe(0);
+  });
+});
+
+// Add these tests to the existing describe block in measurementController.integration.test.ts
+
+describe("isWithinDateRange function tests - false cases", () => {
+
+  it("should return false when measurement.createdAt is null", () => {
+    const testNetwork: NetworkDAO = {
+      code: "NET01", name: "Test Network", description: "Test", gateways: []
+    };
+    const testGateway: GatewayDAO = {
+      macAddress: "94:3F:BE:4C:4A:79", name: "Test Gateway", description: "Test",
+      network: testNetwork, sensors: []
+    };
+    const testSensor: SensorDAO = {
+      macAddress: "71:B1:CE:01:C6:A9", name: "Test Sensor", description: "Test",
+      variable: "temperature", unit: "C", gateway: testGateway, measurements: []
+    };
+    const measurement = {
+      value: 25.0,
+      createdAt: null
+    };
+    const startDate = new Date('2025-01-01T10:00:00Z');
+    const endDate = new Date('2025-01-31T10:00:00Z');
+
+    // Since isWithinDateRange is not exported, we need to test it indirectly
+    // through getSensorMeasurements with a mocked measurement that has createdAt: null
+    const mockMeasurementWithNullDate: MeasurementDAO = {
+      id: 1,
+      sensor: testSensor,
+      createdAt: null,
+      value: 25.0
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(testNetwork)
+    }));
+    (GatewayRepository as jest.Mock).mockImplementation(() => ({
+      getGatewayByMacAddress: jest.fn().mockResolvedValue(testGateway)
+    }));
+    (SensorRepository as jest.Mock).mockImplementation(() => ({
+      getSensorByMacAddress: jest.fn().mockResolvedValue(testSensor)
+    }));
+    (MeasurementRepository as jest.Mock).mockImplementation(() => ({
+      getSensorMeasurements: jest.fn().mockResolvedValue([mockMeasurementWithNullDate])
+    }));
+
+    return measurementController.getSensorMeasurements(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9",
+        "2025-01-01T10:00:00Z", "2025-01-31T10:00:00Z"
+    ).then(result => {
+      // The measurement with null createdAt should be filtered out
+      expect(result.measurements).toHaveLength(0);
+    });
+  });
+
+  it("should return false when measurement.createdAt is undefined", () => {
+    const testNetwork: NetworkDAO = {
+      code: "NET01", name: "Test Network", description: "Test", gateways: []
+    };
+    const testGateway: GatewayDAO = {
+      macAddress: "94:3F:BE:4C:4A:79", name: "Test Gateway", description: "Test",
+      network: testNetwork, sensors: []
+    };
+    const testSensor: SensorDAO = {
+      macAddress: "71:B1:CE:01:C6:A9", name: "Test Sensor", description: "Test",
+      variable: "temperature", unit: "C", gateway: testGateway, measurements: []
+    };
+
+    const mockMeasurementWithUndefinedDate: MeasurementDAO = {
+      id: 1,
+      sensor: testSensor,
+      createdAt: undefined,
+      value: 25.0
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(testNetwork)
+    }));
+    (GatewayRepository as jest.Mock).mockImplementation(() => ({
+      getGatewayByMacAddress: jest.fn().mockResolvedValue(testGateway)
+    }));
+    (SensorRepository as jest.Mock).mockImplementation(() => ({
+      getSensorByMacAddress: jest.fn().mockResolvedValue(testSensor)
+    }));
+    (MeasurementRepository as jest.Mock).mockImplementation(() => ({
+      getSensorMeasurements: jest.fn().mockResolvedValue([mockMeasurementWithUndefinedDate])
+    }));
+
+    return measurementController.getSensorMeasurements(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9",
+        "2025-01-01T10:00:00Z", "2025-01-31T10:00:00Z"
+    ).then(result => {
+      // The measurement with undefined createdAt should be filtered out
+      expect(result.measurements).toHaveLength(0);
+    });
+  });
+
+  it("should return false when measurement.createdAt is before startDate", () => {
+    const testNetwork: NetworkDAO = {
+      code: "NET01", name: "Test Network", description: "Test", gateways: []
+    };
+    const testGateway: GatewayDAO = {
+      macAddress: "94:3F:BE:4C:4A:79", name: "Test Gateway", description: "Test",
+      network: testNetwork, sensors: []
+    };
+    const testSensor: SensorDAO = {
+      macAddress: "71:B1:CE:01:C6:A9", name: "Test Sensor", description: "Test",
+      variable: "temperature", unit: "C", gateway: testGateway, measurements: []
+    };
+
+    const measurementDate = new Date('2024-12-15T10:00:00Z'); // Before start date
+    const mockMeasurementBeforeStart: MeasurementDAO = {
+      id: 1,
+      sensor: testSensor,
+      createdAt: measurementDate,
+      value: 25.0
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(testNetwork)
+    }));
+    (GatewayRepository as jest.Mock).mockImplementation(() => ({
+      getGatewayByMacAddress: jest.fn().mockResolvedValue(testGateway)
+    }));
+    (SensorRepository as jest.Mock).mockImplementation(() => ({
+      getSensorByMacAddress: jest.fn().mockResolvedValue(testSensor)
+    }));
+    (MeasurementRepository as jest.Mock).mockImplementation(() => ({
+      getSensorMeasurements: jest.fn().mockResolvedValue([mockMeasurementBeforeStart])
+    }));
+
+    return measurementController.getSensorMeasurements(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9",
+        "2025-01-01T10:00:00Z", "2025-01-31T10:00:00Z"
+    ).then(result => {
+      // The measurement before startDate should be filtered out
+      expect(result.measurements).toHaveLength(0);
+    });
+  });
+
+  it("should return false when measurement.createdAt is after endDate", () => {
+    const testNetwork: NetworkDAO = {
+      code: "NET01", name: "Test Network", description: "Test", gateways: []
+    };
+    const testGateway: GatewayDAO = {
+      macAddress: "94:3F:BE:4C:4A:79", name: "Test Gateway", description: "Test",
+      network: testNetwork, sensors: []
+    };
+    const testSensor: SensorDAO = {
+      macAddress: "71:B1:CE:01:C6:A9", name: "Test Sensor", description: "Test",
+      variable: "temperature", unit: "C", gateway: testGateway, measurements: []
+    };
+
+    const measurementDate = new Date('2025-02-15T10:00:00Z'); // After end date
+    const mockMeasurementAfterEnd: MeasurementDAO = {
+      id: 1,
+      sensor: testSensor,
+      createdAt: measurementDate,
+      value: 25.0
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(testNetwork)
+    }));
+    (GatewayRepository as jest.Mock).mockImplementation(() => ({
+      getGatewayByMacAddress: jest.fn().mockResolvedValue(testGateway)
+    }));
+    (SensorRepository as jest.Mock).mockImplementation(() => ({
+      getSensorByMacAddress: jest.fn().mockResolvedValue(testSensor)
+    }));
+    (MeasurementRepository as jest.Mock).mockImplementation(() => ({
+      getSensorMeasurements: jest.fn().mockResolvedValue([mockMeasurementAfterEnd])
+    }));
+
+    return measurementController.getSensorMeasurements(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9",
+        "2025-01-01T10:00:00Z", "2025-01-31T10:00:00Z"
+    ).then(result => {
+      // The measurement after endDate should be filtered out
+      expect(result.measurements).toHaveLength(0);
+    });
+  });
+
+  it("should return false when measurement.createdAt is exactly before startDate (boundary test)", () => {
+    const testNetwork: NetworkDAO = {
+      code: "NET01", name: "Test Network", description: "Test", gateways: []
+    };
+    const testGateway: GatewayDAO = {
+      macAddress: "94:3F:BE:4C:4A:79", name: "Test Gateway", description: "Test",
+      network: testNetwork, sensors: []
+    };
+    const testSensor: SensorDAO = {
+      macAddress: "71:B1:CE:01:C6:A9", name: "Test Sensor", description: "Test",
+      variable: "temperature", unit: "C", gateway: testGateway, measurements: []
+    };
+
+    const startDate = new Date('2025-01-01T10:00:00Z');
+    const measurementDate = new Date(startDate.getTime() - 1); // 1ms before startDate
+
+    const mockMeasurementAtBoundary: MeasurementDAO = {
+      id: 1,
+      sensor: testSensor,
+      createdAt: measurementDate,
+      value: 25.0
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(testNetwork)
+    }));
+    (GatewayRepository as jest.Mock).mockImplementation(() => ({
+      getGatewayByMacAddress: jest.fn().mockResolvedValue(testGateway)
+    }));
+    (SensorRepository as jest.Mock).mockImplementation(() => ({
+      getSensorByMacAddress: jest.fn().mockResolvedValue(testSensor)
+    }));
+    (MeasurementRepository as jest.Mock).mockImplementation(() => ({
+      getSensorMeasurements: jest.fn().mockResolvedValue([mockMeasurementAtBoundary])
+    }));
+
+    return measurementController.getSensorMeasurements(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9",
+        "2025-01-01T10:00:00Z", "2025-01-31T10:00:00Z"
+    ).then(result => {
+      // The measurement just before startDate should be filtered out
+      expect(result.measurements).toHaveLength(0);
+    });
+  });
+
+  it("should return false when measurement.createdAt is exactly after endDate (boundary test)", () => {
+    const testNetwork: NetworkDAO = {
+      code: "NET01", name: "Test Network", description: "Test", gateways: []
+    };
+    const testGateway: GatewayDAO = {
+      macAddress: "94:3F:BE:4C:4A:79", name: "Test Gateway", description: "Test",
+      network: testNetwork, sensors: []
+    };
+    const testSensor: SensorDAO = {
+      macAddress: "71:B1:CE:01:C6:A9", name: "Test Sensor", description: "Test",
+      variable: "temperature", unit: "C", gateway: testGateway, measurements: []
+    };
+
+    const endDate = new Date('2025-01-31T10:00:00Z');
+    const measurementDate = new Date(endDate.getTime() + 1); // 1ms after endDate
+
+    const mockMeasurementAtBoundary: MeasurementDAO = {
+      id: 1,
+      sensor: testSensor,
+      createdAt: measurementDate,
+      value: 25.0
+    };
+
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(testNetwork)
+    }));
+    (GatewayRepository as jest.Mock).mockImplementation(() => ({
+      getGatewayByMacAddress: jest.fn().mockResolvedValue(testGateway)
+    }));
+    (SensorRepository as jest.Mock).mockImplementation(() => ({
+      getSensorByMacAddress: jest.fn().mockResolvedValue(testSensor)
+    }));
+    (MeasurementRepository as jest.Mock).mockImplementation(() => ({
+      getSensorMeasurements: jest.fn().mockResolvedValue([mockMeasurementAtBoundary])
+    }));
+
+    return measurementController.getSensorMeasurements(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9",
+        "2025-01-01T10:00:00Z", "2025-01-31T10:00:00Z"
+    ).then(result => {
+      // The measurement just after endDate should be filtered out
+      expect(result.measurements).toHaveLength(0);
+    });
+  });
 });
