@@ -5,8 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/measurementRoutes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/measurementRoutes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,6 +41,11 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Jest.Authentication route e2e).authenticate user not found.executor": "Run",
+    "Jest.Authentication route e2e).authenticate valid user.executor": "Run",
+    "Jest.Authentication route e2e).authenticate with invalid password.executor": "Run",
+    "Jest.Authentication route e2e).authenticate without username.executor": "Run",
+    "Jest.Authentication route e2e).executor": "Run",
     "Jest.GatewayController integration.getGatewayByMacAddress: mapperService integration.executor": "Run",
     "Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError.executor": "Run",
     "Jest.Gateways E2E.executor": "Run",
@@ -110,7 +115,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Jest.Authentication route e2e).authenticate user not found">
+  <component name="RunManager" selected="Jest.Authentication route e2e)">
     <configuration name="Authentication route e2e)" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
@@ -177,11 +182,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Jest.Authentication route e2e)" />
+        <item itemvalue="Jest.Authentication route e2e).authenticate valid user" />
         <item itemvalue="Jest.Authentication route e2e).authenticate user not found" />
         <item itemvalue="Jest.Authentication route e2e).authenticate without username" />
-        <item itemvalue="Jest.Authentication route e2e)" />
         <item itemvalue="Jest.Authentication route e2e).authenticate with invalid password" />
-        <item itemvalue="Jest.Authentication route e2e).authenticate valid user" />
       </list>
     </recent_temporary>
   </component>
@@ -229,7 +234,7 @@
       <workItem from="1748417963897" duration="9697000" />
       <workItem from="1748447929860" duration="77000" />
       <workItem from="1748458004516" duration="1628000" />
-      <workItem from="1748507607963" duration="2711000" />
+      <workItem from="1748507607963" duration="3539000" />
     </task>
     <servers />
   </component>
