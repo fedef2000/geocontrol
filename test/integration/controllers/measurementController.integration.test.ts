@@ -9,6 +9,7 @@ import { SensorDAO } from "@dao/SensorDAO";
 import { MeasurementDAO } from "@dao/MeasurementDAO";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { InvalidInputDataError } from "@models/errors/InvalidInputDataError";
+import {getNetworkMeasurements} from "@controllers/measurementController";
 
 jest.mock("@repositories/MeasurementRepository");
 jest.mock("@repositories/NetworkRepository");
@@ -73,6 +74,13 @@ describe("MeasurementController Integration Tests", () => {
     expect(typeof result.measurements[0].isOutlier).toBe('boolean');
   });
 
+  it("getSensorMeasurements: passing wrong end date", async () => {
+    const result = measurementController.getSensorMeasurements(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9", "2025-02-18T17:15:00+01:00", "invalid-date"
+    );
+    await expect(result).rejects.toThrow(InvalidInputDataError);
+  });
+
   it("getSensorStats: mapperService integration - filters measurements", async () => {
     const result = await measurementController.getSensorStats(
       "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9"
@@ -107,11 +115,20 @@ describe("MeasurementController Integration Tests", () => {
       measurements: [{ createdAt: new Date(), value: 25.5 }]
     };
 
-
     await expect(
       measurementController.storeSensorMeasurements(
         measurementsDTO, "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9"
       )
     ).resolves.not.toThrow();
   });
+
+  it("try invalid starting date in network measurements", async () => {
+    const res = getNetworkMeasurements("NET01", ["94:3F:BE:4C:4A:79"], "invalid-date", "2025-02-18T17:15:00+01:00");
+    await expect(res).rejects.toThrow(InvalidInputDataError);
+  })
+
+  it("try invalid ending date in network measurements", async () => {
+    const res = getNetworkMeasurements("NET01", ["94:3F:BE:4C:4A:79"], "2025-02-18T17:15:00+01:00", "invalid-date");
+    await expect(res).rejects.toThrow(InvalidInputDataError);
+  })
 });
