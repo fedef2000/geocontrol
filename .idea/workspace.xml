@@ -5,9 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -93,6 +92,9 @@
     "Jest.Sensors E2E.should update the sensor without specifying a macAddress.executor": "Run",
     "Jest.UserRepository: SQLite in-memory.executor": "Run",
     "Jest.UserRepository: mocked database.executor": "Run",
+    "Jest.Utils Functions.executor": "Run",
+    "Jest.Utils Functions.findOrThrowNotFound.should return the found item when predicate matches.executor": "Run",
+    "Jest.parseStringArrayParam.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -108,77 +110,78 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string">
-    <configuration name="MeasurementRepository: real DB" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Jest.Authentication route e2e).authenticate user not found">
+    <configuration name="Authentication route e2e)" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/unit/repositories/MeasurementRepository.db.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
       <test-names>
-        <test-name value="MeasurementRepository: real DB" />
+        <test-name value="Authentication route e2e)" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Authentication route e2e).authenticate user not found" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
       <test-names>
-        <test-name value="Measurements E2E" />
-        <test-name value="should retrieve measurements for a specific network with sensor mac address in query" />
+        <test-name value="Authentication route e2e)" />
+        <test-name value="authenticate user not found" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Authentication route e2e).authenticate valid user" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
       <test-names>
-        <test-name value="Measurements E2E" />
-        <test-name value="should retrieve measurements for a specific network with sensor mac addresses as comma-separated string" />
+        <test-name value="Authentication route e2e)" />
+        <test-name value="authenticate valid user" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="NetworkController integration.getNetworkByCode: mapperService integration" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Authentication route e2e).authenticate with invalid password" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/integration/controllers/networkController.integration.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
       <test-names>
-        <test-name value="NetworkController integration" />
-        <test-name value="getNetworkByCode: mapperService integration" />
+        <test-name value="Authentication route e2e)" />
+        <test-name value="authenticate with invalid password" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="NetworkRepository: real DB" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Authentication route e2e).authenticate without username" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
-      <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/unit/repositories/NetworkRepository.db.test.ts" />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/authentication.e2e.test.ts" />
       <test-names>
-        <test-name value="NetworkRepository: real DB" />
+        <test-name value="Authentication route e2e)" />
+        <test-name value="authenticate without username" />
       </test-names>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string" />
-        <item itemvalue="Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query" />
-        <item itemvalue="Jest.NetworkRepository: real DB" />
-        <item itemvalue="Jest.MeasurementRepository: real DB" />
-        <item itemvalue="Jest.NetworkController integration.getNetworkByCode: mapperService integration" />
+        <item itemvalue="Jest.Authentication route e2e).authenticate user not found" />
+        <item itemvalue="Jest.Authentication route e2e).authenticate without username" />
+        <item itemvalue="Jest.Authentication route e2e)" />
+        <item itemvalue="Jest.Authentication route e2e).authenticate with invalid password" />
+        <item itemvalue="Jest.Authentication route e2e).authenticate valid user" />
       </list>
     </recent_temporary>
   </component>
@@ -226,7 +229,7 @@
       <workItem from="1748417963897" duration="9697000" />
       <workItem from="1748447929860" duration="77000" />
       <workItem from="1748458004516" duration="1628000" />
-      <workItem from="1748507607963" duration="1442000" />
+      <workItem from="1748507607963" duration="2711000" />
     </task>
     <servers />
   </component>
