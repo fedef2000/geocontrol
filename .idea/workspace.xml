@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +47,7 @@
     "Jest.Authentication route e2e).authenticate with invalid password.executor": "Run",
     "Jest.Authentication route e2e).authenticate without username.executor": "Run",
     "Jest.Authentication route e2e).executor": "Run",
+    "Jest.ErrorService.test internal server error.executor": "Run",
     "Jest.GET /users (e2e).executor": "Run",
     "Jest.GET /users (e2e).try to get user without token.executor": "Run",
     "Jest.GatewayController integration.getGatewayByMacAddress: mapperService integration.executor": "Run",
@@ -69,6 +71,14 @@
     "Jest.Measurements E2E.executor": "Run",
     "Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query.executor": "Run",
     "Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string.executor": "Run",
+    "Jest.Measurements E2E.should retrieve measurements for a specific network.executor": "Run",
+    "Jest.Measurements E2E.should return outliers [GET /networks/:networkCode/outliers].executor": "Run",
+    "Jest.Measurements E2E.try to create a measurements without .executor": "Run",
+    "Jest.Measurements E2E.try to get measurements of not existing sensor.executor": "Run",
+    "Jest.Measurements E2E.try to get stats for a not ecisting sensor.executor": "Run",
+    "Jest.Measurements E2E.try to get stats for a not existing network.executor": "Run",
+    "Jest.Measurements E2E.try to post measurements without value.executor": "Run",
+    "Jest.Measurements E2E.try to retrieve measurements for a not existing sensor.executor": "Run",
     "Jest.NetworkController integration.getNetworkByCode: mapperService integration.executor": "Run",
     "Jest.NetworkRepository: mocked database.update network with network code: already in use.executor": "Run",
     "Jest.NetworkRepository: real DB.executor": "Run",
@@ -128,78 +138,79 @@
       <recent name="$PROJECT_DIR$/test/unit" />
     </key>
   </component>
-  <component name="RunManager" selected="Jest.authentication service errors.test without passing token">
-    <configuration name="GET /users (e2e).try to get user without token" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Jest.Measurements E2E.try to post measurements without rights">
+    <configuration name="Measurements E2E.should return outliers [GET /networks/:networkCode/outliers]" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/users/users.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
       <test-names>
-        <test-name value="GET $PROJECT_DIR$/../../.. (e2e)" />
-        <test-name value="try to get user without token" />
+        <test-name value="Measurements E2E" />
+        <test-name value="should return outliers [GET /networks/:networkCode/outliers]" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="authentication service errors.test with invalid token" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Measurements E2E.try to get stats for a not ecisting sensor" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/unit/services/authService.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
       <test-names>
-        <test-name value="authentication service errors" />
-        <test-name value="test with invalid token" />
+        <test-name value="Measurements E2E" />
+        <test-name value="try to get stats for a not ecisting sensor" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="authentication service errors.test without passing token" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Measurements E2E.try to get stats for a not existing network" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/unit/services/authService.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
       <test-names>
-        <test-name value="authentication service errors" />
-        <test-name value="test without passing token" />
+        <test-name value="Measurements E2E" />
+        <test-name value="try to get stats for a not existing network" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="authentication service" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/test/unit/services/authService.test.ts" />
-      <test-names>
-        <test-name value="authentication service" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="authentication service.returns 200" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Measurements E2E.try to post measurements without rights" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/unit/services/authService.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
       <test-names>
-        <test-name value="authentication service" />
-        <test-name value="returns 200" />
+        <test-name value="Measurements E2E" />
+        <test-name value="try to post measurements without rights" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Measurements E2E.try to post measurements without value" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
+      <test-names>
+        <test-name value="Measurements E2E" />
+        <test-name value="try to post measurements without value" />
       </test-names>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Jest.authentication service errors.test without passing token" />
-        <item itemvalue="Jest.authentication service errors.test with invalid token" />
-        <item itemvalue="Jest.authentication service.returns 200" />
-        <item itemvalue="Jest.authentication service" />
-        <item itemvalue="Jest.GET /users (e2e).try to get user without token" />
+        <item itemvalue="Jest.Measurements E2E.try to post measurements without rights" />
+        <item itemvalue="Jest.Measurements E2E.try to post measurements without value" />
+        <item itemvalue="Jest.Measurements E2E.try to get stats for a not existing network" />
+        <item itemvalue="Jest.Measurements E2E.try to get stats for a not ecisting sensor" />
+        <item itemvalue="Jest.Measurements E2E.should return outliers [GET /networks/:networkCode/outliers]" />
       </list>
     </recent_temporary>
   </component>
@@ -247,7 +258,7 @@
       <workItem from="1748417963897" duration="9697000" />
       <workItem from="1748447929860" duration="77000" />
       <workItem from="1748458004516" duration="1628000" />
-      <workItem from="1748507607963" duration="9241000" />
+      <workItem from="1748507607963" duration="11186000" />
     </task>
     <servers />
   </component>
