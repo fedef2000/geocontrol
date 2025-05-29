@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,6 +76,8 @@
     "Jest.Measurements E2E.try to get measurements of not existing sensor.executor": "Run",
     "Jest.Measurements E2E.try to get stats for a not ecisting sensor.executor": "Run",
     "Jest.Measurements E2E.try to get stats for a not existing network.executor": "Run",
+    "Jest.Measurements E2E.try to post measurements to network that doesn't exist.executor": "Run",
+    "Jest.Measurements E2E.try to post measurements without rights.executor": "Run",
     "Jest.Measurements E2E.try to post measurements without value.executor": "Run",
     "Jest.Measurements E2E.try to retrieve measurements for a not existing sensor.executor": "Run",
     "Jest.NetworkController integration.getNetworkByCode: mapperService integration.executor": "Run",
@@ -138,8 +139,8 @@
       <recent name="$PROJECT_DIR$/test/unit" />
     </key>
   </component>
-  <component name="RunManager" selected="Jest.Measurements E2E.try to post measurements without rights">
-    <configuration name="Measurements E2E.should return outliers [GET /networks/:networkCode/outliers]" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Jest.Sensors E2E.try to delete the sensor without rights">
+    <configuration name="Measurements E2E.try to post measurements to network that doesn't exist" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
@@ -148,33 +149,7 @@
       <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
       <test-names>
         <test-name value="Measurements E2E" />
-        <test-name value="should return outliers [GET /networks/:networkCode/outliers]" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Measurements E2E.try to get stats for a not ecisting sensor" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
-      <test-names>
-        <test-name value="Measurements E2E" />
-        <test-name value="try to get stats for a not ecisting sensor" />
-      </test-names>
-      <method v="2" />
-    </configuration>
-    <configuration name="Measurements E2E.try to get stats for a not existing network" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <envs />
-      <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
-      <test-names>
-        <test-name value="Measurements E2E" />
-        <test-name value="try to get stats for a not existing network" />
+        <test-name value="try to post measurements to network that doesn't exist" />
       </test-names>
       <method v="2" />
     </configuration>
@@ -191,26 +166,52 @@
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Measurements E2E.try to post measurements without value" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Sensors E2E.try to delete the sensor without rights" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/e2e/measurements.e2e.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" />
       <test-names>
-        <test-name value="Measurements E2E" />
-        <test-name value="try to post measurements without value" />
+        <test-name value="Sensors E2E" />
+        <test-name value="try to delete the sensor without rights" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Sensors E2E.try to retrieve all sensors in a network that doesn't exist" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" />
+      <test-names>
+        <test-name value="Sensors E2E" />
+        <test-name value="try to retrieve all sensors in a network that doesn't exist" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Sensors E2E.try to update a sensor without rigths" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/e2e/sensors.e2e.test.ts" />
+      <test-names>
+        <test-name value="Sensors E2E" />
+        <test-name value="try to update a sensor without rigths" />
       </test-names>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Jest.Sensors E2E.try to delete the sensor without rights" />
+        <item itemvalue="Jest.Sensors E2E.try to update a sensor without rigths" />
+        <item itemvalue="Jest.Sensors E2E.try to retrieve all sensors in a network that doesn't exist" />
+        <item itemvalue="Jest.Measurements E2E.try to post measurements to network that doesn't exist" />
         <item itemvalue="Jest.Measurements E2E.try to post measurements without rights" />
-        <item itemvalue="Jest.Measurements E2E.try to post measurements without value" />
-        <item itemvalue="Jest.Measurements E2E.try to get stats for a not existing network" />
-        <item itemvalue="Jest.Measurements E2E.try to get stats for a not ecisting sensor" />
-        <item itemvalue="Jest.Measurements E2E.should return outliers [GET /networks/:networkCode/outliers]" />
       </list>
     </recent_temporary>
   </component>
@@ -258,7 +259,7 @@
       <workItem from="1748417963897" duration="9697000" />
       <workItem from="1748447929860" duration="77000" />
       <workItem from="1748458004516" duration="1628000" />
-      <workItem from="1748507607963" duration="11186000" />
+      <workItem from="1748507607963" duration="11529000" />
     </task>
     <servers />
   </component>

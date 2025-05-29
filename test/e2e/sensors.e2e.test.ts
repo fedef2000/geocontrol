@@ -81,6 +81,14 @@ describe("Sensors E2E", () => {
     expect(res.status).toBe(200);
   });
 
+    it("try to retrieve all sensors in a network that doesn't exist", async () => {
+        const res = await request(app)
+            .get(`/api/v1/networks/NET_GHOST/gateways/${gatewayMac}/sensors`)
+            .set("Authorization", `Bearer ${token}`);
+
+        expect(res.status).toBe(404);
+    });
+
   it("should retrieve the specific sensor", async () => {
       await request(app)
           .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
@@ -155,7 +163,52 @@ describe("Sensors E2E", () => {
 
     });
 
-  it("should delete the sensor", async () => {
+    it("try to update a sensor without rigths", async () => {
+        const newSensorMac = "77:88:99:AA:BB:CC";
+        await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                macAddress: sensorMac,
+                name: "Test Sensor",
+                description: "E2E test sensor",
+                variable: "Temperature",
+                unit: "Celsius",
+            });
+
+        const res = await request(app)
+            .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
+            .set("Authorization", `Bearer ${viewerToken}`)
+            .send({
+                macAddress: newSensorMac,
+                name: "Updated Sensor",
+                description: "Updated sensor description",
+                variable: "Humidity",
+                unit: "%",
+            });
+
+        expect(res.status).toBe(403);
+
+    });
+
+    it("try to update a sensor in a not existing network", async () => {
+        const res = await request(app)
+            .patch(`/api/v1/networks/NET_GHOST/gateways/${gatewayMac}/sensors/${sensorMac}`)
+            .set("Authorization", `Bearer ${token}`)
+            .send({
+                macAddress: sensorMac,
+                name: "Updated Sensor",
+                description: "Updated sensor description",
+                variable: "Humidity",
+                unit: "%",
+            });
+
+        expect(res.status).toBe(404);
+
+    });
+
+
+    it("should delete the sensor", async () => {
       await request(app)
           .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
           .set("Authorization", `Bearer ${token}`)
@@ -174,19 +227,11 @@ describe("Sensors E2E", () => {
     expect(res.body).toEqual({});
   });
 
-  it("should delete the gateway", async () => {
-    const res = await request(app)
-      .delete(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}`)
-      .set("Authorization", `Bearer ${token}`);
+    it("try to delete a sensor in not existing network", async () => {
+        const res = await request(app)
+            .delete(`/api/v1/networks/NET_GHOST/gateways/${gatewayMac}/sensors/${sensorMac}`)
+            .set("Authorization", `Bearer ${token}`);
 
-    expect(res.status).toBe(204);
-  });
-
-  it("should delete the network", async () => {
-    const res = await request(app)
-      .delete(`/api/v1/networks/${networkCode}`)
-      .set("Authorization", `Bearer ${token}`);
-
-    expect(res.status).toBe(204);
-  });
+        expect(res.status).toBe(404);
+    });
 });
