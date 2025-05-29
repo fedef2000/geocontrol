@@ -4,6 +4,7 @@ import networkRoutes from "@routes/networkRoutes";
 import * as networkController from "@controllers/networkController";
 import bodyParser from "body-parser";
 import { authenticateUser } from "@middlewares/authMiddleware";
+import {InternalServerError} from "express-openapi-validator/dist/framework/types";
 
 // Mock controller and auth middleware
 jest.mock("@controllers/networkController");
@@ -35,6 +36,14 @@ describe("Network Routes Integration", () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual([fakeNetwork]);
     expect(networkController.getAllNetworks).toHaveBeenCalled();
+  });
+
+  it("GET /networks - should return error", async () => {
+    (networkController.getAllNetworks as jest.Mock).mockRejectedValue(InternalServerError);
+
+    const res = await request(app).get("/networks");
+
+    expect(res.status).toBe(500);
   });
 
   it("GET /networks/:networkCode - should return a specific network", async () => {
