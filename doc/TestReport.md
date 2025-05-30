@@ -61,7 +61,7 @@ This structured bottom-up approach enabled us to thoroughly test the GeoControl 
 
 # Tests
 
-<in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
+    <in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
 
 ### Legend
 
@@ -98,31 +98,31 @@ This structured bottom-up approach enabled us to thoroughly test the GeoControl 
 |            e2e get single user            |                               `GET /users/:userId`                               |     API     | Use case coverage |
 |             e2e delete a user             |                             `DELETE /users/:userId`                              |     API     | Use case coverage |
 |          e2e authenticate a user          |                                   `POST /auth`                                   |     API     | Use case coverage |
-|       authentication service errors       |                                 `authService.ts`                                 |    unit     |                   |
-|        test internal server error         |                                `errorService.ts`                                 |    unit     |                   |
-| test mapDAOtoDTO and removeNullAttributes |                                `mapperService.ts`                                |    unit     |                   |
-|                                           |                                `statsService.ts`                                 |    unit     |                   |
-|                                           |                               `UserRepository.ts`                                |    unit     |                   |
-|                                           |                              `NetworkRepository.ts`                              |    unit     |                   |
-|                                           |                              `GatewayRepository.ts`                              |    unit     |                   |
-|                                           |                              `SensorRepository.ts`                               |    unit     |                   |
-|                                           |                            `MeasurementRepository.ts`                            |    unit     |                   |
-|                                           |                               `userController.ts`                                | integration |  Incremental BU   |
-|                                           |                              `networkController.ts`                              | integration |  Incremental BU   |
-|                                           |                              `gatewayController.ts`                              | integration |  Incremental BU   |
-|                                           |                              `sensorController.ts`                               | integration |  Incremental BU   |
-|                                           |                            `measurementController.ts`                            | integration |  Incremental BU   |
-|                                           |                                 `userRoutes.ts`                                  | integration |  Incremental BU   |
-|                                           |                                `networkRoutes.ts`                                | integration |  Incremental BU   |
-|                                           |                                `gatewayRoutes.ts`                                | integration |  Incremental BU   |
-|                                           |                                `sensorRoutes.ts`                                 | integration |  Incremental BU   |
-|                                           |                              `measurementRoutes.ts`                              | integration |  Incremental BU   |
+|       authentication service errors       |                                 `authService.ts`                                 |    unit     |   WB SC, WB DC    |
+|        test internal server error         |                                `errorService.ts`                                 |    unit     |   WB SC, WB DC    |
+| test mapDAOtoDTO and removeNullAttributes |                                `mapperService.ts`                                |    unit     |       WB SC       |
+|       test Statistics computations        |                                `statsService.ts`                                 |    unit     |   WB SC, WB DC    |
+|         mapperService integration         |                               `UserRepository.ts`                                |    unit     |   WB SC, WB DC    |
+|     CRUD operations on the Repository     |                              `NetworkRepository.ts`                              |    unit     |   WB SC, WB DC    |
+|     CRUD operations on the Repository     |                              `GatewayRepository.ts`                              |    unit     |   WB SC, WB DC    |
+|     CRUD operations on the Repository     |                              `SensorRepository.ts`                               |    unit     |   WB SC, WB DC    |
+|     CRUD operations on the Repository     |                            `MeasurementRepository.ts`                            |    unit     |   WB SC, WB DC    |
+|         mapperService integration         |                               `userController.ts`                                | integration |  Incremental BU   |
+| mapperService and Repository integration  |                              `networkController.ts`                              | integration |  Incremental BU   |
+| mapperService and Repository integration  |                              `gatewayController.ts`                              | integration |  Incremental BU   |
+| mapperService and Repository integration  |                              `sensorController.ts`                               | integration |  Incremental BU   |
+| mapperService and Repository integration  |                            `measurementController.ts`                            | integration |  Incremental BU   |
+|   Repository and Controller integration   |                                 `userRoutes.ts`                                  | integration |  Incremental BU   |
+|   Repository and Controller integration   |                                `networkRoutes.ts`                                | integration |  Incremental BU   |
+|   Repository and Controller integration   |                                `gatewayRoutes.ts`                                | integration |  Incremental BU   |
+|   Repository and Controller integration   |                                `sensorRoutes.ts`                                 | integration |  Incremental BU   |
+|   Repository and Controller integration   |                              `measurementRoutes.ts`                              | integration |  Incremental BU   |
 
 # Coverage
 
 ## Coverage of FR
 
-<Report in the following table the coverage of functional requirements and scenarios(from official requirements) >
+    <Report in the following table the coverage of functional requirements and scenarios(from official requirements) >
 
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
@@ -135,6 +135,6 @@ This structured bottom-up approach enabled us to thoroughly test the GeoControl 
 
 ## Coverage white box
 
-Report here the screenshot of coverage values obtained with `jest --coverage`
+    Report here the screenshot of coverage values obtained with `jest --coverage`
 
 ![Coverage](img/coverageFR.jpg)
