@@ -15,7 +15,9 @@
 
 # Dependency graph
 
-     <report the here the dependency graph of EzElectronics>
+     <report the here the dependency graph of GeoControl>
+
+![Dependency Graph](img/dependency_graph.jpg)
 
 # Integration approach
 
@@ -26,6 +28,38 @@
     <Some steps may  correspond to unit testing (ex step1 in ex above)>
 
     <One step will  correspond to API testing, or testing unit route.js>
+
+We adopted a **bottom-up integration approach** for testing *GeoControl*. This strategy allowed us to build confidence progressively, starting from the core components (repositories and services) and advancing toward full system integration. The testing process followed these main steps:
+
+### Step 1: Unit Testing of Repositories and Services
+
+- **Modules tested:** All data repositories (e.g., `UserRepository`, `NetworkRepository`, `GatewayRepository`, `SensorRepository`, `MeasurementRepository`) and core business logic services.
+- **Goal:** Validate correctness of isolated components responsible for data persistence and application logic.
+- **Approach:** Bottom-up — this layer forms the foundation of the application.
+- **Test Strategy:**
+  - For each repository, we developed **two separate test suites**:
+    - One with the **underlying database mocked**, allowing fast, isolated testing of query logic and method contracts.
+    - One using an **in-memory SQLite database**, providing a more realistic environment to verify integration with actual database behavior (e.g., constraint enforcement, relations).
+
+### Step 2: Integration of Controllers
+
+- **Modules tested:** Controllers connected to the services tested in Step 1.
+- **Goal:** Ensure that each controller correctly invokes its respective services and returns expected responses.
+- **Approach:** Continued bottom-up integration.
+
+### Step 3: Integration of API Routes
+
+- **Modules tested:** Express.js route definitions and middleware.
+- **Goal:** Validate that API endpoints are correctly wired to controllers and that middleware (e.g., authentication) behaves as expected.
+
+### Step 4: End-to-End Testing
+
+- **System tested:** Full application stack including frontend, backend, and database layers.
+- **Goal:** Validate real-world user scenarios, from login to data operations, across all integrated components.
+
+
+This structured bottom-up approach enabled us to thoroughly test the GeoControl application, ensuring robust and reliable behavior at each layer of the system before moving to full-stack testing.
+
 
 # Tests
 
