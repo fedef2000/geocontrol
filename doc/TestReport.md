@@ -29,7 +29,7 @@
 
     <One step will  correspond to API testing, or testing unit route.js>
 
-We adopted a **bottom-up integration approach** for testing *GeoControl*. This strategy allowed us to build confidence progressively, starting from the core components (repositories and services) and advancing toward full system integration. The testing process followed these main steps:
+We adopted a **bottom-up integration approach** for testing GeoControl. This strategy allowed us to build confidence progressively, starting from the core components (repositories and services) and advancing toward full system integration. The testing process followed these main steps:
 
 ### Step 1: Unit Testing of Repositories and Services
 
@@ -57,17 +57,66 @@ We adopted a **bottom-up integration approach** for testing *GeoControl*. This s
 - **System tested:** Full application stack including frontend, backend, and database layers.
 - **Goal:** Validate real-world user scenarios, from login to data operations, across all integrated components.
 
-
 This structured bottom-up approach enabled us to thoroughly test the GeoControl application, ensuring robust and reliable behavior at each layer of the system before moving to full-stack testing.
-
 
 # Tests
 
 <in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-|                |                  |            |                |
+### Legend
+
+- **WB:** White Box
+- **SC:** Statement coverage
+- **DC:** Decision coverage
+
+|              Test case name               |                                 Object(s) tested                                 | Test level  |  Technique used   |
+| :---------------------------------------: | :------------------------------------------------------------------------------: | :---------: | :---------------: |
+|           e2e get all networks            |                                 `GET /networks`                                  |     API     | Use case coverage |
+|           e2e create a network            |                                 `POST /networks`                                 |     API     | Use case coverage |
+|          e2e get single network           |                             `GET /networks/:netCode`                             |     API     | Use case coverage |
+|           e2e delete a network            |                           `DELETE /networks/:netCode`                            |     API     | Use case coverage |
+|           e2e update a network            |                            `PATCH /networks/:netCode`                            |     API     | Use case coverage |
+|     e2e get all gateways in a network     |                        `GET /networks/:netCode/gateways`                         |     API     | Use case coverage |
+|     e2e create a gateway in a network     |                        `POST /networks/:netCode/gateways`                        |     API     | Use case coverage |
+|    e2e get single gateway in a network    |                  `GET /networks/:netCode/gateways/:gatewayCode`                  |     API     | Use case coverage |
+|     e2e delete a gateway in a network     |                `DELETE /networks/:netCode/gateways/:gatewayCode`                 |     API     | Use case coverage |
+|     e2e update a gateway in a network     |                 `PATCH /networks/:netCode/gateways/:gatewayCode`                 |     API     | Use case coverage |
+|     e2e get all sensors in a gateway      |              `GET /networks/:netCode/gateways/:gatewayCode/sensors`              |     API     | Use case coverage |
+|     e2e create a sensor in a gateway      |             `POST /networks/:netCode/gateways/:gatewayCode/sensors`              |     API     | Use case coverage |
+|    e2e get single sensor in a gateway     |        `GET /networks/:netCode/gateways/:gatewayCode/sensors/:sensorCode`        |     API     | Use case coverage |
+|     e2e delete a sensor in a gateway      |      `DELETE /networks/:netCode/gateways/:gatewayCode/sensors/:sensorCode`       |     API     | Use case coverage |
+|     e2e update a sensor in a gateway      |       `PATCH /networks/:netCode/gateways/:gatewayCode/sensors/:sensorCode`       |     API     | Use case coverage |
+|    e2e create measurements in a sensor    | `POST /networks/:netCode/gateways/:gatewayCode/sensors/:sensorCode/measurements` |     API     | Use case coverage |
+|     e2e get measurements in a sensor      | `GET /networks/:netCode/gateways/:gatewayCode/sensors/:sensorCode/measurements`  |     API     | Use case coverage |
+|       e2e get outliers in a sensor        |   `GET /networks/:netCode/gateways/:gatewayCode/sensors/:sensorCode/outliers`    |     API     | Use case coverage |
+|         e2e get stats in a sensor         |     `GET /networks/:netCode/gateways/:gatewayCode/sensors/:sensorCode/stats`     |     API     | Use case coverage |
+|     e2e get measurements in a network     |                      `GET /networks/:netCode/measurements`                       |     API     | Use case coverage |
+|       e2e get outliers in a network       |                        `GET /networks/:netCode/outliers`                         |     API     | Use case coverage |
+|        e2e get stats in a network         |                          `GET /networks/:netCode/stats`                          |     API     | Use case coverage |
+|             e2e get all users             |                                   `GET /users`                                   |     API     | Use case coverage |
+|             e2e create a user             |                                  `POST /users`                                   |     API     | Use case coverage |
+|            e2e get single user            |                               `GET /users/:userId`                               |     API     | Use case coverage |
+|             e2e delete a user             |                             `DELETE /users/:userId`                              |     API     | Use case coverage |
+|          e2e authenticate a user          |                                   `POST /auth`                                   |     API     | Use case coverage |
+|       authentication service errors       |                                 `authService.ts`                                 |    unit     |                   |
+|        test internal server error         |                                `errorService.ts`                                 |    unit     |                   |
+| test mapDAOtoDTO and removeNullAttributes |                                `mapperService.ts`                                |    unit     |                   |
+|                                           |                                `statsService.ts`                                 |    unit     |                   |
+|                                           |                               `UserRepository.ts`                                |    unit     |                   |
+|                                           |                              `NetworkRepository.ts`                              |    unit     |                   |
+|                                           |                              `GatewayRepository.ts`                              |    unit     |                   |
+|                                           |                              `SensorRepository.ts`                               |    unit     |                   |
+|                                           |                            `MeasurementRepository.ts`                            |    unit     |                   |
+|                                           |                               `userController.ts`                                | integration |  Incremental BU   |
+|                                           |                              `networkController.ts`                              | integration |  Incremental BU   |
+|                                           |                              `gatewayController.ts`                              | integration |  Incremental BU   |
+|                                           |                              `sensorController.ts`                               | integration |  Incremental BU   |
+|                                           |                            `measurementController.ts`                            | integration |  Incremental BU   |
+|                                           |                                 `userRoutes.ts`                                  | integration |  Incremental BU   |
+|                                           |                                `networkRoutes.ts`                                | integration |  Incremental BU   |
+|                                           |                                `gatewayRoutes.ts`                                | integration |  Incremental BU   |
+|                                           |                                `sensorRoutes.ts`                                 | integration |  Incremental BU   |
+|                                           |                              `measurementRoutes.ts`                              | integration |  Incremental BU   |
 
 # Coverage
 
@@ -77,10 +126,15 @@ This structured bottom-up approach enabled us to thoroughly test the GeoControl 
 
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
-|                FRx                 |         |
-|                FRy                 |         |
-|                ...                 |         |
+|         FR1 Authentication         |   10    |
+|          FR2 Manage users          |   24    |
+|        FR3 Manage networks         |   42    |
+|        FR4 Manage gateways         |   50    |
+|         FR5 Manage sensors         |   42    |
+|      FR6 Manage measurements       |   53    |
 
 ## Coverage white box
 
-Report here the screenshot of coverage values obtained with jest-- coverage
+Report here the screenshot of coverage values obtained with `jest --coverage`
+
+![Coverage](img/coverageFR.jpg)
