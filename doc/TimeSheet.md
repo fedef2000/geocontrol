@@ -11,15 +11,15 @@ These figures will not be used to evaluate neither the project nor the team, the
 |      Week      | requirement engineering | design | coding | unit testing | integration testing | acceptance testing | containerization | management |
 | :------------: | :---------------------: | :----: | :----: | :----------: | :-----------------: | :----------------: | :--------------: | :--------: |
 |  Mar 24 - 30   |                         |        |        |              |                     |                    |                  |            |
-| Mar 31 - Apr 6 | 12                        |        |        |              |                     |                    |                  |            |
-|   Apr 7 - 13   | 30                        |        |        |              |                     |                    |                  |            |
-|  Apr 14 - 20   | 10                        |        |        |              |                     |                    |                  |            |
+| Mar 31 - Apr 6 | 12                      |        |        |              |                     |                    |                  |            |
+|   Apr 7 - 13   | 30                      |        |        |              |                     |                    |                  |            |
+|  Apr 14 - 20   | 10                      |        |        |              |                     |                    |                  |            |
 |  Apr 21 - 27   |                         |        |        |              |                     |                    |                  |            |
-| Apr 28 - May 4 |                         |        |        |              |                     |                    |                  |            |
-|   May 5 - 11   |                         |        |        |              |                     |                    |                  |            |
-|  May 12 - 18   |                         |        |        |              |                     |                    |                  |            |
-|  May 19 - 25   |                         |        |        |              |                     |                    |                  |            |
-| May 26 - Jun 1 |                         |        |        |              |                     |                    |                  |            |
+| Apr 28 - May 4 |                         | 8      | 8      |              |                     |                    |                  |            |
+|   May 5 - 11   |                         | 4      | 16     |              |                     |                    |                  |            |
+|  May 12 - 18   |                         | 4      | 24     |              |                     |                    |                  |            |
+|  May 19 - 25   |                         | 2      | 18     |              |                     |                    |                  |            |
+| May 26 - Jun 1 |                         |        |        | 15           | 30                  | 8                  |                  |            |
 |   Jun 2 - 8    |                         |        |        |              |                     |                    |                  |            |
 |   Jun 9 - 15   |                         |        |        |              |                     |                    |                  |            |
 |  Jun 16 - 22   |                         |        |        |              |                     |                    |                  |            |
