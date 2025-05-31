@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="" />
+    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -36,122 +38,124 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Jest.Authentication E2E Tests.executor": "Run",
-    "Jest.Authentication route e2e).authenticate user not found.executor": "Run",
-    "Jest.Authentication route e2e).authenticate valid user.executor": "Run",
-    "Jest.Authentication route e2e).authenticate with invalid password.executor": "Run",
-    "Jest.Authentication route e2e).authenticate without username.executor": "Run",
-    "Jest.Authentication route e2e).executor": "Run",
-    "Jest.Empty gateways array scenarios.executor": "Run",
-    "Jest.Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways.executor": "Run",
-    "Jest.ErrorService.test internal server error.executor": "Run",
-    "Jest.GET /users (e2e).executor": "Run",
-    "Jest.GET /users (e2e).try to get user without token.executor": "Run",
-    "Jest.GatewayController integration.getGatewayByMacAddress: mapperService integration.executor": "Run",
-    "Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError.executor": "Run",
-    "Jest.Gateways E2E.executor": "Run",
-    "Jest.Gateways E2E.should create a gateway.executor": "Run",
-    "Jest.Gateways E2E.should delete the gateway.executor": "Run",
-    "Jest.Gateways E2E.should not create a gateway with duplicate macAddress.executor": "Run",
-    "Jest.Gateways E2E.should not update a gateway to a duplicate macAddress.executor": "Run",
-    "Jest.Gateways E2E.should retrieve a specific gateway.executor": "Run",
-    "Jest.Gateways E2E.should retrieve all gateways in a network.executor": "Run",
-    "Jest.Gateways E2E.should return 404 for a non-existent network.executor": "Run",
-    "Jest.Gateways E2E.should update a gateway without macAddress.executor": "Run",
-    "Jest.Gateways E2E.should update the gateway including macAddress.executor": "Run",
-    "Jest.Gateways E2E.try to create a gateway in a network that doesn't exist.executor": "Run",
-    "Jest.Gateways E2E.try to retrieve a gateway in a network that doesn't exist.executor": "Run",
-    "Jest.Mapper service test.empty array.executor": "Run",
-    "Jest.Mapper service test.executor": "Run",
-    "Jest.Mapper service test.should map SensorDAO to SensorDTO.executor": "Run",
-    "Jest.MeasurementController Integration Tests.executor": "Run",
-    "Jest.MeasurementController Integration Tests.getSensorMeasurements: passing wrong end date.executor": "Run",
-    "Jest.MeasurementController Integration Tests.try invalid ending date in network measurements.executor": "Run",
-    "Jest.MeasurementController Integration Tests.try invalid starting date in network measurements.executor": "Run",
-    "Jest.MeasurementController Integration Tests.try.executor": "Run",
-    "Jest.MeasurementRepository: real DB.executor": "Run",
-    "Jest.Measurements E2E.executor": "Run",
-    "Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query.executor": "Run",
-    "Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string.executor": "Run",
-    "Jest.Measurements E2E.should retrieve measurements for a specific network.executor": "Run",
-    "Jest.Measurements E2E.should return outliers [GET /networks/:networkCode/outliers].executor": "Run",
-    "Jest.Measurements E2E.try to create a measurements without .executor": "Run",
-    "Jest.Measurements E2E.try to get measurements of not existing sensor.executor": "Run",
-    "Jest.Measurements E2E.try to get stats for a not ecisting sensor.executor": "Run",
-    "Jest.Measurements E2E.try to get stats for a not existing network.executor": "Run",
-    "Jest.Measurements E2E.try to post measurements to network that doesn't exist.executor": "Run",
-    "Jest.Measurements E2E.try to post measurements without rights.executor": "Run",
-    "Jest.Measurements E2E.try to post measurements without value.executor": "Run",
-    "Jest.Measurements E2E.try to retrieve measurements for a not existing sensor.executor": "Run",
-    "Jest.NetworkController integration.getNetworkByCode: mapperService integration.executor": "Run",
-    "Jest.NetworkRepository: mocked database.update network with network code: already in use.executor": "Run",
-    "Jest.NetworkRepository: real DB.executor": "Run",
-    "Jest.Networks E2E.delete a network.executor": "Run",
-    "Jest.Networks E2E.executor": "Run",
-    "Jest.Networks E2E.retrieve a specific network.executor": "Run",
-    "Jest.Networks E2E.retrieve an array with one element.executor": "Run",
-    "Jest.Networks E2E.should retrieve a specific network.executor": "Run",
-    "Jest.Networks E2E.should retrieve all networks.executor": "Run",
-    "Jest.Networks E2E.should retrieve an array with one element.executor": "Run",
-    "Jest.Networks E2E.try to create a network with insufficient rights.executor": "Run",
-    "Jest.Networks E2E.try to create a network with the same code.executor": "Run",
-    "Jest.Networks E2E.try to create a network without network code.executor": "Run",
-    "Jest.Networks E2E.try to delete a network that doesn't exist.executor": "Run",
-    "Jest.Networks E2E.try to delete a network with insufficient rights.executor": "Run",
-    "Jest.Networks E2E.try to retrieve a network that doesn't exist.executor": "Run",
-    "Jest.Networks E2E.try to update a network that doesn't exist.executor": "Run",
-    "Jest.Networks E2E.try to update a network with a code that already exists.executor": "Run",
-    "Jest.Networks E2E.try to update a network with insufficient rights.executor": "Run",
-    "Jest.Networks E2E.try to update a network without network code.executor": "Run",
-    "Jest.Networks E2E.update a network.executor": "Run",
-    "Jest.SensorRepository: mocked database.deletes a sensor with sensorMac.executor": "Run",
-    "Jest.SensorRepository: mocked database.executor": "Run",
-    "Jest.SensorRepository: mocked database.updates a sensor with sensorMac: throws ConflictError.executor": "Run",
-    "Jest.Sensors E2E.executor": "Run",
-    "Jest.Sensors E2E.should retrieve all sensors under the gateway.executor": "Run",
-    "Jest.Sensors E2E.should retrieve the specific sensor.executor": "Run",
-    "Jest.Sensors E2E.should update the sensor without specifying a macAddress.executor": "Run",
-    "Jest.Sensors E2E.try to delete a sensor in not existing network.executor": "Run",
-    "Jest.Sensors E2E.try to delete the sensor without rights.executor": "Run",
-    "Jest.Sensors E2E.try to retrieve all sensors in a network that doesn't exist.executor": "Run",
-    "Jest.Sensors E2E.try to update a sensor in a not existing network.executor": "Run",
-    "Jest.Sensors E2E.try to update a sensor without rigths.executor": "Run",
-    "Jest.UserRepository: SQLite in-memory.executor": "Run",
-    "Jest.UserRepository: mocked database.executor": "Run",
-    "Jest.Utils Functions.executor": "Run",
-    "Jest.Utils Functions.findOrThrowNotFound.should return the found item when predicate matches.executor": "Run",
-    "Jest.authenticateUser middleware without .should call next(error) when authentication fails.executor": "Run",
-    "Jest.authenticateUser middleware.executor": "Run",
-    "Jest.authentication service errors.test passing token empty.executor": "Run",
-    "Jest.authentication service errors.test with invalid token.executor": "Run",
-    "Jest.authentication service errors.test without passing token.executor": "Run",
-    "Jest.authentication service.executor": "Run",
-    "Jest.authentication service.returns 200.executor": "Run",
-    "Jest.isWithinDateRange function tests - false cases.executor": "Run",
-    "Jest.parseStringArrayParam.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "QA",
-    "last_opened_file_path": "/Users/fede/Desktop/geocontrol/test/unit",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs.jest.jest_package": "/Users/fede/Desktop/geocontrol/node_modules/jest",
-    "nodejs_package_manager_path": "npm",
-    "ts.external.directory.path": "/Users/fede/Desktop/geocontrol/node_modules/typescript/lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Jest.Authentication E2E Tests.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).authenticate user not found.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).authenticate valid user.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).authenticate with invalid password.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).authenticate without username.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Empty gateways array scenarios.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.ErrorService.test internal server error.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.GET /users (e2e).executor&quot;: &quot;Run&quot;,
+    &quot;Jest.GET /users (e2e).try to get user without token.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.GatewayController integration.getGatewayByMacAddress: mapperService integration.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should create a gateway.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should delete the gateway.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should not create a gateway with duplicate macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should not update a gateway to a duplicate macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should retrieve a specific gateway.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should retrieve all gateways in a network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should return 404 for a non-existent network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should update a gateway without macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should update the gateway including macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.try to create a gateway in a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.try to retrieve a gateway in a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Mapper service test.empty array.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Mapper service test.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Mapper service test.should map SensorDAO to SensorDTO.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.getSensorMeasurements: passing wrong end date.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.try invalid ending date in network measurements.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.try invalid starting date in network measurements.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.try.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementRepository: real DB.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.should retrieve measurements for a specific network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.should return outliers [GET /networks/:networkCode/outliers].executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to create a measurements without .executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to get measurements of not existing sensor.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to get stats for a not ecisting sensor.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to get stats for a not existing network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to post measurements to network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to post measurements without rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to post measurements without value.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to retrieve measurements for a not existing sensor.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Network Routes Integration.GET /networks - should return error.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.NetworkController integration.getNetworkByCode: mapperService integration.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.NetworkRepository: mocked database.update network with network code: already in use.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.NetworkRepository: real DB.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.delete a network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.retrieve a specific network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.retrieve an array with one element.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.should retrieve a specific network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.should retrieve all networks.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.should retrieve an array with one element.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to create a network with insufficient rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to create a network with the same code.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to create a network without network code.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to delete a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to delete a network with insufficient rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to retrieve a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to update a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to update a network with a code that already exists.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to update a network with insufficient rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to update a network without network code.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.update a network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.SensorRepository: mocked database.deletes a sensor with sensorMac.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.SensorRepository: mocked database.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.SensorRepository: mocked database.updates a sensor with sensorMac: throws ConflictError.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.should retrieve all sensors under the gateway.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.should retrieve the specific sensor.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.should update the sensor without specifying a macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to delete a sensor in not existing network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to delete the sensor without rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to retrieve all sensors in a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to update a sensor in a not existing network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to update a sensor without rigths.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.UserRepository: SQLite in-memory.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.UserRepository: mocked database.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.UserRoutes integration.get all users with internal server error.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Utils Functions.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Utils Functions.findOrThrowNotFound.should return the found item when predicate matches.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authenticateUser middleware without .should call next(error) when authentication fails.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authenticateUser middleware.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service errors.test passing token empty.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service errors.test with invalid token.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service errors.test without passing token.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service.returns 200.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.isWithinDateRange function tests - false cases.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.parseStringArrayParam.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;QA&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/fede/Desktop/geocontrol/test/unit&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs.jest.jest_package&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/jest&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/test/unit" />
     </key>
   </component>
-  <component name="RunManager" selected="Jest.isWithinDateRange function tests - false cases">
+  <component name="RunManager" selected="Jest.UserRoutes integration.get all users with internal server error">
     <configuration name="Empty gateways array scenarios" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
@@ -177,29 +181,29 @@
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="MeasurementController Integration Tests.try invalid ending date in network measurements" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="Network Routes Integration.GET /networks - should return error" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/integration/routes/networkRoutes.integration.test.ts" />
       <test-names>
-        <test-name value="MeasurementController Integration Tests" />
-        <test-name value="try invalid ending date in network measurements" />
+        <test-name value="Network Routes Integration" />
+        <test-name value="GET /networks - should return error" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="MeasurementController Integration Tests.try invalid starting date in network measurements" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+    <configuration name="UserRoutes integration.get all users with internal server error" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/node_modules/jest" />
       <working-dir value="$PROJECT_DIR$" />
       <envs />
       <scope-kind value="TEST" />
-      <test-file value="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" />
+      <test-file value="$PROJECT_DIR$/test/integration/routes/userRoutes.integration.test.ts" />
       <test-names>
-        <test-name value="MeasurementController Integration Tests" />
-        <test-name value="try invalid starting date in network measurements" />
+        <test-name value="UserRoutes integration" />
+        <test-name value="get all users with internal server error" />
       </test-names>
       <method v="2" />
     </configuration>
@@ -217,11 +221,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Jest.UserRoutes integration.get all users with internal server error" />
+        <item itemvalue="Jest.Network Routes Integration.GET /networks - should return error" />
         <item itemvalue="Jest.isWithinDateRange function tests - false cases" />
         <item itemvalue="Jest.Empty gateways array scenarios" />
         <item itemvalue="Jest.Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways" />
-        <item itemvalue="Jest.MeasurementController Integration Tests.try invalid starting date in network measurements" />
-        <item itemvalue="Jest.MeasurementController Integration Tests.try invalid ending date in network measurements" />
       </list>
     </recent_temporary>
   </component>
@@ -270,7 +274,8 @@
       <workItem from="1748447929860" duration="77000" />
       <workItem from="1748458004516" duration="1628000" />
       <workItem from="1748507607963" duration="14151000" />
-      <workItem from="1748537862245" duration="1277000" />
+      <workItem from="1748537862245" duration="1645000" />
+      <workItem from="1748591681142" duration="5584000" />
     </task>
     <servers />
   </component>
