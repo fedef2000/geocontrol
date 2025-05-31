@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="dev-topology" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="2wRhc3TrNlDKugPc7FqJPtYiCWB" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Jest.Authentication E2E Tests.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).authenticate user not found.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).authenticate valid user.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).authenticate with invalid password.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).authenticate without username.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Authentication route e2e).executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Empty gateways array scenarios.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.ErrorService.test internal server error.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.GET /users (e2e).executor&quot;: &quot;Run&quot;,
+    &quot;Jest.GET /users (e2e).try to get user without token.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.GatewayController integration.getGatewayByMacAddress: mapperService integration.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.GatewayRepository: mocked database.updates a gateway with gatewayMac: throws ConflictError.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should create a gateway.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should delete the gateway.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should not create a gateway with duplicate macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should not update a gateway to a duplicate macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should retrieve a specific gateway.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should retrieve all gateways in a network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should return 404 for a non-existent network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should update a gateway without macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.should update the gateway including macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.try to create a gateway in a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Gateways E2E.try to retrieve a gateway in a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Mapper service test.empty array.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Mapper service test.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Mapper service test.should map SensorDAO to SensorDTO.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.getSensorMeasurements: passing wrong end date.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.try invalid ending date in network measurements.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.try invalid starting date in network measurements.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementController Integration Tests.try.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.MeasurementRepository: real DB.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac address in query.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.should retrieve measurements for a specific network with sensor mac addresses as comma-separated string.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.should retrieve measurements for a specific network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.should return outliers [GET /networks/:networkCode/outliers].executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to create a measurements without .executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to get measurements of not existing sensor.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to get stats for a not ecisting sensor.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to get stats for a not existing network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to post measurements to network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to post measurements without rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to post measurements without value.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Measurements E2E.try to retrieve measurements for a not existing sensor.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Network Routes Integration.GET /networks - should return error.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.NetworkController integration.getNetworkByCode: mapperService integration.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.NetworkRepository: mocked database.update network with network code: already in use.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.NetworkRepository: real DB.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.delete a network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.retrieve a specific network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.retrieve an array with one element.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.should retrieve a specific network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.should retrieve all networks.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.should retrieve an array with one element.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to create a network with insufficient rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to create a network with the same code.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to create a network without network code.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to delete a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to delete a network with insufficient rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to retrieve a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to update a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to update a network with a code that already exists.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to update a network with insufficient rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.try to update a network without network code.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Networks E2E.update a network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.SensorRepository: mocked database.deletes a sensor with sensorMac.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.SensorRepository: mocked database.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.SensorRepository: mocked database.updates a sensor with sensorMac: throws ConflictError.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.should retrieve all sensors under the gateway.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.should retrieve the specific sensor.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.should update the sensor without specifying a macAddress.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to delete a sensor in not existing network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to delete the sensor without rights.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to retrieve all sensors in a network that doesn't exist.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to update a sensor in a not existing network.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Sensors E2E.try to update a sensor without rigths.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.UserRepository: SQLite in-memory.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.UserRepository: mocked database.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.UserRoutes integration.get all users with internal server error.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Utils Functions.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Utils Functions.findOrThrowNotFound.should return the found item when predicate matches.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authenticateUser middleware without .should call next(error) when authentication fails.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authenticateUser middleware.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service errors.test passing token empty.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service errors.test with invalid token.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service errors.test without passing token.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.authentication service.returns 200.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.isWithinDateRange function tests - false cases.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.parseStringArrayParam.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;QA&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/fede/Desktop/geocontrol/test/unit&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs.jest.jest_package&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/jest&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/fede/Desktop/geocontrol/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/test/unit" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Jest.UserRoutes integration.get all users with internal server error">
+    <configuration name="Empty gateways array scenarios" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" />
+      <test-names>
+        <test-name value="Empty gateways array scenarios" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" />
+      <test-names>
+        <test-name value="Empty gateways array scenarios" />
+        <test-name value="getNetworkMeasurements: handles network with undefined gateways" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Network Routes Integration.GET /networks - should return error" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/integration/routes/networkRoutes.integration.test.ts" />
+      <test-names>
+        <test-name value="Network Routes Integration" />
+        <test-name value="GET /networks - should return error" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="UserRoutes integration.get all users with internal server error" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/integration/routes/userRoutes.integration.test.ts" />
+      <test-names>
+        <test-name value="UserRoutes integration" />
+        <test-name value="get all users with internal server error" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="isWithinDateRange function tests - false cases" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/integration/controllers/measurementController.integration.test.ts" />
+      <test-names>
+        <test-name value="isWithinDateRange function tests - false cases" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Jest.UserRoutes integration.get all users with internal server error" />
+        <item itemvalue="Jest.Network Routes Integration.GET /networks - should return error" />
+        <item itemvalue="Jest.isWithinDateRange function tests - false cases" />
+        <item itemvalue="Jest.Empty gateways array scenarios" />
+        <item itemvalue="Jest.Empty gateways array scenarios.getNetworkMeasurements: handles network with undefined gateways" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-WS-251.25410.117" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="" />
+      <created>1746010369271</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1746010369271</updated>
+      <workItem from="1746010370386" duration="621000" />
+      <workItem from="1746023449179" duration="9084000" />
+      <workItem from="1746091422155" duration="8479000" />
+      <workItem from="1746190868745" duration="3404000" />
+      <workItem from="1746435267740" duration="1730000" />
+      <workItem from="1746462430374" duration="281000" />
+      <workItem from="1746618290631" duration="629000" />
+      <workItem from="1746697843572" duration="30000" />
+      <workItem from="1746722277084" duration="902000" />
+      <workItem from="1746783792697" duration="1219000" />
+      <workItem from="1747124340760" duration="213000" />
+      <workItem from="1747227278888" duration="3481000" />
+      <workItem from="1747301826671" duration="634000" />
+      <workItem from="1747309708095" duration="714000" />
+      <workItem from="1747563156507" duration="12776000" />
+      <workItem from="1747731826420" duration="412000" />
+      <workItem from="1747834693081" duration="836000" />
+      <workItem from="1747835531278" duration="327000" />
+      <workItem from="1747853545300" duration="9000" />
+      <workItem from="1747906705732" duration="3915000" />
+      <workItem from="1748020851786" duration="1257000" />
+      <workItem from="1748181158235" duration="164000" />
+      <workItem from="1748200617179" duration="927000" />
+      <workItem from="1748246161522" duration="1380000" />
+      <workItem from="1748333189434" duration="7888000" />
+      <workItem from="1748365843838" duration="4907000" />
+      <workItem from="1748417963897" duration="9697000" />
+      <workItem from="1748447929860" duration="77000" />
+      <workItem from="1748458004516" duration="1628000" />
+      <workItem from="1748507607963" duration="14151000" />
+      <workItem from="1748537862245" duration="1645000" />
+      <workItem from="1748591681142" duration="5584000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

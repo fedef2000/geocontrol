@@ -10,6 +10,7 @@ import sensorRouter from "@routes/sensorRoutes";
 import measurementRouter from "@routes/measurementRoutes";
 import networkRouter from "@routes/networkRoutes";
 import cors from "cors";
+import * as OpenApiValidator from 'express-openapi-validator';
 
 export const app = express();
 
@@ -17,10 +18,20 @@ app.use(express.json());
 app.use(cors());
 
 app.use(
-  CONFIG.ROUTES.V1_SWAGGER,
-  swaggerUi.serve,
-  swaggerUi.setup(YAML.load(CONFIG.SWAGGER_V1_FILE_PATH))
+    CONFIG.ROUTES.V1_SWAGGER,
+    swaggerUi.serve,
+    swaggerUi.setup(YAML.load(CONFIG.SWAGGER_V1_FILE_PATH))
 );
+
+app.use(
+    OpenApiValidator.middleware({
+        apiSpec: './doc/swagger_v1.yaml',
+        validateRequests: true, // (default)
+        validateResponses: false, // false by default
+    }),
+);
+
+
 
 app.use(CONFIG.ROUTES.V1_AUTH, authenticationRouter);
 app.use(CONFIG.ROUTES.V1_USERS, userRouter);
