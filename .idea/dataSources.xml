@@ -2,7 +2,7 @@
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
     <data-source source="LOCAL" name="database" uuid="e5d84984-765e-4829-b824-9aae41dcb34f">
-      <driver-ref>sqlite.xerial</driver-ref>
+      <driver-ref>4c82d492-2caf-4a39-9eb4-76a34b9b4b5d</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
       <jdbc-url>jdbc:sqlite:$PROJECT_DIR$/data/database.sqlite</jdbc-url>
