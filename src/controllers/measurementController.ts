@@ -12,7 +12,8 @@ import {
 } from "@services/mapperService";
 import { computeStats, flagOutliers } from "@services/statsService";
 import { findOrThrowNotFound, parseISODateParamToUTC } from "@utils";
-import {NetworkDAO} from "@dao/NetworkDAO";
+import { NetworkDAO } from "@dao/NetworkDAO";
+import { Stats } from "@models/dto/Stats";
 
 export async function storeSensorMeasurements(
   Measurements: MeasurementsDTO,
@@ -97,7 +98,7 @@ export async function getSensorStats(
   sensorMac: string,
   startDate?: string,
   endDate?: string
-): Promise<MeasurementsDTO> {
+): Promise<Stats> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
   sensorMac = sensorMac.toUpperCase();
@@ -109,7 +110,7 @@ export async function getSensorStats(
     startDate ? startDate : undefined,
     endDate ? endDate : undefined
   );
-  return mapMeasurementsToStats(measurements);
+  return measurements.stats;
 }
 
 export async function getSensorOutliers(
@@ -140,7 +141,7 @@ export async function getNetworkMeasurements(
   endDate?: string
 ): Promise<MeasurementsDTO[]> {
   networkCode = networkCode.toUpperCase();
-  
+
   return getNetworkFunction(
     getSensorMeasurements,
     networkCode,
@@ -161,13 +162,15 @@ export async function getNetworkStats(
   const measurementRepo = new MeasurementRepository();
 
   // Map each measurements of measurementsArray to its stats
-  return getNetworkFunction(
-    getSensorStats,
+  const measurements = await getNetworkFunction(
+    getSensorMeasurements,
     networkCode,
     sensorMacArray,
     startDate,
     endDate
   );
+  (await measurements).map(m => m.measurements = undefined);
+  return measurements;
 }
 
 export async function getNetworkOutliers(
