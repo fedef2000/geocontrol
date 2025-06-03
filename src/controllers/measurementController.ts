@@ -233,10 +233,12 @@ async function getNetworkFunction(
       })
     ) ?? [];
 
+  const normalizedSensorMacArray = sensorMacArray.map((mac) => mac.toUpperCase());
+
   const filteredSensors =
-    sensorMacArray.length === 0
+    normalizedSensorMacArray.length === 0
       ? sensors
-      : sensors.filter((sensor) => sensorMacArray.includes(sensor.macAddress));
+      : sensors.filter((sensor) => normalizedSensorMacArray.includes(sensor.macAddress));
 
   // Naive implementation: for each sensor, call getSensorMeasurements();
 
