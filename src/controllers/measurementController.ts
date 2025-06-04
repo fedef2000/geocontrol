@@ -23,7 +23,7 @@ export async function storeSensorMeasurements(
 ): Promise<void> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
-  sensorMac = sensorMac.toUpperCase();
+  // sensorMac = sensorMac.toUpperCase();
 
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
@@ -49,7 +49,7 @@ export async function getSensorMeasurements(
 ): Promise<MeasurementsDTO> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
-  sensorMac = sensorMac.toUpperCase();
+  // sensorMac = sensorMac.toUpperCase();
 
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
@@ -101,7 +101,7 @@ export async function getSensorStats(
 ): Promise<Stats> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
-  sensorMac = sensorMac.toUpperCase();
+  // sensorMac = sensorMac.toUpperCase();
 
   const measurements = await getSensorMeasurements(
     networkCode,
@@ -122,7 +122,7 @@ export async function getSensorOutliers(
 ): Promise<MeasurementsDTO> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
-  sensorMac = sensorMac.toUpperCase();
+  // sensorMac = sensorMac.toUpperCase();
 
   const measurements = await getSensorMeasurements(
     networkCode,
@@ -233,12 +233,12 @@ async function getNetworkFunction(
       })
     ) ?? [];
 
-  const normalizedSensorMacArray = sensorMacArray.map((mac) => mac.toUpperCase());
+  // const normalizedSensorMacArray = sensorMacArray.map((mac) => mac.toUpperCase());
 
   const filteredSensors =
-    normalizedSensorMacArray.length === 0
+    sensorMacArray.length === 0
       ? sensors
-      : sensors.filter((sensor) => normalizedSensorMacArray.includes(sensor.macAddress));
+      : sensors.filter((sensor) => sensorMacArray.includes(sensor.macAddress));
 
   // Naive implementation: for each sensor, call getSensorMeasurements();
 

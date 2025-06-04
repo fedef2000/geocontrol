@@ -18,7 +18,7 @@ export async function getAllSensors(networkCode: string, gatewayMacAddress: stri
 }
 
 export async function createSensor(sensor: SensorDTO, networkCode: string, gatewayMacAddress: string): Promise<void> {
-    sensor.macAddress = sensor.macAddress.toUpperCase();
+    // sensor.macAddress = sensor.macAddress.toUpperCase();
     networkCode = networkCode.toUpperCase();
     gatewayMacAddress = gatewayMacAddress.toUpperCase();
 
@@ -35,7 +35,7 @@ export async function createSensor(sensor: SensorDTO, networkCode: string, gatew
 export async function getSensorByMacAddress(networkCode: string, gatewayMacAddress: string, sensorMacAddress: string): Promise<SensorDTO> {
     networkCode = networkCode.toUpperCase();
     gatewayMacAddress = gatewayMacAddress.toUpperCase();
-    sensorMacAddress = sensorMacAddress.toUpperCase();
+    // sensorMacAddress = sensorMacAddress.toUpperCase();
 
     const sensorRepo = new SensorRepository();
     const gatewayRepo = new GatewayRepository();
@@ -51,8 +51,8 @@ export async function getSensorByMacAddress(networkCode: string, gatewayMacAddre
 export async function updateSensor(networkCode: string, gatewayMacAddress: string, sensorMacAddress: string, updatedSensor: SensorDTO): Promise<void> {
     networkCode = networkCode.toUpperCase();
     gatewayMacAddress = gatewayMacAddress.toUpperCase();
-    sensorMacAddress = sensorMacAddress.toUpperCase();
-    updatedSensor.macAddress = updatedSensor.macAddress ? updatedSensor.macAddress.toUpperCase() : sensorMacAddress;
+    // sensorMacAddress = sensorMacAddress.toUpperCase();
+    // updatedSensor.macAddress = updatedSensor.macAddress ? updatedSensor.macAddress.toUpperCase() : sensorMacAddress;
 
     const sensorRepo = new SensorRepository();
 
@@ -62,7 +62,7 @@ export async function updateSensor(networkCode: string, gatewayMacAddress: strin
 export async function deleteSensor(networkCode: string, gatewayMacAddress: string, sensorMacAddress: string): Promise<void> {
     networkCode = networkCode.toUpperCase();
     gatewayMacAddress = gatewayMacAddress.toUpperCase();
-    sensorMacAddress = sensorMacAddress.toUpperCase();
+    // sensorMacAddress = sensorMacAddress.toUpperCase();
 
     const sensorRepo = new SensorRepository();
     const gatewayRepo = new GatewayRepository();
