@@ -8,7 +8,7 @@ import { SensorRepository } from "@repositories/SensorRepository";
 import {
   mapMeasurementDAOToDTO,
   mapMeasurementsToOutliers,
-  mapMeasurementsToStats,
+  //mapMeasurementsToStats,
 } from "@services/mapperService";
 import { computeStats, flagOutliers } from "@services/statsService";
 import { findOrThrowNotFound, parseISODateParamToUTC } from "@utils";

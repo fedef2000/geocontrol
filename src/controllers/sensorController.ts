@@ -52,7 +52,7 @@ export async function updateSensor(networkCode: string, gatewayMacAddress: strin
     networkCode = networkCode.toUpperCase();
     gatewayMacAddress = gatewayMacAddress.toUpperCase();
     // sensorMacAddress = sensorMacAddress.toUpperCase();
-    // updatedSensor.macAddress = updatedSensor.macAddress ? updatedSensor.macAddress.toUpperCase() : sensorMacAddress;
+    updatedSensor.macAddress = updatedSensor.macAddress ? updatedSensor.macAddress : sensorMacAddress;
 
     const sensorRepo = new SensorRepository();
 

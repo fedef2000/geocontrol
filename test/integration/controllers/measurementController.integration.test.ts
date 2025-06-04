@@ -90,6 +90,14 @@ describe("MeasurementController Integration Tests", () => {
     expect(result).toHaveProperty("mean");
   });
 
+  it("getSensorStats: mapperService integration - filters dates", async () => {
+    const result = await measurementController.getSensorStats(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9", "2025-02-18T17:15:00+01:00", "2025-02-18T17:15:00+01:00"
+    );
+
+    expect(result).toHaveProperty("mean");
+  });
+
   it("getSensorOutliers: mapperService integration - filters normal values", async () => {
     const result = await measurementController.getSensorOutliers(
       "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9"
