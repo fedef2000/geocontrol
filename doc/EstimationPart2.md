@@ -6,39 +6,44 @@ Goal of this document is to compare actual effort and size of the project, vs th
 
 ## Computation of size
 
-To compute the lines of code use cloc    
-To install cloc:  
-           `npm install -g cloc`   
-On Windows, also a perl interpreter needs to be installed. You find it here https://strawberryperl.com/  
-To run cloc  
-           `cloc <directory containing ts files> --include-lang=TypeScript`  
-As a result of cloc collect the *code* value (rightmost column of the result table)  
-        
+- LOC of production code (src/): **8,738**
+- LOC of test code (test/): **8,718**
+- **Total size:** 17,456 LOC
 
-Compute two separate values of size  
--LOC of production code     `cloc <Geocontrol\src> --include-lang=TypeScript`  
--LOC of test code      `cloc <GeoControl\test> --include-lang=TypeScript`  
+## Computation of effort
 
-
-## Computation of effort 
-From timesheet.md sum all effort spent, in **ALL** activities (task1, task2, task3) at the end of the project on June 7. Exclude task4
+- Total effort spent (from timesheet, up to June 7, all activities except task4): **189 person-hours**
 
 ## Computation of productivity
 
-productivity = ((LOC of production code)+ (LOC of test code)) / effort
-
+- Productivity = (LOC of production code + LOC of test code) / effort
+- Productivity = (8,738 + 8,718) / 189 ≈ **92.4 LOC/person-hour**
 
 ## Comparison
 
-|                                        | Estimated (end of task 1) | Actual (june 7, end of task 3)|
-| -------------------------------------------------------------------------------- | -------- |----|
-| production code size | unknown  ||
-| test code size | unknown ||
-| total size  |||
-| effort |||
-| productivity  | 10 loc / hour ||
+|                                        | Estimated (end of task 1) | Actual (June 7, end of task 3) |
+| -------------------------------------- | ------------------------- | ------------------------------ |
+| production code size                   | 3,600                     | 8,738                         |
+| test code size                         | 80 (unit+api tests)       | 8,718                         |
+| total size                             | 3,600                     | 17,456                        |
+| effort                                 | 360 (by size est.)        | 189                           |
+| productivity                           | 10 loc / hour             | 92.4 loc / hour               |
 
+- **Estimated effort via activity decomposition technique:**
+  - Requirements identification: 40
+  - Project Design: 30
+  - Code implementation: 200
+  - Unit Testing: 50
+  - API Testing: 50
+  - Deployment: 20
+  - Documentation: 20
+  - **Total:** 410 person-hours
 
-Report, as estimate of effort, the value obtained via activity decomposition technique.
+---
+
+**Summary:**
+- Actual LOC and productivity are much higher than estimated.
+- Actual effort is lower than estimated by size/activity decomposition.
+- Test code size is much higher than estimated, likely due to comprehensive test coverage.
 
 
