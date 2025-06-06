@@ -6,10 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="5d9a04f6-7321-460b-a1c9-9bf79ba34f83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/measurementController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/measurementController.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/sensorController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/sensorController.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services/mapperService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/mapperService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/integration/controllers/sensorController.integration.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/test/integration/controllers/sensorController.integration.test.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/EstimationPart2.md" beforeDir="false" afterPath="$PROJECT_DIR$/doc/EstimationPart2.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -281,6 +278,7 @@
       <workItem from="1748537862245" duration="1645000" />
       <workItem from="1748591681142" duration="5584000" />
       <workItem from="1749031693245" duration="632000" />
+      <workItem from="1749202228821" duration="496000" />
     </task>
     <servers />
   </component>
