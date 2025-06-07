@@ -115,13 +115,14 @@ export function mapMeasurementDAOToDTO(measurementDAO: MeasurementDAO): Measurem
   return createMeasurementDTO(measurementDAO.createdAt, measurementDAO.value);
 }
 
-
+/*
 export function mapMeasurementsToStats(measurements: MeasurementsDTO): MeasurementsDTO {
   return {
     sensorMacAddress: measurements.sensorMacAddress,
     stats: measurements.stats,
   };
 }
+ */
 
 export function mapMeasurementsToOutliers(measurements: MeasurementsDTO): MeasurementsDTO {
   return {

@@ -46,7 +46,7 @@ export class SensorRepository {
             await this.repo.find({ where: { macAddress, gateway } }),
             () => true,
             `Sensor with MAC ${macAddress} not found`
-        )
+        );
     }
 
     async updateSensor(
@@ -62,7 +62,7 @@ export class SensorRepository {
         // Verifica gateway esistente
         const gateway = await gatewayRepo.getGatewayByMacAddress(network, gatewayMacAddress);
 
-        // check if updatedSensor's Mac is alredy in use
+        // check if updatedSensor's Mac is already in use
         if (sensorMacAddress !== updatedSensor.macAddress) {
             throwConflictIfFound(
                 await this.repo.find({where: {macAddress: updatedSensor.macAddress}}),
@@ -92,7 +92,7 @@ export class SensorRepository {
         );
     }
 
-    async deleteSensor(sensorMacAddress: string,): Promise<void> {
+    async deleteSensor(sensorMacAddress: string): Promise<void> {
         // check if sensor exists
         const sensor = findOrThrowNotFound(
             await this.repo.find({ where: { macAddress: sensorMacAddress } }),

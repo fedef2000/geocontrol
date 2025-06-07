@@ -62,7 +62,7 @@ export class GatewayRepository {
                 `Gateway with MAC address '${updatedGateway.macAddress}' already exists`
             );
         }
-        // check if gateway 
+        // check if gateway exists
         findOrThrowNotFound(
             await this.repo.find({ where: { macAddress: gatewayMacAddress, network: network } }),
             () => true,
@@ -82,11 +82,6 @@ export class GatewayRepository {
 
     async deleteGateway(networkCode: string, macAddress: string): Promise<void> {
         const networkRepo = new NetworkRepository();
-        // const network = findOrThrowNotFound(
-        //     [await networkRepo.getNetworkByCode(networkCode)],
-        //     () => true,
-        //     `Network with code '${networkCode}' not found`
-        // )
         const network = await networkRepo.getNetworkByCode(networkCode);
         const gateway = findOrThrowNotFound(
             await this.repo.find({ where: { macAddress } }),

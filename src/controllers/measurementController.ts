@@ -8,11 +8,12 @@ import { SensorRepository } from "@repositories/SensorRepository";
 import {
   mapMeasurementDAOToDTO,
   mapMeasurementsToOutliers,
-  mapMeasurementsToStats,
+  //mapMeasurementsToStats,
 } from "@services/mapperService";
 import { computeStats, flagOutliers } from "@services/statsService";
 import { findOrThrowNotFound, parseISODateParamToUTC } from "@utils";
-import {NetworkDAO} from "@dao/NetworkDAO";
+import { NetworkDAO } from "@dao/NetworkDAO";
+import { Stats } from "@models/dto/Stats";
 
 export async function storeSensorMeasurements(
   Measurements: MeasurementsDTO,
@@ -22,7 +23,7 @@ export async function storeSensorMeasurements(
 ): Promise<void> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
-  sensorMac = sensorMac.toUpperCase();
+  // sensorMac = sensorMac.toUpperCase();
 
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
@@ -48,7 +49,7 @@ export async function getSensorMeasurements(
 ): Promise<MeasurementsDTO> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
-  sensorMac = sensorMac.toUpperCase();
+  // sensorMac = sensorMac.toUpperCase();
 
   const measurementRepo = new MeasurementRepository();
   const networkRepo = new NetworkRepository();
@@ -97,10 +98,10 @@ export async function getSensorStats(
   sensorMac: string,
   startDate?: string,
   endDate?: string
-): Promise<MeasurementsDTO> {
+): Promise<Stats> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
-  sensorMac = sensorMac.toUpperCase();
+  // sensorMac = sensorMac.toUpperCase();
 
   const measurements = await getSensorMeasurements(
     networkCode,
@@ -109,7 +110,9 @@ export async function getSensorStats(
     startDate ? startDate : undefined,
     endDate ? endDate : undefined
   );
-  return mapMeasurementsToStats(measurements);
+  
+  // Return Stats object directly for the HTTP endpoint
+  return measurements.stats;
 }
 
 export async function getSensorOutliers(
@@ -121,7 +124,7 @@ export async function getSensorOutliers(
 ): Promise<MeasurementsDTO> {
   networkCode = networkCode.toUpperCase();
   gatewayMac = gatewayMac.toUpperCase();
-  sensorMac = sensorMac.toUpperCase();
+  // sensorMac = sensorMac.toUpperCase();
 
   const measurements = await getSensorMeasurements(
     networkCode,
@@ -140,7 +143,7 @@ export async function getNetworkMeasurements(
   endDate?: string
 ): Promise<MeasurementsDTO[]> {
   networkCode = networkCode.toUpperCase();
-  
+
   return getNetworkFunction(
     getSensorMeasurements,
     networkCode,
@@ -161,13 +164,15 @@ export async function getNetworkStats(
   const measurementRepo = new MeasurementRepository();
 
   // Map each measurements of measurementsArray to its stats
-  return getNetworkFunction(
-    getSensorStats,
+  const measurements = await getNetworkFunction(
+    getSensorMeasurements,
     networkCode,
     sensorMacArray,
     startDate,
     endDate
   );
+  (await measurements).map(m => m.measurements = undefined);
+  return measurements;
 }
 
 export async function getNetworkOutliers(
@@ -230,10 +235,12 @@ async function getNetworkFunction(
       })
     ) ?? [];
 
+  // const normalizedSensorMacArray = sensorMacArray.map((mac) => mac.toUpperCase());
+
   const filteredSensors =
-    sensorMacArray.length === 0
-      ? sensors
-      : sensors.filter((sensor) => sensorMacArray.includes(sensor.macAddress));
+    sensorMacArray && sensorMacArray.length > 0
+      ? sensors.filter((sensor) => sensorMacArray.includes(sensor.macAddress))
+      : sensors;
 
   // Naive implementation: for each sensor, call getSensorMeasurements();
 
@@ -264,4 +271,3 @@ function isWithinDateRange(
 
   return true;
 }
-

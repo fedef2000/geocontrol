@@ -10,6 +10,7 @@ import { MeasurementDAO } from "@dao/MeasurementDAO";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { InvalidInputDataError } from "@models/errors/InvalidInputDataError";
 import {getNetworkMeasurements, getNetworkOutliers, getNetworkStats} from "@controllers/measurementController";
+import { Stats } from "@models/dto/Stats";
 
 jest.mock("@repositories/MeasurementRepository");
 jest.mock("@repositories/NetworkRepository");
@@ -86,8 +87,15 @@ describe("MeasurementController Integration Tests", () => {
       "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9"
     );
 
-    expect(result).toHaveProperty('stats');
-    expect(result).not.toHaveProperty('measurements');
+    expect(result).toHaveProperty("mean");
+  });
+
+  it("getSensorStats: mapperService integration - filters dates", async () => {
+    const result = await measurementController.getSensorStats(
+        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9", "2025-02-18T17:15:00+01:00", "2025-02-18T17:15:00+01:00"
+    );
+
+    expect(result).toHaveProperty("mean");
   });
 
   it("getSensorOutliers: mapperService integration - filters normal values", async () => {
