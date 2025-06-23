@@ -1,13 +1,69 @@
 x-constants:
-  backend_host: &backend_host localhost
+  backend_host: &backend_host database
   backend_port: &backend_port 5000
 
 services:
+  # MySQL database
+  database:
+    image: mysql:8.0
+    container_name: geocontrol-database
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: geocontrol
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - geocontrol_network
+
+  # Backend service
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend/Dockerfile
+    container_name: geocontrol-backend
+    environment:
+      DB_TYPE: mysql
+      DB_HOST: *backend_host
+      DB_PORT: 3306
+      DB_USERNAME: appuser
+      DB_PASSWORD: apppassword
+      DB_NAME: geocontrol
+      NODE_ENV: production
+      PORT: *backend_port
+    ports:
+      - "5000:5000"
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - geocontrol_network
+
+  # Frontend service
   frontend:
     image: smpolito/geocontrolui:latest
     container_name: geocontrol-frontend
     ports:
-      - "5173:5173" # Anchored variables defined above (e.g., &frontend_port) cannot be used within quoted strings.
-        # Values like port numbers must be written explicitly as literals, but they should remain consistent with the defined variables.
-    volumes: # Environment variables for the front-end must be defined in the frontend/env.vars.json and the file must be
-      - ./frontend/env-vars.json:/app/dist/config.json # explicitly mounted in the container to be effective
+      - "5173:5173"
+    volumes:
+      - ./frontend/env-vars.json:/app/dist/config.json
+    depends_on:
+      - backend
+    networks:
+      - geocontrol_network
+
+networks:
+  geocontrol_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
